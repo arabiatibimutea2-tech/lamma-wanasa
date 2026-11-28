@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b1730">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لمّة وناسة">
+<title>لمّة وناسة - ألعاب للجمعات والمناسبات</title>
+<link rel="manifest" id="manifestLink">
+<link rel="apple-touch-icon" id="appleIcon">
+<style>
+:root{--wine:#5b1730;--wine2:#7d2443;--wine3:#3f0f21;--gold:#c9a35a;--gold2:#ead6a6;--gold3:#a9823d;--cream:#f6efe2;--paper:#fffbf3;--olive:#6b7a4a;--olive2:#55613a;--ink:#2e1b20;--muted:#7a675c;--line:#e7d8bc;--red:#c43d3d;--green:#2f8a52;--blue:#2f5f8f;--s:1;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px * var(--s))}
+body{margin:0;font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Segoe UI","Tahoma","Geeza Pro","Arial",sans-serif;color:var(--ink);background-color:var(--cream);min-height:100vh;line-height:1.7;
+background-image:radial-gradient(circle at 25px 25px,rgba(201,163,90,.16) 2px,transparent 3px),radial-gradient(circle at 75px 75px,rgba(91,23,48,.06) 2px,transparent 3px),linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));background-size:100px 100px,100px 100px,100% 100%}
+body.present{--s:1.28}
+@media (min-width:1500px){body.present{--s:1.5}}
+button,input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+h1,h2,h3,h4{margin:.2rem 0 .6rem;line-height:1.4}
+/* ===== Header ===== */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:.3rem .8rem;background:linear-gradient(180deg,var(--wine2),var(--wine));color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 4px 18px rgba(63,15,33,.28)}
+.brand{display:flex;flex-direction:column;cursor:pointer}
+.brand{flex:none}.brand .logo{font-size:1.3rem;font-weight:800;line-height:1.15;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.brand .sub{font-size:.62rem;line-height:1.2;color:var(--gold2)}
+.nav{display:flex;gap:.3rem;flex-wrap:nowrap;flex:none}
+.nav button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(234,214,166,.35);padding:.22rem .65rem;border-radius:999px;font-size:.8rem;white-space:nowrap;cursor:pointer;transition:.2s}
+.nav button:hover{background:rgba(255,255,255,.16)}
+.nav button.active{background:var(--gold);color:var(--wine3);border-color:var(--gold);font-weight:700}
+.status{margin-inline-start:auto;display:flex;align-items:center;gap:.4rem;flex-wrap:nowrap;flex:none}
+.netpill{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(234,214,166,.3);padding:.15rem .6rem;border-radius:999px;font-size:.7rem;white-space:nowrap}
+.netpill .dot{width:.7rem;height:.7rem;border-radius:50%;background:#7bd389;box-shadow:0 0 0 3px rgba(123,211,137,.25)}
+.netpill b{color:#9be3a8;font-weight:700}
+.meter{font-size:.62rem;min-width:7.5rem;line-height:1.3;white-space:nowrap}
+.meter .bar{height:.4rem;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin:.15rem 0}
+.meter .bar i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#7bd389,var(--gold))}
+.icon{background:rgba(255,255,255,.1);border:1px solid rgba(234,214,166,.35);color:#fff;border-radius:10px;padding:.18rem .5rem;cursor:pointer;font-size:.85rem;white-space:nowrap;flex:none}
+.top::-webkit-scrollbar{display:none}
+@media (max-width:1250px){.meter{display:none}}
+@media (max-width:1050px){.netpill span{display:none}.brand .sub{display:none}}
+.icon.on{background:var(--gold);color:var(--wine3)}
+main{max-width:1500px;margin:0 auto;padding:1.2rem}
+@media (max-width:760px){main{padding:.6rem}.nav button{padding:.2rem .5rem;font-size:.75rem}}
+/* ===== Cards & buttons ===== */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(91,23,48,.07),inset 0 0 0 5px var(--paper),inset 0 0 0 6px #ecdcbc;padding:1.2rem;position:relative}
+.card.orn::before,.card.orn::after{content:"❦";position:absolute;top:.25rem;color:var(--gold);font-size:1.05rem;opacity:.85;pointer-events:none}
+.card.orn::before{right:.55rem}.card.orn::after{left:.55rem;transform:scaleX(-1)}
+.ttl{color:var(--wine);font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.ttl small{color:var(--muted);font-size:.8rem;font-weight:400}
+.btn{font-weight:700;border:0;border-radius:12px;padding:.6rem 1.1rem;cursor:pointer;background:var(--wine);color:#fff;box-shadow:0 3px 0 var(--wine3);transition:transform .08s,filter .2s;display:inline-flex;align-items:center;gap:.4rem;justify-content:center;font-size:1rem;line-height:1.4}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wine3)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:var(--wine3);box-shadow:0 3px 0 var(--gold3)}
+.btn.olive{background:var(--olive);box-shadow:0 3px 0 var(--olive2)}
+.btn.red{background:var(--red);box-shadow:0 3px 0 #8e2626}
+.btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--gold);box-shadow:none}
+.btn.sm{padding:.32rem .7rem;font-size:.85rem;border-radius:10px}
+.btn.xl{font-size:1.25rem;padding:.85rem 1.6rem}
+.btn.block{width:100%}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.7rem 0}
+.center{justify-content:center;text-align:center}
+.lbl{display:block;font-weight:700;color:var(--wine);margin:.9rem 0 .35rem;font-size:.95rem}
+.inp{width:100%;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none;transition:border .2s}
+.inp:focus{border-color:var(--gold)}
+textarea.inp{min-height:5.5rem;resize:vertical}
+.chk{display:flex;align-items:center;gap:.5rem;margin:.45rem 0;cursor:pointer}
+.chk input{width:1.15rem;height:1.15rem;accent-color:var(--wine)}
+.seg{display:flex;gap:.3rem;flex-wrap:wrap;background:#f1e7d3;padding:.25rem;border-radius:12px}
+.seg button{flex:1;border:0;background:transparent;padding:.45rem .7rem;border-radius:9px;cursor:pointer;font-weight:700;color:var(--muted);white-space:nowrap}
+.seg button.on{background:var(--wine);color:#fff}
+.badge{display:inline-block;background:#f1e7d3;color:var(--wine);border-radius:999px;padding:.08rem .65rem;font-size:.78rem;font-weight:700}
+.badge.gold{background:var(--gold);color:var(--wine3)}
+.badge.olive{background:#e3ead2;color:var(--olive2)}
+.badge.red{background:#fbe0de;color:#9b2525}
+.pill{display:inline-block;background:#f1e7d3;border-radius:999px;padding:.3rem .9rem;font-weight:700;color:var(--wine)}
+.pill.big{font-size:1.1rem}
+.note{color:var(--muted);font-size:.92rem;margin:.4rem 0}
+.muted{color:var(--muted)}
+.title-band{display:inline-block;background:linear-gradient(90deg,var(--wine),var(--wine2));color:#fff;padding:.45rem 1.4rem;border-radius:14px;font-size:1.45rem;font-weight:800;margin:.3rem auto .8rem}
+/* ===== Toast / Modal ===== */
+#toast{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%) translateY(150%);opacity:0;visibility:hidden;background:var(--wine3);color:#fff;padding:.7rem 1.3rem;border-radius:14px;border:1px solid var(--gold);z-index:200;transition:.3s;font-weight:700;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+#modal{position:fixed;inset:0;background:rgba(40,12,22,.55);display:none;align-items:center;justify-content:center;z-index:150;padding:1rem;backdrop-filter:blur(3px)}
+#modal.show{display:flex}
+.modal-box{width:min(680px,100%);max-height:90vh;overflow:auto;animation:pop .25s}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+/* ===== Home ===== */
+.home{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:1.2rem;align-items:start}
+@media (max-width:950px){.home{grid-template-columns:1fr}}
+.setup{position:sticky;top:4rem}
+@media (max-width:950px){.setup{position:static}}
+.resume{background:#eef2e3;border:1px solid #cdd8b2;border-radius:12px;padding:.7rem .9rem;margin-bottom:.6rem;font-size:.9rem}
+.tname-row{display:flex;gap:.5rem;align-items:center;margin:.35rem 0}
+.tname-row i{width:1rem;height:1rem;border-radius:50%;flex:none}
+.games-pick{display:grid;grid-template-columns:1fr 1fr;gap:.1rem .6rem;max-height:15rem;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:.4rem .6rem;background:#fff;font-size:.88rem}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem}
+.tile{padding:.7rem;display:flex;flex-direction:column;gap:.35rem}
+.tile .ban{height:7rem;border-radius:12px;display:grid;place-items:center;font-size:3.4rem;position:relative;overflow:hidden;background:var(--tc,var(--olive))}
+.tile .ban::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.22),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 8px,transparent 8px 16px)}
+.tile .ban .tag{position:absolute;top:.45rem;right:.45rem;background:#eef2e3;color:var(--olive2);font-size:.72rem;font-weight:700;padding:.05rem .55rem;border-radius:999px;z-index:1}
+.tile .ban .tag.t{background:#fbe8d0;color:#8a4b12}
+.tile .ban .num{position:absolute;bottom:.35rem;left:.55rem;color:rgba(255,255,255,.85);font-size:.8rem;font-weight:700;z-index:1}
+.tile h3{font-size:1.08rem;color:var(--wine);margin:.2rem 0 0}
+.tile p{font-size:.83rem;color:var(--muted);margin:0;flex:1}
+/* ===== Play ===== */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin-bottom:.6rem}
+.team{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--tc);border-radius:14px;padding:.3rem .6rem;display:flex;align-items:center;gap:.6rem;box-shadow:0 4px 14px rgba(91,23,48,.06);transition:.2s}
+.team.turn{outline:3px solid var(--gold);box-shadow:0 6px 22px rgba(201,163,90,.35);transform:translateY(-2px)}
+.team .tname{flex:1;background:none;border:0;text-align:start;font-weight:800;font-size:1.05rem;color:var(--tc);cursor:pointer;padding:0}
+.team .tscore{font-size:1.7rem;font-weight:900;color:var(--ink);min-width:2.5ch;text-align:center;line-height:1}
+.team .tscore.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35);color:var(--green)}}
+.tbtns{display:flex;gap:.25rem}
+.pm{border:0;border-radius:8px;width:2.3rem;height:1.8rem;font-weight:800;cursor:pointer;font-size:1rem}
+.pm.plus{background:var(--olive);color:#fff}.pm.minus{background:#f1e7d3;color:var(--wine)}
+.play-grid{display:grid;grid-template-columns:1fr 200px;gap:.7rem;align-items:start}
+@media (max-width:1000px){.play-grid{grid-template-columns:1fr}.side{order:-1;flex-direction:row!important;flex-wrap:wrap;gap:.5rem!important}.side .timer{display:flex;align-items:center;gap:.5rem;padding:.4rem .7rem}.side .timer .tlabel{display:none}.side .ring-wrap{width:3.6rem;height:3.6rem;margin:0}.side .ttext{font-size:1rem}.side .timer .row{margin:0;flex-wrap:nowrap}.side .ctrls{flex:1;flex-direction:row;flex-wrap:wrap;padding:.4rem .6rem;align-items:center}.side .ctrls>*{width:auto;flex:1 1 auto}}
+.side{display:flex;flex-direction:column;gap:.6rem;position:sticky;top:4rem}
+@media (max-width:1000px){.side{position:static}}
+.stage{min-height:72vh;padding:1rem 1.1rem}
+.side .card{padding:.6rem}
+.side .btn{font-size:.82rem;padding:.38rem .6rem;border-radius:10px}
+.side .inp{font-size:.82rem;padding:.35rem .5rem}
+.stage-head{display:flex;gap:.8rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.6rem}
+.stage-head .gicon{font-size:2rem;width:3.1rem;height:3.1rem;display:grid;place-items:center;background:#f1e7d3;border-radius:16px;flex:none}
+.stage-head h2{margin:0;color:var(--wine);font-size:1.35rem}
+.stage-head .meta{display:flex;gap:.35rem;flex-wrap:wrap}
+.rules{background:#faf4e7;border:1px dashed var(--gold);border-radius:12px;padding:.4rem .9rem;margin-bottom:.8rem}
+.rules summary{cursor:pointer;font-weight:700;color:var(--wine)}
+.rules p{margin:.4rem 0}
+.area{padding:.3rem 0}
+.timer{text-align:center}
+.timer .tlabel{font-weight:700;color:var(--wine);font-size:.8rem}
+.ring-wrap{position:relative;width:6.6rem;height:6.6rem;margin:.2rem auto}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:#efe4cd;stroke-width:10}
+.ring .fg{fill:none;stroke:var(--olive);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+.ttext{position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:var(--ink);direction:ltr}
+.timer.warn .fg{stroke:var(--red)}.timer.warn .ttext{color:var(--red);animation:beat 1s infinite}
+.timer.done{animation:flash .6s 3}
+@keyframes beat{50%{transform:scale(1.08)}}
+@keyframes flash{50%{background:#fbe0de}}
+.ctrls{display:flex;flex-direction:column;gap:.4rem}
+.img-alert{background:#fbe5e3;border:1.5px solid #e8a7a2;color:#8e2323;border-radius:12px;padding:.6rem .9rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem;font-weight:700}
+.img-alert .sp{flex:1;min-width:12rem}
+.img-alert .x{background:none;border:0;cursor:pointer;color:#8e2323;font-size:1.1rem}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* ===== Common game parts ===== */
+.big-q{font-size:2rem;font-weight:800;text-align:center;color:var(--wine);margin:1rem auto;line-height:1.65;max-width:52rem}
+.big-q.sm{font-size:1.5rem}
+.answer{background:#f4ecd9;border-radius:14px;padding:.8rem 1rem;font-size:1.45rem;text-align:center;border:1.5px dashed var(--gold);font-weight:700;margin:.4rem 0}
+.answer.sm{font-size:1.1rem}
+.ex{text-align:center;color:var(--ink);font-size:1.05rem;background:#fff;border-radius:12px;padding:.6rem .9rem;border:1px solid var(--line)}
+.reveal{text-align:center;margin:.7rem 0}
+.reveal-body{margin-top:.5rem;animation:pop .25s}
+.blank{color:var(--gold3);border-bottom:3px dotted var(--gold3);padding:0 1.5rem}
+.letters{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin:.3rem 0 .6rem}
+.letters span{width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:10px;font-weight:800;font-size:1.2rem}
+.letters.bad span{background:#fbe0de;color:#9b2525}
+.letters.ok span{background:#e3ead2;color:var(--olive2)}
+.checker{max-width:40rem;margin:1rem auto 0}
+.chk-out{min-height:2rem;font-size:1.4rem;text-align:center;margin-top:.4rem}
+.chk-out b.dot{color:#fff;background:var(--red);border-radius:6px;padding:0 .15rem}
+.chips{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0}
+.chips span{background:linear-gradient(180deg,#fff,#f6eedc);border:2px solid var(--gold);border-radius:18px;padding:1rem 1.6rem;font-size:1.8rem;font-weight:800;color:var(--wine);box-shadow:0 5px 0 var(--gold3)}
+.phr{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.phr span{background:#eef2e3;color:var(--olive2);border-radius:999px;padding:.2rem .8rem;font-size:.88rem}
+.cat-chip{display:table;margin:.4rem auto;background:var(--olive);color:#fff;border-radius:999px;padding:.25rem 1rem;font-weight:700}
+.secret{font-size:3.2rem;font-weight:900;color:var(--wine);text-align:center;background:#fff;border:2px dashed var(--gold);border-radius:18px;padding:1.4rem;margin:1rem auto;max-width:34rem;transition:filter .3s}
+.secret.hide{filter:blur(22px);user-select:none}
+.emoji-big{font-size:4.2rem;text-align:center;letter-spacing:.2rem;margin:1rem 0;line-height:1.5;direction:ltr}
+/* Vault */
+.vault-layout{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+@media (max-width:700px){.vault-layout{grid-template-columns:1fr}.vault{margin:auto}}
+.vault{width:13rem;height:13rem;border-radius:22px;background:linear-gradient(145deg,#5b5f66,#2f3237);position:relative;box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 0 0 6px #6d7178;perspective:700px}
+.vault-in{position:absolute;inset:14px;border-radius:14px;background:radial-gradient(circle,#ffe9a8,#c9a35a);display:grid;place-items:center;font-size:2.6rem}
+.vault-door{position:absolute;inset:12px;border-radius:14px;background:radial-gradient(circle at 30% 30%,#a3a9b1,#5c6168);transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,.1,.3,1);display:grid;place-items:center;box-shadow:inset 0 0 0 4px #7e848c;backface-visibility:hidden}
+.vault.open .vault-door{transform:rotateY(-115deg)}
+.dial{width:5.4rem;height:5.4rem;border-radius:50%;border:7px solid #d0d4d9;background:radial-gradient(circle,#555a61,#3a3e44);display:grid;place-items:center;font-size:1.8rem;transition:transform .8s}
+.vault.spin .dial{transform:rotate(360deg)}
+.handle{position:absolute;right:.9rem;top:50%;width:.7rem;height:3.2rem;transform:translateY(-50%);background:#d0d4d9;border-radius:6px}
+.bolt{position:absolute;width:.8rem;height:.8rem;border-radius:50%;background:#cfd3d8}
+.bolt.b1{top:.6rem;left:.6rem}.bolt.b2{bottom:.6rem;left:.6rem}
+.clue{font-size:1.35rem;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;line-height:1.9}
+.clue ol{margin:.3rem 0;padding-inline-start:1.6rem}
+.code-display{font-size:2.4rem;font-weight:900;letter-spacing:.5rem;text-align:center;background:#1f2a24;color:#8dfc9c;border-radius:12px;padding:.3rem;margin:.6rem 0;direction:ltr;min-height:3.6rem;font-family:monospace,Tahoma}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;max-width:18rem;margin:auto}
+.keypad button{font-size:1.5rem;font-weight:800;padding:.55rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;box-shadow:0 3px 0 #e2d2b2}
+.keypad button:active{transform:translateY(2px)}
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1rem}
+.key{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf6,#f3e7cc);cursor:pointer;font-size:1.35rem;font-weight:800;color:var(--wine);box-shadow:0 4px 0 var(--gold3);transition:.2s}
+.key .kh{font-size:1.8rem;transition:transform .4s}
+.key:hover .kh{transform:rotate(-20deg)}
+.key.correct{background:#dff3e4;border-color:var(--green);color:var(--green)}
+.key.correct .kh{transform:rotate(90deg)}
+.key.wrong{background:#fbe0de;border-color:var(--red);color:var(--red);opacity:.7}
+.seq{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.seq span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.3rem .9rem;font-size:1.7rem;font-weight:800}
+.seq .qm,.qm{color:var(--red)}
+/* Crossword */
+.cw-layout{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start}
+@media (max-width:860px){.cw-layout{grid-template-columns:1fr}}
+.cw-wrap{overflow:auto;max-width:100%}
+table.cw{border-collapse:collapse;margin:auto;background:transparent}
+table.cw td{width:2.8rem;height:2.8rem;border:1.5px solid #bda577;position:relative;padding:0;background:#fffdf7}
+table.cw td.blk{background:transparent;border-color:transparent}
+table.cw td input{width:100%;height:100%;border:0;text-align:center;font-size:1.45rem;font-weight:800;background:transparent;outline:none;padding:0;caret-color:var(--wine)}
+table.cw td input:focus{background:#fff4d6}
+table.cw td sup{position:absolute;top:0;right:3px;font-size:.62rem;color:var(--muted);font-weight:700;pointer-events:none}
+table.cw td.ok{background:#dff3e4}table.cw td.bad{background:#fbe0de}
+.clues h4{color:var(--wine);margin:.4rem 0}
+.clues ol{list-style:none;padding:0;margin:0 0 .8rem}
+.clues li{padding:.3rem .5rem;border-bottom:1px dashed var(--line);font-size:1.02rem}
+/* Scratch */
+.scratch-wrap{position:relative;width:min(100%,640px);aspect-ratio:4/3;margin:.6rem auto;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.18);border:4px solid var(--gold)}
+.scratch-under{position:absolute;inset:0}
+.scratch-under img{width:100%;height:100%;object-fit:cover;display:block}
+.fallback-art{width:100%;height:100%;display:grid;place-items:center;position:relative}
+.fallback-art span{font-size:min(42vw,16rem);line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}
+.scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+/* Diff */
+.diff-pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:700px){.diff-pair{grid-template-columns:1fr}}
+.diff-pair .cap{text-align:center;font-weight:700;color:var(--wine);margin-bottom:.25rem}
+.diff-pair svg,.diff-img{width:100%;height:auto;display:block;border-radius:14px;border:3px solid var(--gold);background:#fff;cursor:crosshair;user-select:none}
+.diff-box{position:relative}
+.diff-box .mk{position:absolute;width:2.6rem;height:2.6rem;border:4px solid #1f9d55;border-radius:50%;transform:translate(50%,-50%);display:grid;place-items:center;font-weight:900;color:#1f9d55;background:rgba(255,255,255,.35);pointer-events:none}
+svg .mk{fill:none;stroke-width:4}
+svg .mk.ok{stroke:#16a34a}
+svg .mk.sol{stroke:#e11d48;stroke-dasharray:7 5}
+svg .miss{fill:none;stroke:#e11d48;stroke-width:3;animation:fade 1s forwards}
+@keyframes fade{to{opacity:0}}
+/* Guess */
+.hints{list-style:none;padding:0;max-width:40rem;margin:1rem auto;counter-reset:h}
+.hints li{counter-increment:h;background:#f4eee0;border-radius:14px;padding:.7rem 1rem;margin:.5rem 0;font-size:1.3rem;color:var(--muted);display:flex;gap:.7rem;align-items:center}
+.hints li::before{content:counter(h);width:2rem;height:2rem;border-radius:50%;background:#dccfb2;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.hints li.on{background:#fff;color:var(--ink);font-weight:700;border:1.5px solid var(--gold);animation:pop .3s}
+.hints li.on::before{background:var(--wine)}
+.guess-img{max-width:min(100%,420px);border-radius:14px;margin:.6rem auto;display:block;border:3px solid var(--gold)}
+/* Colors */
+.stroop{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem 1rem;font-size:2.5rem;font-weight:900;text-align:center;background:#fbf8f2;padding:1.2rem;border-radius:18px;border:1px solid var(--line);max-width:52rem;margin:auto}
+@media (max-width:600px){.stroop{font-size:1.7rem;gap:.3rem .5rem;padding:.7rem}}
+.stroop span{line-height:1.5}
+.stroop span[data-c="3"]{text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.stroop small{display:block;font-size:.85rem;color:var(--muted);visibility:hidden;font-weight:700;line-height:1}
+.stroop.sol small{visibility:visible}
+/* XO */
+.xo-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.xo-opts button{padding:.6rem;border-radius:12px;border:2px solid var(--gold);background:#fffdf6;font-weight:800;font-size:1.15rem;cursor:pointer;color:var(--wine)}
+.xo-opts button.ok{background:#dff3e4;border-color:var(--green);color:var(--green)}
+.xo-opts button.no{background:#fbe0de;border-color:var(--red);color:var(--red)}
+.xo-legend{display:flex;gap:1rem;justify-content:center;font-weight:800;font-size:1.2rem;flex-wrap:wrap}
+.X{color:var(--wine)}.O{color:var(--blue)}
+.turnline{text-align:center;font-size:1.25rem;margin:.4rem 0}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;width:min(100%,25rem);margin:.6rem auto}
+.xo button{aspect-ratio:1;font-size:4.2rem;font-weight:900;border-radius:18px;border:2px solid var(--line);background:#fffdf8;cursor:pointer;box-shadow:0 4px 0 #e8d8b8;transition:.2s}
+.xo button:hover{background:#fff4d6}
+.xo button.win{background:#fff0bf;border-color:var(--gold)}
+/* Scramble tiles */
+.tiles{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:.8rem 0;direction:rtl}
+.tile-l{width:3.6rem;height:3.6rem;border-radius:14px;background:var(--gold2);border:2px solid var(--gold);font-size:1.9rem;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--gold3);display:grid;place-items:center;color:var(--wine3)}
+.tile-l.empty{background:#fff;border-style:dashed;box-shadow:none;cursor:default}
+.tile-l.used{opacity:.2;cursor:default}
+.slots .tile-l{background:#fff}
+.slots.ok .tile-l{background:#dff3e4;border-color:var(--green)}
+/* Extract grid */
+.lgrid{display:grid;grid-template-columns:repeat(var(--c),1fr);width:min(100%,22rem);margin:.4rem auto;border:3px solid var(--ink);background:#fff}
+.lgrid span{aspect-ratio:1;display:grid;place-items:center;font-size:2.5rem;font-weight:700;border:1px solid var(--ink)}
+.found{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.6rem 0}
+.found span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-weight:700;display:flex;gap:.4rem;align-items:center}
+.found span.ok{background:#dff3e4;border-color:var(--green);color:var(--green)}
+.found span button{border:0;background:var(--olive);color:#fff;border-radius:8px;cursor:pointer;font-size:.75rem;padding:.05rem .45rem}
+/* Math */
+.math{max-width:44rem;margin:auto}
+.math-h{text-align:center;font-size:1.5rem;font-weight:800;color:var(--wine);background:#fff7e3;border-radius:14px;padding:.4rem;margin-bottom:.6rem}
+.eq{display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:2.6rem;margin:.35rem 0;direction:ltr;flex-wrap:wrap}
+.eq i{font-style:normal;color:var(--muted);font-weight:700}
+.eq b{min-width:2.5ch;text-align:center;font-weight:800}
+.eq .box{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;border:3px dashed var(--red);border-radius:10px;color:var(--red)}
+.wp{font-size:1.55rem;font-weight:700;text-align:center;line-height:1.9;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem}
+/* ===== Studio ===== */
+.studio{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:1.2rem;align-items:start}
+@media (max-width:950px){.studio{grid-template-columns:1fr}}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tabs button{border:1.5px solid var(--gold);background:var(--paper);color:var(--wine);border-radius:999px;padding:.4rem 1rem;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.drop{border:2px dashed var(--gold);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;background:#fffaf0;color:var(--wine);font-weight:700;margin:.4rem 0;transition:.2s}
+.drop.over{background:#fff0c9}
+.drop img{max-width:100%;max-height:9rem;border-radius:10px;display:block;margin:.4rem auto 0}
+.imgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.icard{padding:.7rem}
+.icard .thumb{aspect-ratio:4/3;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:4rem;position:relative;background:var(--olive)}
+.icard .thumb img,.icard .thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.icard .thumb .tag{position:absolute;top:.45rem;right:.45rem;background:#eef2e3;color:var(--olive2);font-size:.72rem;padding:.05rem .55rem;border-radius:999px;font-weight:700}
+.icard .thumb .tag.miss{background:#fbe0de;color:#9b2525}
+.icard h4{margin:.5rem 0 .1rem;color:var(--wine);font-size:1rem}
+.alert-strip{background:var(--red);color:#fff;border-radius:9px;padding:.35rem .6rem;font-size:.82rem;margin:.45rem 0;font-weight:700;line-height:1.6}
+.ok-strip{background:#e3ead2;color:var(--olive2);border-radius:9px;padding:.3rem .6rem;font-size:.82rem;margin:.45rem 0;font-weight:700}
+.two-slots{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.two-slots .thumb{font-size:1rem}
+.clist{list-style:none;padding:0;margin:0}
+.clist li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.55rem .3rem;border-bottom:1px dashed var(--line)}
+table.stat{width:100%;border-collapse:collapse;font-size:.92rem}
+table.stat th,table.stat td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:start}
+table.stat th{color:var(--wine);background:#f6eedc}
+/* ===== Settings ===== */
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.2rem;align-items:start}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.trow input{width:6rem;text-align:center}
+/* ===== Final ===== */
+.final{text-align:center;max-width:58rem;margin:1rem auto;padding:2rem 1rem}
+.final .crown{font-size:5rem;animation:float 2.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.final h1{font-size:2.6rem;color:var(--wine)}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:1rem;margin:1.5rem 0;min-height:18rem;flex-wrap:wrap}
+.pod{width:11rem;display:flex;flex-direction:column;align-items:center}
+.pod .medal{font-size:2.8rem}
+.pod .pn{font-weight:800;font-size:1.25rem;color:var(--tc)}
+.pod .ps{font-weight:700;color:var(--muted)}
+.pod .stand{width:100%;border-radius:14px 14px 0 0;background:linear-gradient(180deg,var(--tc),rgba(0,0,0,.35));margin-top:.4rem;display:grid;place-items:center;color:#fff;font-size:2.4rem;font-weight:900;box-shadow:inset 0 0 0 3px rgba(255,255,255,.2)}
+.pod.p1{order:2}.pod.p2{order:1}.pod.p3{order:3}.pod.p4{order:4}
+.pod.p1 .stand{height:12rem}.pod.p2 .stand{height:8.5rem}.pod.p3 .stand{height:6rem}.pod.p4 .stand{height:4rem}
+/* present mode boosts */
+body.present .big-q{font-size:2.5rem}
+body.present .stage-head .gicon{font-size:3rem}
+body.present .rules{display:none}
+body.present .nav{display:none}
+
+@media (max-width:700px){
+ main{overflow-x:clip}
+ .teams{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .team{min-width:0;gap:.3rem;padding:.25rem .45rem;flex-wrap:wrap}
+ .team{justify-content:space-between} .team .tname{font-size:.85rem;flex:1 1 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .team .tscore{font-size:1.4rem}
+ .pm{width:1.9rem;height:1.6rem;font-size:.85rem}
+ .side .ctrls select,.side #presentT{display:none}
+ .side .ctrls>*{flex:1 1 30%!important}
+ .side .btn{font-size:.72rem;padding:.32rem .35rem}
+ .stage{padding:.7rem .6rem;min-height:60vh}
+ .stage-head .gicon{width:2.5rem;height:2.5rem;font-size:1.5rem}
+ .stage-head h2{font-size:1.1rem}
+ .eq{font-size:1.75rem;gap:.3rem;flex-wrap:nowrap}
+ .eq .box{width:2.2rem;height:2.2rem}
+ .big-q{font-size:1.45rem}
+ .xo button{font-size:3rem}
+ .rules{padding:.25rem .6rem}
+}
+
+/* ===== toolbar layout (timer on top, game full width) ===== */
+.toolbar{display:flex;align-items:center;gap:.45rem;flex-wrap:nowrap;overflow-x:auto;padding:.4rem .7rem;margin-bottom:.6rem;scrollbar-width:thin;box-shadow:0 4px 14px rgba(91,23,48,.06)}
+.toolbar>*{flex:none}
+.toolbar .timer{display:flex;align-items:center;gap:.4rem;text-align:start;padding:0;border-radius:12px}
+.toolbar .ring-wrap{width:3.4rem;height:3.4rem;margin:0}
+.toolbar .ring .bg,.toolbar .ring .fg{stroke-width:12}
+.toolbar .ttext{font-size:.95rem}
+.toolbar .tlabel{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.toolbar .btn{white-space:nowrap}
+.toolbar .inp{width:auto;max-width:11rem;padding:.3rem .5rem;font-size:.82rem}
+.toolbar .sep{width:1px;align-self:stretch;background:var(--line);margin:0 .2rem}
+.stage{min-height:75vh}
+body.present .toolbar .ring-wrap{width:4rem;height:4rem}
+@media (max-width:700px){.toolbar{padding:.3rem .45rem;gap:.3rem}.toolbar .tlabel{display:none}.toolbar .btn{font-size:.72rem;padding:.3rem .45rem}.toolbar .ring-wrap{width:2.9rem;height:2.9rem}.toolbar .ttext{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" data-nav="home"><div class="logo">لمّة وناسة</div><div class="sub">ألعاب للجمعات والمناسبات</div></div>
+  <nav class="nav">
+    <button data-nav="home">🏠 الرئيسية</button>
+    <button data-nav="play">🎲 اللعب</button>
+    <button data-nav="studio">🗂️ المحتوى والصور</button>
+    <button data-nav="settings">⚙️ الإعدادات</button>
+  </nav>
+  <div class="status">
+    <div class="netpill" id="netPill"><i class="dot"></i><span id="netTxt">وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)</span></div>
+    <div class="meter"><div>سعة التخزين المحلي</div><div class="bar"><i id="storeBar"></i></div><div id="storeTxt">الذاكرة المحلية: —</div></div>
+    <button class="icon" id="presentBtn" title="وضع العرض للجميع">📺</button>
+    <button class="icon" id="muteBtn" title="كتم الصوت">🔊</button>
+    <button class="icon" id="installBtn" title="تثبيت التطبيق">⬇️ تثبيت</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="toast"></div>
+<div id="modal"></div>
+<canvas id="confetti"></canvas>
+<script>
+/* ======================= بنك المحتوى (1) ======================= */
+const D={};
+D.nodots=`
+صف لنا غرفة نومك
+ما أكلتك المفضلة ولماذا؟
+احكِ عن أجمل رحلة قمت بها
+صف لنا يوم العيد في بيتكم
+ما الحيوان الذي تتمنى تربيته؟
+تكلم عن فصل الشتاء
+صف لنا وجبة الإفطار المثالية
+ما الهواية التي تحبها؟
+تكلم عن مدرستك أو عملك
+صف لنا البحر
+ماذا تفعل في عطلة نهاية الأسبوع؟
+احكِ عن صديق طفولتك
+صف الطريق من بيتك إلى أقرب سوق
+ما أفضل هدية حصلت عليها؟
+تكلم عن طبق شعبي تحبه
+صف لنا القهوة العربية وطريقة تقديمها
+ما المهنة التي حلمت بها صغيراً؟
+صف لنا حديقة جميلة
+تكلم عن شهر رمضان
+صف لنا عرساً تقليدياً
+ما أطرف موقف حصل لك؟
+تكلم عن جدك أو جدتك
+صف لنا السماء ليلاً
+ما الرياضة التي تحبها؟
+صف لنا مدينتك
+تكلم عن أهمية الماء
+ما الذي يجعلك سعيداً؟
+صف لنا السوق الشعبي
+تكلم عن لعبة كنت تلعبها في الصغر
+صف لنا المطر
+ما البلد الذي تتمنى زيارته؟
+تكلم عن الصحراء
+صف لنا الجبل
+ما رأيك في الهواتف الذكية؟
+تكلم عن أفضل وقت في اليوم
+صف لنا المطبخ في بيتكم
+تكلم عن الحلويات العربية
+ما الذي تعلمته هذا العام؟
+صف لنا السيارة التي تحلم بها
+تكلم عن الصداقة
+صف لنا الشاي وطريقة إعداده
+ما أجمل صوت تسمعه؟
+تكلم عن النخلة
+صف لنا الفجر
+ما الكتاب الذي أثر فيك؟
+تكلم عن الأم
+صف لنا الفريق الذي تشجعه
+تكلم عن الصيف
+ماذا تفعل إذا شعرت بالملل؟
+صف لنا أجمل لون عندك
+تكلم عن الجيران
+صف لنا الطيور
+ما أصعب امتحان مررت به؟
+تكلم عن المطر في بلدك
+صف لنا رائحة تحبها
+تكلم عن الشجاعة
+صف لنا الشاطئ
+ما الوجبة التي لا تحبها؟
+تكلم عن الأطفال
+صف لنا الخبز الساخن
+ماذا تحمل في جيبك عادة؟
+تكلم عن الرسم
+صف لنا الحصان
+تكلم عن الكرم العربي
+صف لنا يوماً ممطراً
+ما الذي تخاف منه؟
+تكلم عن الألوان
+صف لنا القمر
+تكلم عن الأب
+صف لنا مدينة الألعاب
+ما أهم اختراع في رأيك؟
+تكلم عن الصبر
+صف لنا التمر وأنواعه
+ما أحب يوم في الأسبوع إليك؟
+تكلم عن الرياضة الصباحية
+صف لنا الحليب
+تكلم عن المسجد
+صف لنا الورد
+ماذا تفعل قبل النوم؟
+تكلم عن السلام
+صف لنا الطائرة
+تكلم عن العمل الجماعي
+صف لنا قطة
+ما الذي يغضبك؟
+تكلم عن الوطن
+صف لنا الملح
+تكلم عن الأمل
+صف لنا الدراجة
+ماذا تطلب عادة من المطعم؟
+تكلم عن موسمك المفضل
+صف لنا العسل
+تكلم عن حلم تتمنى تحقيقه
+صف لنا الأسد
+ما الذي تحب أن تعلمه لأطفالك؟
+تكلم عن قيمة الوقت
+صف لنا الساعة
+تكلم عن الهدوء
+صف لنا الكرسي الذي تجلس عليه
+ما أول ما تفعله في الصباح؟
+تكلم عن الطموح
+صف لنا ليلة العيد
+`;
+D.diplo=`
+صديقك طبخ لك طبقاً مالحاً جداً ويسألك عن رأيك
+جارك يركن سيارته دائماً أمام باب بيتك
+زميلك يطلب منك أن تكمل عمله للمرة الخامسة
+خالتك تسألك أمام الجميع: متى نفرح بك؟
+أخوك الصغير رسم لوحة غريبة ويسألك هل هي جميلة؟
+ضيف يطيل الجلوس وأنت متعب وتريد النوم
+مديرك يقترح فكرة تعتقد أنها ستفشل
+صديقك اشترى ثوباً لا يناسبه ويسألك عن رأيك
+أحدهم يتحدث بصوت عالٍ في المكتبة
+قريبك يطلب منك مالاً للمرة الثالثة ولم يردّ ما سبق
+النادل أحضر لك طلباً غير الذي طلبته
+جارتك تسأل عن راتبك
+صديقك يتأخر دائماً عن المواعيد
+أحدهم تجاوزك في طابور الانتظار
+زميلك ينسب فكرتك لنفسه أمام المدير
+ضيف يسألك لماذا بيتك صغير
+عمتك تعلّق على وزنك أمام الجميع
+صديق يطلب استعارة سيارتك الجديدة
+طفل الجيران يكسر زجاج نافذتك بالكرة
+صديقك يغني بصوت سيئ ويسألك عن صوته
+أحدهم يرسل رسائل كثيرة جداً في مجموعة العائلة
+شخص يقاطعك كلما تكلمت
+قريبك يسأل لماذا لم تحضر حفلته
+البائع يحاول إقناعك بشراء شيء لا تريده
+صديقك يطلب منك أن تكذب لأجله
+جارك يشغّل صوتاً عالياً في منتصف الليل
+زميلك يأكل من طعامك دون استئذان
+صديق قديم نسيت اسمه يسلّم عليك بحرارة
+أحدهم يسألك عن عمرك الحقيقي
+ضيف جاء دون موعد وأنت خارج للتو
+أختك تستعير ملابسك ولا تعيدها
+أحدهم ينتقد طريقة لبسك
+صديقك يريد أن يخبرك بنهاية فيلم لم تشاهده بعد
+والدة صديقك تصر أن تأكل وأنت شبعان تماماً
+زميلك يتحدث بالهاتف بصوت عالٍ في المكتب
+شخص يسألك لماذا لا تملك سيارة
+قريبك ينشر صورتك دون إذنك
+أحدهم يعطيك نصيحة لم تطلبها
+مديرك يطلب منك البقاء بعد الدوام ليلة العيد
+صديقك يتباهى دائماً بإنجازاته
+جار يلقي القمامة أمام بيتك
+أحدهم يسألك لماذا تركت وظيفتك السابقة
+أخوك يأخذ الشاحن الخاص بك دائماً
+صديقك أهداك هدية لا تعجبك
+أحدهم يتصل بك في وقت متأخر جداً من الليل
+زميل يطلب منك تغطية غيابه بالكذب
+عمك يقارنك بابن عمك المتفوق
+صديقك ينشغل بهاتفه وأنت تحدثه
+ضيف يدخن داخل بيتك
+شخص يرفع صوته عليك في الشارع
+معلم ابنك يشتكي من سلوكه
+أحدهم يطلب منك كلمة سر الإنترنت ولا تريد إعطاءه
+صديقك يريد أن يسافر معك وأنت تريد السفر وحدك
+البائع أعطاك باقياً ناقصاً
+أحدهم يجلس في مقعدك المحجوز
+صديقك يطلب رأيك في مشروعه الضعيف
+خالتك تعاتبك لأنك لا تزورها كثيراً
+زميلك يرسل رسائل عمل في إجازتك
+أحدهم يعلّق على طبخك أمام الضيوف
+جارك يسأل عن أسرار بيتكم
+صديقك يستعير كتبك ولا يعيدها
+أحدهم يطلب منك التصويت له وأنت غير مقتنع به
+شخص يسرد عليك قصة طويلة مملة للمرة الرابعة
+ضيف يرفض كل ما تقدمه له
+مديرك ينتقدك أمام زملائك
+صديقك يغار من نجاحك
+قريبك يستخدم حسابك في التطبيقات دون إذن
+أحدهم يلمّح إلى أنك بخيل
+صديقك نسي يوم ميلادك
+جار يطلب منك رعاية قططه أسبوعاً كاملاً
+زميلك يغار من ترقيتك
+شخص يسألك كم دفعت ثمن بيتك
+صديقك لا يرد على رسائلك منذ أسبوع
+أحدهم يرسل لك أخباراً غير صحيحة باستمرار
+ضيف يطلب تغيير القناة التي تشاهدها
+ابن أختك يعبث بأغراضك الثمينة
+أحدهم يطلب منك أن تخبره بسر صديقك
+زميل يضع عطراً قوياً جداً بجانبك
+صديقك يريد أن تشاركه مشروعاً تجارياً غير مضمون
+أحدهم ينتقد مدينتك أمامك
+قريبك لا يتصل إلا عندما يحتاج شيئاً
+صديقك يطلب أن تكتب له بحثه الجامعي
+جارك يريد قطع شجرة مشتركة بينكما
+أحدهم يتحدث معك وهو يأكل بصوت مزعج
+مديرك يرفض إجازتك المستحقة
+صديقك يبالغ في المزاح الثقيل معك
+ضيف يكسر فنجاناً ثميناً ويعتذر بحرج
+شخص يكرر عليك السؤال نفسه كل يوم
+صديقك يريد أن يقص شعرك بنفسه
+جارك يطلب نسخة من مفتاح بيتك
+أحدهم يرسل لك رسائل صوتية طويلة جداً
+قريبك يستعير أدواتك ويعيدها مكسورة
+صديقك يلح عليك أن تشجع فريقه
+أحدهم يسألك لماذا اخترت تخصصك الجامعي
+زميلك يطلب أن تؤيد فكرته فقط لأنه صديقك
+أحدهم يأخذ صورة من رحلتك وينشرها كأنها له
+صديقك يعتذر عن الموعد للمرة العاشرة
+ضيف يمسح يديه بستارة المجلس
+صديقك يطلب أن تشهد معه في خلاف لم تحضره
+جارك يشتكي من بكاء طفلك ليلاً
+`;
+D.proverbs=`
+الوقت كالسيف|إن لم تقطعه قطعك
+من جدّ|وجد
+من زرع|حصد
+القرد في عين أمه|غزال
+الصديق وقت|الضيق
+اللي ما يعرف الصقر|يشويه
+درهم وقاية|خير من قنطار علاج
+العقل السليم|في الجسم السليم
+في التأني السلامة|وفي العجلة الندامة
+لكل جواد|كبوة
+لكل مقام|مقال
+ربّ أخ لك|لم تلده أمك
+إذا كان الكلام من فضة|فالسكوت من ذهب
+الجار قبل|الدار
+الرفيق قبل|الطريق
+من حفر حفرة لأخيه|وقع فيها
+عصفور في اليد|خير من عشرة على الشجرة
+يد واحدة|لا تصفق
+الباب اللي يجيك منه الريح|سدّه واستريح
+اللي فات|مات
+كل إناء|بما فيه ينضح
+على قد لحافك|مد رجليك
+ما كل ما يتمنى المرء|يدركه
+قطع الأعناق|ولا قطع الأرزاق
+اللي بيته من زجاج|لا يرمي الناس بالحجارة
+الطيور على أشكالها|تقع
+خير الكلام|ما قلّ ودلّ
+العلم في الصغر|كالنقش على الحجر
+بلغ السيل|الزبى
+سبق السيف|العذل
+إنّ غداً|لناظره قريب
+أن تصل متأخراً|خير من ألا تصل أبداً
+الحاجة|أم الاختراع
+من شبّ على شيء|شاب عليه
+القناعة|كنز لا يفنى
+الصبر|مفتاح الفرج
+خالِف|تُعرف
+لا تؤجل عمل اليوم|إلى الغد
+ليس كل ما يلمع|ذهباً
+الكتاب يُقرأ|من عنوانه
+اتّقِ شرّ|من أحسنت إليه
+أعطِ الخبز لخبازه|ولو أكل نصفه
+ابن الوز|عوّام
+الصيت ولا|الغنى
+كل تأخيرة|فيها خيرة
+مصائب قوم|عند قوم فوائد
+تجري الرياح|بما لا تشتهي السفن
+إذا عُرف السبب|بطل العجب
+لسانك حصانك|إن صنته صانك وإن خنته خانك
+من راقب الناس|مات همّاً
+العين ما تعلو|على الحاجب
+اللي ما يطول العنب|يقول عنه حامض
+الحركة|بركة
+ما طار طير وارتفع|إلا كما طار وقع
+الجود|من الموجود
+خير البر|عاجله
+التكرار|يعلّم الشطار
+العبرة|بالخواتيم
+الضرب في الميت|حرام
+قيراط حظ|ولا فدان شطارة
+من طلب العلا|سهر الليالي
+اللي ما له أول|ما له آخر
+ما حك جلدك|مثل ظفرك
+كما تدين|تُدان
+الجنة بلا ناس|ما تنداس
+من عاشر القوم أربعين يوماً|صار منهم
+جاء يكحّلها|عماها
+حبل الكذب|قصير
+اسأل مجرّب|ولا تسأل حكيم
+الغايب|حجته معه
+الطمع|ضرّ ما نفع
+ما كل مرة|تسلم الجرّة
+القافلة تسير|والكلاب تنبح
+لا تكن حلواً فتُبلع|ولا مرّاً فتُلفظ
+ليس الخبر|كالمعاينة
+لكل داء|دواء
+من صبر|ظفر
+ما في القدر|يطلّعه المغراف
+عند الامتحان|يُكرم المرء أو يُهان
+من أمن العقوبة|أساء الأدب
+زيادة الخير|خيرين
+الكلمة الطيبة|صدقة
+كل فتاة|بأبيها معجبة
+عادت حليمة|لعادتها القديمة
+أول الغيث|قطرة
+الشمس ما تتغطى|بغربال
+دوام الحال|من المحال
+يوم لك|ويوم عليك
+اللي ما يشوف من الغربال|أعمى
+خذوا الحكمة|من أفواه المجانين
+الوحدة خير|من جليس السوء
+بعد ما شاب|ودّوه الكتّاب
+إذا وقعت البقرة|كثرت السكاكين
+لا دخان|بلا نار
+الحيطان|لها آذان
+البعيد عن العين|بعيد عن القلب
+هذا الشبل|من ذاك الأسد
+تهادوا|تحابّوا
+اعقلها|وتوكّل
+كلام الليل|يمحوه النهار
+الطبل الفاضي|صوته عالي
+من جعل نفسه نعجة|أكلته الذئاب
+قطرة قطرة|يصير غدير
+اللي تعرفه|أحسن من اللي ما تعرفه
+`;
+D.emoji=`
+⏰⚔️|الوقت كالسيف إن لم تقطعه قطعك
+🐒👀👩‍👦 = 🦌|القرد في عين أمه غزال
+🐦✋ > 🔟🐦🌳|عصفور في اليد خير من عشرة على الشجرة
+☝️✋ 🚫👏|يد واحدة لا تصفق
+🗣️🥈 🤐🥇|إذا كان الكلام من فضة فالسكوت من ذهب
+🧑‍🤝‍🧑 ⬅️ 🛣️|الرفيق قبل الطريق
+🏘️👋 ⬅️ 🏠|الجار قبل الدار
+⛏️🕳️ ➡️ 🤕🕳️|من حفر حفرة لأخيه وقع فيها
+🚪🌬️ ➡️ 🔒😌|الباب اللي يجيك منه الريح سدّه واستريح
+🛏️📏 ➡️ 🦵|على قد لحافك مد رجليك
+🏠🪟 🚫🪨|اللي بيته من زجاج لا يرمي الناس بالحجارة
+🐦🐦🐦 ➡️ 🪺|الطيور على أشكالها تقع
+👶📚 = ✍️🪨|العلم في الصغر كالنقش على الحجر
+🌊🌊📈⛰️|بلغ السيل الزبى
+🆘 ➡️ 💡🔧|الحاجة أم الاختراع
+⏳🔑 ➡️ 🎉|الصبر مفتاح الفرج
+📅✅ 🚫 ⏭️📅|لا تؤجل عمل اليوم إلى الغد
+✨ ≠ 🥇|ليس كل ما يلمع ذهباً
+📖👀 ➡️ 🏷️|الكتاب يُقرأ من عنوانه
+🍞 ➡️ 👨‍🍳|أعطِ الخبز لخبازه ولو أكل نصفه
+🦢👶🏊|ابن الوز عوّام
+🌬️⛵😩|تجري الرياح بما لا تشتهي السفن
+👅 = 🐎|لسانك حصانك إن صنته صانك
+👁️⬆️ 🚫 🤨|العين ما تعلو على الحاجب
+🙋🍇❌ ➡️ 😖🍋|اللي ما يطول العنب يقول عنه حامض
+🏃‍♂️ ➡️ ✨|الحركة بركة
+🦅⬆️⬆️ ➡️ ⬇️💥|ما طار طير وارتفع إلا كما طار وقع
+🔁🔁🔁 ➡️ 🧠⭐|التكرار يعلّم الشطار
+🏁⚖️|العبرة بالخواتيم
+💅 ➡️ 😌|ما حك جلدك مثل ظفرك
+🌳🌴 ➖👥 ➡️ 🚫👣|الجنة بلا ناس ما تنداس
+👁️✏️ ➡️ 🙈|جاء يكحّلها عماها
+🤥🪢✂️|حبل الكذب قصير
+🧓✅ 🧙‍♂️❌|اسأل مجرّب ولا تسأل حكيم
+🏺🔁 ➡️ 💔|ما كل مرة تسلم الجرّة
+🐪🐪🐪 ➡️ 🐕🔊|القافلة تسير والكلاب تنبح
+🍬😋❌ 🍋🤢❌|لا تكن حلواً فتُبلع ولا مرّاً فتُلفظ
+🤒 ➡️ 💊|لكل داء دواء
+⏳😌 ➡️ 🏆|من صبر ظفر
+☀️ 🚫 🧺|الشمس ما تتغطى بغربال
+🌧️ ➡️ 1️⃣💧|أول الغيث قطرة
+📅😀 📅😢|يوم لك ويوم عليك
+👴📚🏫|بعد ما شاب ودّوه الكتّاب
+🗣️🌹 = 🤲|الكلمة الطيبة صدقة
+🧼✨ ➡️ 🕌|النظافة من الإيمان
+🐎🤕|لكل جواد كبوة
+🌱 ➡️ 🌾|من زرع حصد
+💪🔍 ➡️ 🎯|من جدّ وجد
+👫 ⬅️ 🆘|الصديق وقت الضيق
+🤷🦅 ➡️ 🔥|اللي ما يعرف الصقر يشويه
+💉🛡️ > 💊💰💰💰|درهم وقاية خير من قنطار علاج
+🧠✅ ➡️ 💪✅|العقل السليم في الجسم السليم
+🐢😌 🐇😩|في التأني السلامة وفي العجلة الندامة
+👬❤️ 🤰❌|ربّ أخ لك لم تلده أمك
+🏺 ➡️ 💧💧|كل إناء بما فيه ينضح
+🐌🏁 > 🚫🏁|أن تصل متأخراً خير من ألا تصل أبداً
+👦🎯 ➡️ 👴🎯|من شبّ على شيء شاب عليه
+😌 = 💎♾️|القناعة كنز لا يفنى
+🔄 ➡️ 👀⭐|خالِف تُعرف
+🤝🎁 ➡️ 🐍⚠️|اتّقِ شرّ من أحسنت إليه
+📢⭐ > 💰|الصيت ولا الغنى
+⏰🐢 ➡️ 👍🍀|كل تأخيرة فيها خيرة
+😭🏠 ➡️ 😀🏠|مصائب قوم عند قوم فوائد
+❓➡️💡 ➡️ 😮❌|إذا عُرف السبب بطل العجب
+👀👥👥👥 ➡️ 😩|من راقب الناس مات همّاً
+🎁 ⬅️ 🫴|الجود من الموجود
+⚡🤲|خير البر عاجله
+🍀 > 🧠🌾|قيراط حظ ولا فدان شطارة
+🌙📚 ➡️ 🏔️⭐|من طلب العلا سهر الليالي
+🔁👉👈|كما تدين تُدان
+👥 4️⃣0️⃣📅 ➡️ 🤝|من عاشر القوم أربعين يوماً صار منهم
+🧳🚶 ➡️ 🛡️🗣️|الغايب حجته معه
+🤑 ➡️ 💔|الطمع ضرّ ما نفع
+📝🎓 ➡️ 🏅 / 😞|عند الامتحان يُكرم المرء أو يُهان
+😀 ➕ ➡️ 😀😀|زيادة الخير خيرين
+👧😍👨|كل فتاة بأبيها معجبة
+👩🔙🔁|عادت حليمة لعادتها القديمة
+📆♾️ ❌|دوام الحال من المحال
+🤪🗣️ ➡️ 🧠💎|خذوا الحكمة من أفواه المجانين
+🍲 ➡️ 🥄|ما في القدر يطلّعه المغراف
+1️⃣🧍 > 👥😈|الوحدة خير من جليس السوء
+😊👥👥👥 ➡️ 🎯❌|رضا الناس غاية لا تُدرك
+😊👤 > ❓👤|اللي تعرفه أحسن من اللي ما تعرفه
+🐄⬇️ ➡️ 🔪🔪🔪|إذا وقعت البقرة كثرت السكاكين
+🦁🏠 ⚔️🦤|أسدٌ عليّ وفي الحروب نعامة
+💧➕💧➕💧 ➡️ 🏞️|قطرة قطرة يصير غدير
+🐑 ➡️ 🐺🍽️|من جعل نفسه نعجة أكلته الذئاب
+🍞🧂🤝|بيننا عيش وملح
+🎁🔁 ➡️ ❤️|تهادوا تحابّوا
+💨 🚫 🔥|لا دخان بلا نار
+🤲✨ ➡️ 🌊|اعمل خير وارمه في البحر
+🍲 ➡️ ❤️👨|أقرب طريق إلى قلب الرجل معدته
+🦁👶 = 🦁|هذا الشبل من ذاك الأسد
+👀↔️ ➡️ ❤️↔️|البعيد عن العين بعيد عن القلب
+🌳🍊 ➡️ 🪨🪨|الشجرة المثمرة تُرمى بالحجارة
+🪡👕👥 🪡🙈|الإبرة تكسي الناس وهي عريانة
+🧮 ➡️ ❤️👥|الحساب يجمع الأحباب
+🐍😱 ➡️ 🪢😱|اللي يقرصه الثعبان يخاف من الحبل
+🌙🗣️ ➡️ ☀️🧽|كلام الليل يمحوه النهار
+🧱👂|الحيطان لها آذان
+🍯 ➡️ 🐝😣|من يريد العسل يصبر على قرص النحل
+🕯️ > 🌑🗯️|أن تضيء شمعة خير من أن تلعن الظلام
+🌬️🌱 ➡️ 🌪️|من يزرع الريح يحصد العاصفة
+🥁🕳️🔊|الطبل الفاضي صوته عالي
+🐪🪢 ➡️ 🤲|اعقلها وتوكّل
+🐟🦈|السمك الكبير يأكل الصغير
+`;
+D.storyA=`جدّة طيبة،قط كسول،رائد فضاء،صياد عجوز،طفل فضولي،أميرة شجاعة،روبوت صغير،ببغاء ثرثار،طبيب مشغول،جمل حكيم،معلم مرح،ساحر مبتدئ،فارس شجاع،بائع حلوى،مخترع غريب الأطوار،سلحفاة سريعة،طباخ مشهور،ضفدع مغنٍّ،قرصان طيب،ديناصور صغير،ساعي بريد،مزارع نشيط،بطريق تائه،أسد خجول،نملة مجتهدة،ملك نائم،بحّار مغامر،صقر نبيل،تاجر ذكي،رسام مبدع`;
+D.storyB=`في السوق القديم،على سطح القمر،في قاع البحر،في ليلة العيد،داخل مكتبة مهجورة،في صحراء الربع الخالي،على قمة جبل شمس،في المطبخ،في محطة القطار،داخل قلعة نزوى،في حديقة الحيوان،أثناء عاصفة رملية،في عرس القرية،في المطار،على جزيرة مجهولة،في المدرسة صباحاً،تحت المطر،في سوق السمك،داخل لعبة فيديو،في كهف مظلم،في حفلة مفاجئة،على ظهر سفينة،في الوادي،في سباق الهجن،في المستشفى،داخل غابة كثيفة،فوق سحابة،في يوم شديد الحرارة،في مدينة الألعاب،في منتصف الليل`;
+D.storyC=`مفتاح ذهبي،خريطة قديمة،فانوس رمضان،حذاء سحري،كعكة عملاقة،رسالة غامضة،بالون أحمر،ساعة معطلة،دلّة قهوة،مظلة مثقوبة،صندوق مقفل،خاتم لامع،قلم يتكلم،بيضة عملاقة،طائرة ورقية،هاتف قديم،كنز مدفون،سلة تمر،مرآة سحرية،جرس صغير،كتاب ممزق،سجادة طائرة،قبعة غريبة،تلسكوب،قطعة شوكولاتة،زجاجة فيها رسالة،دراجة مكسورة،خنجر فضي،لؤلؤة نادرة،بطاقة دعوة`;
+D.secret=`
+حيوانات|زرافة،بطريق،تمساح،حرباء،قنفذ،فراشة،نحلة،دلفين،ببغاء،أخطبوط
+أكلات|مجبوس،كبسة،هريس،شاورما،فلافل،بيتزا،مندي،ثريد،لقيمات،كنافة
+أماكن|مطار،مستشفى،مكتبة،ملعب،سينما،شاطئ،صحراء،سوق،مدرسة،حديقة الحيوان
+أدوات|مظلة،مقص،مكنسة،مفتاح،ساعة يد،منظار،بوصلة،مطرقة،مسطرة،مكواة
+مهن|طيار،رائد فضاء،إطفائي،حلاق،خباز،مصوّر،نجار،طبيب أسنان،ساعي بريد،صياد
+أفعال (مثّلها)|يتزلج،يسبح،يعطس،يتثاءب،يصطاد،يخيط،يقود دراجة،يطبخ،يرسم،يتسلق جبلاً
+أشياء في البيت|ثلاجة،غسالة،مروحة،تلفاز،وسادة،ستارة،مرآة،سجادة،مصباح،مكيّف
+رياضات|كرة القدم،سباحة،تنس،سباق الهجن،فروسية،كرة السلة،ملاكمة،رماية،غطس،تزلج
+طبيعة|بركان،قوس قزح،شلال،زلزال،عاصفة رملية،كسوف،واحة،كثبان رملية،جزيرة،ضباب
+وسائل نقل|قطار،غواصة،منطاد،سفينة،دراجة نارية،صاروخ،مروحية،حافلة،قارب،تلفريك
+`;
+/* ======================= بنك المحتوى (2) ======================= */
+D.syn=`
+شجاع|جريء، باسل، مقدام
+جميل|حسن، بديع، وسيم
+سريع|عاجل، مسرع، خاطف
+كبير|ضخم، عظيم، هائل
+صغير|ضئيل، دقيق، يسير
+سعيد|فرحان، مسرور، مبتهج
+حزين|كئيب، مهموم، مغموم
+ذكي|فطن، نبيه، لبيب
+غني|ثري، موسر، ميسور
+فقير|معدم، محتاج، معوز
+بيت|منزل، دار، مسكن
+طريق|درب، سبيل، شارع
+قوي|متين، شديد، صلب
+ضعيف|واهن، هزيل، نحيل
+قديم|عتيق، بالٍ، أثري
+جديد|حديث، مستحدث، طازج
+كريم|جواد، سخي، معطاء
+بخيل|شحيح، مقتّر، ممسك
+صديق|رفيق، خليل، صاحب
+عدو|خصم، غريم، مناوئ
+غضب|سخط، حنق، غيظ
+خوف|فزع، رعب، هلع
+نور|ضوء، سنا، بريق
+ظلام|عتمة، ظلمة، دجى
+مطر|غيث، وابل، هطول
+ريح|هواء، نسيم، إعصار
+كلام|حديث، قول، نطق
+صمت|سكوت، هدوء، سكون
+فرح|سرور، بهجة، غبطة
+تعب|إرهاق، نصب، عناء
+عمل|شغل، مهنة، وظيفة
+علم|معرفة، فهم، إدراك
+عطش|ظمأ، صدى، أوام
+طعام|أكل، غذاء، زاد
+ذهب (فعل)|مضى، رحل، انصرف
+جاء|أتى، حضر، قدم
+نظر|رأى، شاهد، أبصر
+قال|تكلّم، نطق، ذكر
+جلس|قعد، استقر، مكث
+نام|رقد، غفا، هجع
+أكل|تناول، طعم، التهم
+شرب|ارتوى، احتسى، تجرّع
+بكى|نحب، دمع، انتحب
+ضحك|قهقه، ابتسم، تبسّم
+ركض|جرى، عدا، هرول
+مشى|سار، خطا، تمشّى
+بدأ|شرع، ابتدأ، استهلّ
+انتهى|فرغ، اختتم، أتمّ
+فهم|أدرك، استوعب، وعى
+نسي|سها، غفل، تناسى
+حب|ودّ، محبة، مودّة
+كره|بغض، مقت، نفور
+جبل|طود، شاهق، قمة
+بحر|يمّ، محيط، لُجّة
+شمس|ذُكاء، غزالة، جونة
+قمر|بدر، هلال، ساهور
+ليل|دجى، غسق، ظلام
+صباح|فجر، ضحى، بُكرة
+سيف|حسام، مهنّد، صارم
+أسد|ليث، ضرغام، غضنفر
+حصان|جواد، فرس، خيل
+جمل|بعير، ناقة، مطيّة
+ذئب|سرحان، سِيد، أوس
+وجه|محيّا، طلعة، سحنة
+عين|مقلة، بصر، ناظر
+رأس|هامة، قمة، يافوخ
+قلب|فؤاد، لبّ، جنان
+صبر|تحمّل، جلد، أناة
+أمل|رجاء، طموح، تفاؤل
+خطأ|غلط، زلّة، هفوة
+صواب|صحيح، حق، سداد
+كذب|افتراء، بهتان، زور
+صدق|حق، أمانة، إخلاص
+سهل|يسير، هيّن، بسيط
+صعب|عسير، شاق، معقّد
+قريب|دانٍ، مجاور، وشيك
+بعيد|نائي، قاصٍ، شاسع
+طويل|مديد، ممتد، فارع
+قصير|وجيز، موجز، مختصر
+نظيف|طاهر، نقي، ناصع
+متّسخ|قذر، وسخ، دنس
+هادئ|ساكن، وادع، رزين
+حار|ساخن، لاهب، قائظ
+بارد|قارس، مثلّج، صقيعي
+مريض|عليل، سقيم، معتل
+غريب|عجيب، شاذ، طارئ
+مشهور|معروف، شهير، ذائع الصيت
+مهم|ضروري، جوهري، أساسي
+كثير|وفير، غزير، جمّ
+قليل|يسير، نادر، شحيح
+هدية|عطية، منحة، تحفة
+سفر|رحلة، ترحال، سياحة
+وطن|بلد، موطن، ديار
+حديقة|بستان، روضة، جنينة
+باب|مدخل، بوابة، منفذ
+نافذة|شبّاك، كُوّة، طاقة
+كتاب|سِفر، مؤلَّف، مصنَّف
+قلم|يراع، مِرقم، ريشة
+رسالة|خطاب، مكتوب، برقية
+مال|ثروة، نقود، رزق
+عزم|إرادة، تصميم، همّة
+فوز|نصر، ظفر، نجاح
+هزيمة|خسارة، إخفاق، انكسار
+`;
+D.facts=`
+عدد أيام الأسبوع|7
+عدد أشهر السنة|12
+عدد فصول السنة|4
+عدد ساعات اليوم|24
+عدد دقائق الساعة|60
+عدد أصابع اليد الواحدة|5
+عدد أرجل العنكبوت|8
+عدد أرجل الحشرة|6
+عدد أذرع الأخطبوط|8
+عدد أضلاع المثلث|3
+عدد أضلاع المربع|4
+عدد أضلاع المسدس|6
+عدد قارات العالم|7
+عدد ألوان قوس قزح|7
+عدد لاعبي فريق كرة القدم في الملعب|11
+عدد حروف الهجاء العربية|28
+عدد الصلوات المفروضة|5
+عدد أركان الإسلام|5
+عدد عجلات الدراجة الهوائية|2
+عدد أرجل القطة|4
+عدد أيام شهر فبراير في السنة العادية|28
+عدد كواكب المجموعة الشمسية|8
+عدد أجزاء القرآن الكريم|30
+عدد أسنان الإنسان البالغ|32
+عدد حواس الإنسان|5
+عدد أصابع اليدين والقدمين معاً|20
+عدد زوايا المستطيل|4
+عدد قلوب الأخطبوط|3
+عدد عيون الإنسان|2
+عدد ثواني الدقيقة|60
+عدد لاعبي فريق كرة السلة في الملعب|5
+عدد دول مجلس التعاون الخليجي|6
+عدد محافظات سلطنة عُمان|11
+عدد أجنحة العصفور|2
+عدد أضلاع المثمن|8
+عدد أيام شهر أبريل|30
+`;
+D.riddles=`
+ما الشيء الذي كلما أخذت منه كَبُر؟|الحفرة
+له أسنان ولا يعض، فما هو؟|المشط
+يمشي بلا رجلين ويبكي بلا عينين، فما هو؟|السحاب/الغيم
+يكتب ولا يقرأ، فما هو؟|القلم
+بيت بلا أبواب ولا نوافذ، فما هو؟|البيضة
+شيء تراه في الليل ثلاث مرات وفي النهار مرة واحدة؟|اللام/حرف اللام
+يرى كل شيء وليس له عينان، فما هو؟|المرآة
+له رقبة وليس له رأس، فما هو؟|الزجاجة/القارورة
+يسمع بلا أذن ويتكلم بلا لسان، فما هو؟|الهاتف
+شيء يوجد في القرن مرة وفي الدقيقة مرتين ولا يوجد في الساعة؟|القاف/حرف القاف
+يسير بلا رجلين ولا يدخل إلا بالأذنين، فما هو؟|الصوت
+إذا لمسته صاح، فما هو؟|الجرس
+أخضر في الأرض، أسود في السوق، أحمر في البيت؟|الشاي
+له عين ولا يرى، فما هو؟|الإبرة
+ما الشيء الذي تقطّعه وتبكي عليه؟|البصل
+تاج على رأسه وليس ملكاً، فمن هو؟|الديك
+يقرصك ولا تراه، فما هو؟|الجوع
+أنا ابن الماء، فإن وضعوني في الماء متّ، فمن أنا؟|الثلج/الملح
+يحملك وتحمله، فما هو؟|الحذاء
+له أوراق وليس نباتاً، وله جلد وليس حيواناً؟|الكتاب
+يجري ولا يمشي، فما هو؟|النهر/الماء
+لا يمشي إلا بالضرب، فما هو؟|المسمار
+يجمع النقود ولا يصرفها، فما هو؟|الحصالة
+له وجه وعقارب ولا يلدغ، فما هو؟|الساعة
+يدور حول البيت ولا يتحرك، فما هو؟|السور
+يصعد ولا ينزل أبداً، فما هو؟|العمر
+ليس له بداية ولا نهاية، فما هو؟|الدائرة
+يمشي معك في الشمس ويختفي في الظلام؟|الظل
+كلما زاد نقص، فما هو؟|العمر
+شيء إذا أكلته كله استفدت، وإذا أكلت نصفه مِتّ؟|السمسم
+`;
+D.odd=`
+تفاح،موز،جزر،عنب|جزر|الجزر من الخضار والبقية فواكه
+أسد،نمر،فهد،بقرة|بقرة|البقرة ليست من الحيوانات المفترسة
+أحمر،أزرق،كرسي،أخضر|كرسي|الكرسي ليس لوناً
+مسقط،دبي،القاهرة،الأمازون|الأمازون|الأمازون نهر والبقية مدن
+قلم،ممحاة،مسطرة،ملعقة|ملعقة|الملعقة ليست من الأدوات المدرسية
+سيارة،قطار،طائرة،ثلاجة|ثلاجة|الثلاجة ليست وسيلة نقل
+عين،أذن،أنف،قميص|قميص|القميص ليس من أعضاء الجسم
+الأحد،الإثنين،مارس،الجمعة|مارس|مارس شهر والبقية أيام
+2،4،7،8|7|7 عدد فردي والبقية زوجية
+3،5،9،11|9|9 ليس عدداً أولياً
+نسر،صقر،بطريق،حمامة|بطريق|البطريق لا يطير
+دلفين،حوت،قرش،فقمة|قرش|القرش سمكة والبقية ثدييات
+مثلث،مربع،دائرة،مكعب|مكعب|المكعب مجسّم ثلاثي الأبعاد
+عود،كمان،بيانو،مطرقة|مطرقة|المطرقة ليست آلة موسيقية
+عطارد،الزهرة،المريخ،القمر|القمر|القمر تابع وليس كوكباً
+ذهب،فضة،حديد،خشب|خشب|الخشب ليس معدناً
+شاي،قهوة،حليب،خبز|خبز|الخبز ليس مشروباً
+طبيب،ممرض،صيدلي،نجار|نجار|البقية يعملون في المجال الصحي
+كرة القدم،كرة السلة،كرة الطائرة،الشطرنج|الشطرنج|الشطرنج ليست لعبة كرة
+يناير،فبراير،رمضان،مارس|رمضان|رمضان شهر هجري والبقية ميلادية
+مصر،الأردن،فرنسا،عمان|فرنسا|فرنسا ليست دولة عربية
+نحلة،فراشة،عنكبوت،ذبابة|عنكبوت|العنكبوت ليس حشرة (له ثمانية أرجل)
+ماء،عصير،حليب،ثلج|ثلج|الثلج صلب والبقية سوائل
+مطرقة،مفك،منشار،فرشاة أسنان|فرشاة أسنان|ليست من أدوات النجارة
+شمال،جنوب،شرق،فوق|فوق|فوق ليس اتجاهاً جغرافياً
+ثانية،دقيقة،ساعة،متر|متر|المتر وحدة طول والبقية وحدات زمن
+كيلوغرام،غرام،طن،لتر|لتر|اللتر وحدة حجم والبقية وحدات وزن
+خروف،ماعز،بقرة،ذئب|ذئب|الذئب حيوان بري مفترس
+فيل،زرافة،أسد،بطريق|بطريق|البطريق طائر والبقية ثدييات
+الرياض،جدة،مكة،بغداد|بغداد|بغداد في العراق والبقية في السعودية
+صلالة،نزوى،صحار،الدوحة|الدوحة|الدوحة في قطر والبقية في عُمان
+سعيد،فرحان،مسرور،حزين|حزين|حزين عكس البقية
+كبير،ضخم،هائل،صغير|صغير|صغير عكس البقية
+ربيع،صيف،خريف،مطر|مطر|المطر ليس فصلاً
+باب،نافذة،جدار،شجرة|شجرة|الشجرة ليست جزءاً من البيت
+معطف،قميص،جوارب،مظلة|مظلة|المظلة ليست ملبوساً
+ملعقة،شوكة،سكين،وسادة|وسادة|الوسادة ليست من أدوات الطعام
+عسل،سكر،تمر،ليمون|ليمون|الليمون حامض والبقية حلوة
+6،12،18،25|25|25 ليس من مضاعفات 6
+10،20،30،45|45|45 ليس من مضاعفات 10
+100،81،64،50|50|50 ليس مربعاً كاملاً
+بحر،محيط،نهر،جبل|جبل|الجبل ليس مسطحاً مائياً
+طماطم،خيار،بصل،فراولة|فراولة|الفراولة فاكهة والبقية خضار
+أب،أم،أخ،جار|جار|الجار ليس من الأسرة
+طاولة،كرسي،سرير،سيارة|سيارة|السيارة ليست أثاثاً
+ثعبان،سحلية،تمساح،ضفدع|ضفدع|الضفدع برمائي والبقية زواحف
+معدة،كبد،رئة،ركبة|ركبة|الركبة ليست عضواً داخلياً
+أ،ب،ت،5|5|5 رقم والبقية حروف
+بيانو،جيتار،طبل،ميكروفون|ميكروفون|الميكروفون ليس آلة موسيقية
+القدس،مكة،المدينة،باريس|باريس|باريس ليست من المدن المقدسة
+`;
+D.bank=`
+مدرسة|مكان نتعلم فيه
+قمر|يضيء السماء ليلاً
+شمس|نجم نهاري يمنحنا الضوء والدفء
+بحر|ماء مالح واسع
+نخلة|شجرة تعطينا التمر
+جمل|سفينة الصحراء
+كتاب|خير جليس في الزمان
+قلم|أداة للكتابة
+مفتاح|يفتح الأبواب المغلقة
+سيارة|وسيلة نقل بأربع عجلات
+طائرة|تحلّق في السماء وتنقل المسافرين
+مستشفى|مكان علاج المرضى
+مطبخ|غرفة إعداد الطعام
+حديقة|مكان فيه أشجار وزهور
+فراشة|حشرة ملونة الأجنحة
+زرافة|أطول الحيوانات رقبة
+أسد|ملك الغابة
+فيل|حيوان ضخم له خرطوم
+برتقال|فاكهة حمضية لونها اسمها
+تفاح|فاكهة حمراء أو خضراء
+ليمون|فاكهة حامضة صفراء
+رمان|فاكهة حباتها حمراء كالياقوت
+عسل|غذاء يصنعه النحل
+خبز|يُصنع من الدقيق ونأكله يومياً
+حليب|شراب أبيض مفيد للعظام
+قهوة|مشروب يُقدّم مع التمر للضيوف
+مظلة|نحتمي بها من المطر
+ساعة|تخبرنا بالوقت
+هاتف|جهاز للاتصال
+مرآة|نرى فيها انعكاسنا
+وسادة|نضع عليها رؤوسنا عند النوم
+نافذة|فتحة في الجدار للضوء والهواء
+مسجد|بيت من بيوت الله
+سوق|مكان البيع والشراء
+مطار|مكان إقلاع الطائرات وهبوطها
+قطار|يسير على قضبان حديدية
+سفينة|تبحر فوق الماء
+غيمة|تحمل المطر في السماء
+مطر|ماء ينزل من السماء
+ثلج|ماء متجمد
+بركان|جبل يقذف الحمم
+صحراء|أرض رملية واسعة
+جبل|أرض مرتفعة عالية
+نهر|ماء عذب يجري
+جزيرة|أرض يحيط بها الماء
+صقر|طائر جارح يعشقه العرب
+حصان|حيوان أصيل يُركب
+غزال|حيوان رشيق سريع
+ثعلب|يُضرب به المثل في المكر
+أرنب|حيوان أذناه طويلتان
+سلحفاة|حيوان بطيء يحمل بيته
+دلفين|حيوان بحري ذكي
+نحلة|حشرة نشيطة تصنع العسل
+نملة|حشرة صغيرة مثال للاجتهاد
+طبيب|يعالج المرضى
+معلم|ينقل العلم للطلاب
+نجار|يصنع الأثاث من الخشب
+خباز|يصنع الخبز
+طيار|يقود الطائرة
+مهندس|يصمم المباني والآلات
+رسام|يبدع اللوحات بالألوان
+صياد|يصطاد السمك
+كرسي|نجلس عليه
+طاولة|نضع عليها الطعام
+سرير|ننام عليه
+باب|مدخل البيت
+ثلاجة|تحفظ الطعام بارداً
+مكنسة|أداة التنظيف
+شمعة|تذوب لتضيء
+مصباح|يضيء الغرفة
+قميص|ملبس له أزرار
+حذاء|نلبسه في أقدامنا
+خاتم|حلية تُلبس في الإصبع
+عقد|حلية تُلبس في العنق
+وردة|زهرة جميلة الرائحة
+شجرة|لها جذع وأغصان وأوراق
+عين|عضو البصر
+أذن|عضو السمع
+أنف|عضو الشم
+لسان|عضو الذوق والكلام
+قلب|يضخ الدم في الجسم
+رمضان|شهر الصيام
+عيد|يوم فرح وتهنئة
+ضيف|زائر نكرمه
+كرم|صفة الجود والسخاء
+صبر|مفتاح الفرج
+صدق|عكس الكذب
+فرح|عكس الحزن
+نجاح|ثمرة الجد والاجتهاد
+ذهب|معدن نفيس أصفر
+فضة|معدن نفيس أبيض
+حديد|معدن قوي تُصنع منه الجسور
+ملح|نضيفه للطعام لتمليحه
+سكر|يحلّي الشاي
+أرز|حبوب بيضاء نطبخها
+تمر|ثمر النخيل
+بيت|نسكن فيه
+مدينة|تجمّع سكاني كبير
+وطن|البلد الذي ننتمي إليه
+علم|راية الوطن
+كرة|لعبة مستديرة
+ملعب|مكان المباريات
+سباحة|رياضة في الماء
+دراجة|لها عجلتان ونحرّكها بالبدّالات
+قارب|وسيلة صغيرة للتنقل في الماء
+صاروخ|ينطلق إلى الفضاء
+نجمة|تلمع في السماء ليلاً
+كوكب|جرم يدور حول الشمس
+فضاء|ما وراء الغلاف الجوي
+هلال|بداية الشهر القمري
+ربيع|فصل الزهور
+شتاء|فصل البرد والمطر
+صيف|فصل الحر
+خريف|فصل تساقط الأوراق
+فجر|أول ضوء الصباح
+ليل|وقت الظلام والنوم
+حلم|ما نراه أثناء النوم
+لؤلؤ|كنز يُستخرج من المحار
+محار|يخرج منه اللؤلؤ
+خنجر|رمز عماني تقليدي يُلبس في الحزام
+دلة|إبريق القهوة العربية
+فنجان|كوب صغير للقهوة
+بخور|يعطّر المجالس بدخانه
+عطر|رائحة زكية في قارورة
+مكتبة|مكان الكتب
+رسالة|نكتبها ونرسلها
+بريد|ينقل الرسائل
+جسر|يربط بين ضفتين
+طريق|نسير عليه
+قلعة|حصن تاريخي
+متحف|يعرض الآثار
+`;
+D.scratch=`
+فواكه|🍎 تفاحة،🍌 موزة،🍇 عنب،🍉 بطيخ،🍓 فراولة،🍍 أناناس،🥭 مانجو،🍒 كرز،🍑 خوخ،🥝 كيوي،🍋 ليمون،🍊 برتقال
+خضار|🥕 جزر،🌽 ذرة،🍆 باذنجان،🥦 بروكلي،🥒 خيار،🌶️ فلفل حار،🧅 بصل،🧄 ثوم،🍅 طماطم،🥔 بطاطا
+حيوانات|🦁 أسد،🐘 فيل،🦒 زرافة،🐪 جمل،🐎 حصان،🦓 حمار وحشي،🐢 سلحفاة،🐬 دلفين،🦈 قرش،🐙 أخطبوط،🦜 ببغاء،🦉 بومة،🐧 بطريق،🦋 فراشة،🐝 نحلة،🦀 سلطعون،🐊 تمساح،🦔 قنفذ
+أشياء|⏰ منبّه،☂️ مظلة،🔑 مفتاح،💡 مصباح،📚 كتب،✏️ قلم رصاص،🎒 حقيبة مدرسية،🕶️ نظارة شمسية،⌚ ساعة يد،📷 كاميرا،🎈 بالون،🎁 هدية،🧸 دب لعبة،🪁 طائرة ورقية،🕯️ شمعة،🧭 بوصلة،🔭 تلسكوب،⚽ كرة قدم،🎸 جيتار،🥁 طبل
+مواصلات|🚗 سيارة،🚌 حافلة،🚲 دراجة،✈️ طائرة،🚀 صاروخ،🚢 سفينة،🚁 مروحية،🚂 قطار،🛶 قارب،🚒 سيارة إطفاء
+طبيعة|🌋 بركان،🌈 قوس قزح،🌙 هلال،⭐ نجمة،☀️ شمس،🌵 صبّار،🌴 نخلة،🌻 دوّار الشمس،🌹 وردة،❄️ ندفة ثلج،⛰️ جبل،🏝️ جزيرة
+أطعمة|🍕 بيتزا،🍔 برجر،🍩 دونات،🍦 آيس كريم،🧁 كب كيك،🥐 كرواسون،🍿 فشار،🥚 بيضة،🧀 جبن،🍯 عسل،☕ قهوة،🍫 شوكولاتة
+أماكن|🏰 قلعة،🕌 مسجد،🏥 مستشفى،🏫 مدرسة،🎡 عجلة دوّارة،🗼 برج،⛺ خيمة،🏟️ ملعب
+`;
+/* ======================= بنك المحتوى (3) ======================= */
+D.guess=`
+الجمل|حيوان|أعيش في بيئة قاسية|أستطيع البقاء أياماً دون ماء|على ظهري سنام|يسمونني سفينة الصحراء
+النخلة|نبات|أعيش طويلاً وأحب الشمس|أوراقي تسمى سعفاً|يُصنع من خوصي الحصير والسلال|ثمري التمر
+القمر|في السماء|لا أضيء بنفسي|يتغير شكلي كل ليلة|يبدأ بي الشهر الهجري|أكون بدراً في منتصف الشهر
+المظلة|أداة|أكون مطوية غالباً|أُفتح عند الحاجة|لي مقبض وقماش مشدود|أحميك من المطر والشمس
+البطريق|حيوان|لدي جناحان|لكني لا أطير|أسبح بمهارة في المياه الباردة|ألبس بدلة سوداء وبيضاء
+الساعة|أداة|لي وجه بلا عيون|لي عقارب لا تلدغ|أعمل ليلاً ونهاراً|أخبرك بالوقت
+الأهرامات|معلم|عمري آلاف السنين|بُنيت من حجارة ضخمة|شكلي هندسي مدبب|أقف شامخة في الجيزة
+برج خليفة|معلم|أنا مبنى|أرتفع أكثر من 800 متر|أقع في الإمارات|أنا أطول برج في العالم
+الهاتف الذكي|جهاز|تحملني معك أينما ذهبت|لي شاشة لمس|أصوّر وأتصل وأرسل الرسائل|صرت ذكياً بعد أن كنت أتصل فقط
+النحلة|حشرة|أعمل في جماعة منظمة|لنا ملكة واحدة|أزور الأزهار كل يوم|أصنع العسل
+البركان|ظاهرة طبيعية|قد أبقى هادئاً سنوات طويلة|في باطني حرارة هائلة|إذا ثرت خرج مني الدخان والرماد|أقذف الحمم المنصهرة
+قوس قزح|ظاهرة طبيعية|أظهر بعد المطر أحياناً|لا يمكن لمسي|أتشكل من ضوء الشمس وقطرات الماء|لي سبعة ألوان
+الصقر|طائر|أنا رمز للعزة والأنفة|بصري حاد جداً|يدرّبني العرب على الصيد|تقام لي مهرجانات ومزاينات
+الخنجر العماني|رمز تراثي|أُلبس في المناسبات|أتزيّن بالفضة|أوضع في الحزام عند الوسط|أنا في شعار سلطنة عُمان
+القهوة العربية|مشروب|يقدمني الكرام للضيوف|أُصبّ في فنجان صغير|أُطيّب بالهيل والزعفران|يُقدَّم معي التمر
+المكتبة|مكان|يسودني الهدوء|في رفوفي كنوز|تأتي إليّ لتقرأ وتستعير|أنا بيت الكتب
+الطبيب|مهنة|أرتدي معطفاً أبيض|أستخدم السماعة|أكتب الوصفات|أعالج المرضى
+الإطفائي|مهنة|أعمل في فريق|أرتدي خوذة وملابس خاصة|أستخدم خراطيم المياه|أطفئ الحرائق
+الزرافة|حيوان|أعيش في أفريقيا|جلدي مرقّط|آكل أوراق الأشجار العالية|أنا أطول الحيوانات
+الفيل|حيوان|ذاكرتي قوية جداً|لي أذنان كبيرتان|أنا أضخم حيوان بري|أشرب بخرطومي
+الحوت الأزرق|حيوان|أعيش في المحيطات|أتنفس الهواء رغم أنني بحري|أنا أكبر حيوان على الأرض|في اسمي لون
+الشمعة|أداة|أكون طويلة ثم أقصر|تسيل مني دموع من شمع|أحتاج إلى عود ثقاب|أضيء وأنا أذوب
+الكعبة المشرفة|مكان مقدس|يقصدني الملايين|يكسوني ثوب أسود مطرّز|يطوف الناس حولي|أقع في مكة المكرمة
+الدراجة الهوائية|وسيلة نقل|صديقة للبيئة|لا أحتاج وقوداً|لي جرس وسلسلة|لي عجلتان وبدّالات
+الطائرة الورقية|لعبة|أحب الرياح|أُصنع من الورق والعصيّ الخفيفة|يمسكني الطفل بخيط|أطير عالياً في السماء
+الكرسي|أثاث|لي أرجل لكني لا أمشي|لي ظهر لكني لا أنحني|أكون في كل بيت ومدرسة|تجلس عليّ
+الثلاجة|جهاز|أعمل ليلاً ونهاراً بلا توقف|أكون في المطبخ|يضيء داخلي عند فتحي|أحفظ الطعام بارداً
+المرآة|أداة|لا أتكلم لكني أكرر حركاتك|أُعلّق على الجدار غالباً|إذا انكسرت صرت قطعاً|ترى نفسك فيّ
+البوصلة|أداة|استخدمني البحارة قديماً|لي إبرة مغناطيسية|لا أحتاج بطارية|أشير دائماً إلى الشمال
+التلسكوب|أداة|أحب الليالي الصافية|أقرّب البعيد|يستخدمني الفلكيون|أرى بي النجوم والكواكب
+ابن بطوطة|شخصية تاريخية|ولدت في طنجة|قضيت نحو ثلاثين عاماً في الترحال|زرت الصين والهند وأفريقيا|أُلّفت رحلتي في كتاب تحفة النظار
+ابن سينا|شخصية تاريخية|عالم موسوعي|ولدت قرب بخارى|لُقّبت بالشيخ الرئيس|ألّفت كتاب القانون في الطب
+الخوارزمي|شخصية تاريخية|عالم في بيت الحكمة ببغداد|اشتهرت بالرياضيات والفلك|اشتُقت كلمة الخوارزمية من اسمي|أنا مؤسس علم الجبر
+صلاح الدين الأيوبي|شخصية تاريخية|قائد مسلم شهير|أسست الدولة الأيوبية|اشتهرت بالعدل والتسامح|حرّرت القدس بعد معركة حطين
+عباس بن فرناس|شخصية تاريخية|عشت في الأندلس|كنت عالماً ومخترعاً|صنعت جناحين من الريش|من أوائل من حاولوا الطيران
+ابن الهيثم|شخصية تاريخية|عالم من البصرة|درست الضوء والإبصار|ألّفت كتاب المناظر|يلقبونني أبا البصريات
+أحمد بن ماجد|شخصية تاريخية|بحّار عربي شهير|ولدت في جلفار|ألّفت كتاب الفوائد في أصول علم البحر|لُقّبت بأسد البحار
+عنترة بن شداد|شخصية تاريخية|شاعر جاهلي|اشتهرت بالفروسية والشجاعة|أنا من شعراء المعلقات|أحببت ابنة عمي عبلة
+حاتم الطائي|شخصية تاريخية|عشت في الجاهلية|كنت شاعراً وسيداً في قومي|ذبحت فرسي لأطعم ضيوفي|يُضرب بي المثل في الكرم
+المتنبي|شخصية تاريخية|شاعر من العصر العباسي|مدحت سيف الدولة الحمداني|قلت: الخيل والليل والبيداء تعرفني|اسمي أحمد بن الحسين الكوفي
+سور الصين العظيم|معلم|بُنيت على مدى قرون|طولي آلاف الكيلومترات|شُيّدت للحماية من الغزاة|أقع في الصين
+برج إيفل|معلم|بُنيت من الحديد|عمري أكثر من 130 عاماً|كنت مثار جدل عند بنائي|أقف في باريس
+قلعة نزوى|معلم|بُنيت في القرن السابع عشر|لي برج دائري ضخم|أقع بجوار سوق شهير|أنا في مدينة نزوى العمانية
+البيتزا|طعام|أصلي من إيطاليا|أكون دائرية غالباً|أُخبز في الفرن|عليّ جبن وصلصة طماطم
+الشاورما|طعام|أُشوى وأنا أدور|أُقطّع شرائح رفيعة|أُلفّ في الخبز|من أشهر أكلات الشارع العربية
+الكنافة|حلويات|أشتهر في نابلس وبلاد الشام|فيّ جبن أو قشطة|يُسكب عليّ القطر|لوني برتقالي ذهبي
+البيضة|طعام|لي قشرة هشة|داخلي أبيض وأصفر|يمكن سلقي أو قليي|تضعني الدجاجة
+البطيخ|فاكهة|أكون ثقيلاً|قشرتي خضراء|داخلي أحمر وفيه بذور سوداء|أنا فاكهة الصيف المنعشة
+الأناناس|فاكهة|أنا استوائي|قشرتي خشنة|على رأسي تاج من الأوراق|طعمي حلو حامض
+الزيتون|ثمر|شجرتي معمّرة|أكون أخضر أو أسود|يُستخرج مني زيت|أغصاني رمز للسلام
+الملح|مادة|لا غنى عني في المطبخ|أذوب في الماء|يستخرجونني من البحر|لوني أبيض وطعمي مالح
+السكر|مادة|لوني أبيض غالباً|أذوب في الشاي|يحبني الأطفال|أحلّي الطعام
+الشاي|مشروب|أصلي أوراق نبات|أُشرب ساخناً غالباً|أكون أسود أو أخضر|يُضاف إليّ النعناع أحياناً
+الثلج|طبيعة|أكون بارداً جداً|أذوب في الحرارة|أغطي الجبال شتاءً|أنا ماء متجمد
+الصحراء|مكان|أكون حارة نهاراً باردة ليلاً|في أرضي كثبان|يعيش فيّ الجمل|أنا بحر من الرمال
+الواحة|مكان|أنا بقعة خضراء|تحيط بي الرمال|فيّ ماء ونخيل|يستريح عندي المسافرون
+المحيط|طبيعة|أنا واسع جداً|مائي مالح|أغطي معظم سطح الأرض|أكبرنا يسمى الهادئ
+الشمس|في السماء|أنا نجم|أبعد عن الأرض نحو 150 مليون كيلومتر|بدوني لا حياة|أشرق كل صباح
+المريخ|كوكب|أنا رابع كواكب المجموعة الشمسية|لي قمران صغيران|أُرسلت إليّ مركبات كثيرة|يسمونني الكوكب الأحمر
+زحل|كوكب|أنا كوكب غازي|حجمي كبير جداً|كثافتي أقل من الماء|تحيط بي حلقات جميلة
+الإنترنت|اختراع|لا تراني لكنك تستخدمني|أربط العالم ببعضه|تحتاج شبكة لتصل إليّ|أنا الشبكة العنكبوتية
+الكاميرا|جهاز|أحتفظ باللحظات|لي عدسة|أحتاج إلى ضوء|ألتقط الصور
+التلفاز|جهاز|أكون في غرفة الجلوس|لي شاشة|أعرض الأخبار والبرامج|يتحكمون بي بجهاز تحكم
+الغسالة|جهاز|أعمل بالماء والكهرباء|أدور كثيراً|يوضع فيّ مسحوق|أنظف الملابس
+الكتاب|شيء|لي غلاف|لي صفحات كثيرة|يمكن أن أكون صديقك|أحمل المعرفة
+القلم|أداة|أكون في الحقيبة والجيب|أحتاج إلى حبر|بدوني لا تكتب|أنا أداة الكتابة
+الممحاة|أداة|أصغر مع الاستعمال|أنا صديقة قلم الرصاص|أصحح الأخطاء|أمحو ما كُتب
+الخيمة|مسكن|أُنصب وأُطوى|يأخذونني في الرحلات|أُصنع من القماش والأعمدة|سكنني البدو قديماً
+السفينة|وسيلة نقل|أكون ضخمة جداً|لي مرساة|أنقل البضائع والناس|أبحر في البحار
+القطار|وسيلة نقل|لي عربات كثيرة|أصفّر عند الانطلاق|لي محطات|أسير على قضبان
+الصاروخ|وسيلة|أنطلق بسرعة هائلة|أحتاج وقوداً كثيراً|تخرج النيران من ذيلي|أصل إلى الفضاء
+رائد الفضاء|مهنة|أتدرب سنوات طويلة|أرتدي بدلة خاصة|أطفو بلا وزن|أسافر إلى الفضاء
+المعلم|مهنة|لي طلاب كثيرون|أستخدم السبورة|أصحح الاختبارات|أنقل العلم
+الخباز|مهنة|أستيقظ مبكراً جداً|أعمل قرب نار الفرن|أعجن الدقيق|أصنع الخبز
+النجار|مهنة|أستخدم المنشار والمطرقة|أعمل بالخشب|أصنع الأبواب|أصنع الأثاث
+الحلاق|مهنة|أستخدم المقص والمشط|يجلس الزبون أمام المرآة|أحلق الذقن|أقص الشعر
+الشرطي|مهنة|أرتدي زياً رسمياً|أحفظ الأمن|أنظّم المرور|أساعد الناس عند الخطر
+الصياد|مهنة|أخرج قبل الفجر|أحتاج إلى الصبر|أستخدم الشبكة والسنّارة|أصطاد السمك
+المزارع|مهنة|أعمل تحت الشمس|أفرح بالمطر|أزرع البذور|أحصد المحصول
+السلحفاة|حيوان|أعيش طويلاً جداً|أمشي ببطء|أضع بيضي على الشاطئ|أحمل بيتي على ظهري
+القنفذ|حيوان|أنا صغير الحجم|أنشط في الليل|إذا خفت تكوّرت|جسمي مغطى بالأشواك
+الحرباء|حيوان|عيناي تتحركان كل واحدة وحدها|لساني طويل وسريع|أعيش على الأغصان|أغيّر لوني
+الببغاء|طائر|ريشي ملون|أعيش طويلاً|أحب الفواكه والبذور|أقلد كلام البشر
+البومة|طائر|أنشط في الليل|أدير رأسي كثيراً|عيناي كبيرتان|يربطونني بالحكمة في القصص
+الأخطبوط|حيوان|أعيش في البحر|لي ثلاثة قلوب|أطلق حبراً عند الخطر|لي ثمانية أذرع
+الدلفين|حيوان|أعيش في البحر|ذكي واجتماعي|أصدر صفيراً|أحب القفز فوق الأمواج
+الفراشة|حشرة|كنت يرقة|أجنحتي ملونة|أحب الأزهار|أمر بمرحلة الشرنقة
+العنكبوت|حيوان|لي ثمانية أرجل|لست حشرة|أنتظر فريستي بصبر|أنسج بيتاً من خيوط
+الأرنب|حيوان|أقفز بخفة|أحب الجزر|أذناي طويلتان|ذيلي قصير كالقطن
+الحصان|حيوان|لي حوافر|أُركب|يفخر العرب بأصالتي|صوتي صهيل
+الشطرنج|لعبة|لعبة ذهنية قديمة|أُلعب على رقعة مربعات|فيّ ملك ووزير|ينتهي اللعب بكش ملك
+البالون|لعبة|أكون خفيفاً|أحب الحفلات|أنفجر إذا ثقبتني|أنتفخ بالهواء
+الأرجوحة|لعبة|أكون في الحدائق|أتحرك للأمام والخلف|يحبني الأطفال|أُعلّق بالحبال أو السلاسل
+البرق|طبيعة|سريع جداً|أضيء السماء لحظة|يأتي بعدي صوت الرعد|أنا شرارة كهربائية في السماء
+الزلزال|ظاهرة طبيعية|أحدث فجأة|أهز الأرض|أقاس بمقياس ريختر|أنا اهتزاز القشرة الأرضية
+النظارة|أداة|لي عدستان|أجلس على الأنف|أساعد على الرؤية|ذراعاي على الأذنين
+المفتاح|أداة|أكون صغيراً|أعلّق في سلسلة|أدخل في القفل|أفتح الأبواب
+الخاتم|حلية|أكون مستديراً|قد يكون لي فص|أُصنع من الذهب أو الفضة|أُلبس في الإصبع
+الحقيبة المدرسية|أداة|لي سحّاب|أحمل الكتب والدفاتر|أكون على الظهر|يأخذني الطالب إلى المدرسة
+الوسادة|أداة|أكون ناعمة|محشوّة بالقطن أو الريش|أكون على السرير|تضع رأسك عليّ
+اللبان العماني|شيء تراثي|موطني ظفار|أُستخرج من شجرة|كنت سلعة تجارية ثمينة منذ آلاف السنين|إذا أحرقوني عطّرت المكان
+الدلّة|أداة|لي مقبض وفوهة طويلة|أُصنع من النحاس غالباً|أقف بجانب الفناجين|أصبّ القهوة العربية
+السدو|حرفة تراثية|حرفة يدوية قديمة|أُصنع من صوف الغنم والإبل|ألواني زاهية ونقوشي هندسية|تنسجني نساء البادية
+`;
+D.wrong=`
+كم عدد أيام الأسبوع؟|7
+ما لون السماء في النهار الصافي؟|أزرق
+ما عاصمة سلطنة عمان؟|مسقط
+كم عدد أرجل القطة؟|4
+ماذا نشرب عندما نعطش؟|الماء
+ما الحيوان الذي يقول مياو؟|القطة
+ما لون الموز الناضج؟|أصفر
+كم ساعة في اليوم؟|24
+ماذا نستخدم لنكتب؟|القلم
+أين نطبخ الطعام؟|المطبخ
+ما الذي يضيء السماء ليلاً؟|القمر
+ماذا يصنع النحل؟|العسل
+كم عدد أصابع اليد الواحدة؟|5
+ماذا نلبس في أقدامنا؟|الحذاء
+بماذا نرى؟|بالعين
+بماذا نسمع؟|بالأذن
+ما عكس كلمة طويل؟|قصير
+ما الفصل الأشد حرارة؟|الصيف
+ما لون الحليب؟|أبيض
+ما الحيوان الملقب بملك الغابة؟|الأسد
+ماذا نستخدم لنفتح الباب المقفل؟|المفتاح
+ماذا تعطينا الدجاجة؟|البيض
+كم شهراً في السنة؟|12
+ما اسم الكوكب الذي نعيش عليه؟|الأرض
+على ماذا نضع رؤوسنا عند النوم؟|الوسادة
+ما الذي يطير في السماء وينقل المسافرين؟|الطائرة
+أين نذهب لنتعلم؟|المدرسة
+من يعالج المرضى؟|الطبيب
+ما لون العشب؟|أخضر
+ماذا نسمي الماء المتجمد؟|الثلج
+كم عجلة للدراجة الهوائية؟|2
+ماذا يأكل الأرنب في الرسوم المتحركة؟|الجزر
+ما أول حرف في الأبجدية العربية؟|الألف
+ما الوجبة التي نأكلها صباحاً؟|الفطور
+بماذا نعرف الوقت؟|الساعة
+ما عكس كلمة بارد؟|حار
+ما اسم شهر الصيام؟|رمضان
+ما الحيوان الذي يسمى سفينة الصحراء؟|الجمل
+على ماذا ننام؟|السرير
+من أي شيء يُصنع الخبز؟|الدقيق
+ماذا تعطينا البقرة؟|الحليب
+كم لوناً في قوس قزح؟|7
+من أين تشرق الشمس؟|الشرق
+ماذا نحمل لنحمي أنفسنا من المطر؟|المظلة
+بماذا نقص الورق؟|المقص
+ما الرقم الذي يأتي بعد 9؟|10
+بماذا ننظف أسناننا؟|فرشاة الأسنان
+ما لون الدم؟|أحمر
+ماذا نسمي من يقود الطائرة؟|الطيار
+ما الذي يضيء الغرفة ليلاً؟|المصباح
+كم رجلاً للعنكبوت؟|8
+ما الشجرة التي تعطينا التمر؟|النخلة
+ما أكبر قارة في العالم؟|آسيا
+ماذا نضع في الشاي ليصبح حلواً؟|السكر
+ما عكس كلمة نهار؟|ليل
+بماذا نتصل بأصدقائنا من بعيد؟|الهاتف
+ما لون الفحم؟|أسود
+في أي فصل تتساقط أوراق الأشجار؟|الخريف
+كم دقيقة في الساعة؟|60
+بماذا نأكل الحساء؟|الملعقة
+ما الحيوان الذي له خرطوم؟|الفيل
+من يصنع الخبز؟|الخباز
+بماذا نشم الروائح؟|بالأنف
+ما شكل كرة القدم؟|كروي
+بماذا نرى أنفسنا؟|المرآة
+أين يعيش السمك؟|في الماء
+ماذا نسمي صوت الأسد؟|زئير
+أين نشتري الأدوية؟|الصيدلية
+ما الحيوان الذي يحمل بيته على ظهره؟|السلحفاة
+ما عاصمة مصر؟|القاهرة
+ما عكس كلمة سعيد؟|حزين
+كم يساوي 2 + 2؟|4
+ماذا نقول بعد العطاس؟|الحمد لله
+ما اسم بيت النحل؟|الخلية
+ماذا نرسل بالبريد؟|الرسالة
+ما الحيوان الذي يقفز ويحمل صغيره في جراب؟|الكنغر
+ما لون البرتقالة؟|برتقالي
+ماذا نلبس في الشتاء ليدفئنا؟|المعطف
+ما أطول نهر في أفريقيا؟|النيل
+ماذا نسمي أخت الأم؟|الخالة
+ماذا نسمي أخا الأب؟|العم
+بماذا نحتفل بعد رمضان؟|عيد الفطر
+كم عيناً للإنسان؟|2
+ما الحيوان الذي يعطينا الصوف؟|الخروف
+أين تهبط الطائرات؟|المطار
+ما الحرف الأخير في الأبجدية العربية؟|الياء
+كم ضلعاً للمثلث؟|3
+ما لون الثلج؟|أبيض
+ما اسم صغير الكلب؟|جرو
+ماذا يشرب الرضيع؟|الحليب
+في أي يوم تُقام صلاة الجمعة؟|الجمعة
+ما الطائر الذي لا يطير ويعيش في القطب الجنوبي؟|البطريق
+ما الذي يُستخدم لإطفاء النار؟|الماء
+ما الذي يغرّد فوق الأشجار؟|العصفور
+بماذا نكتب على السبورة؟|الطباشير أو القلم
+كم قدماً للإنسان؟|2
+ما عكس كلمة فوق؟|تحت
+ما اسم أول شهر في السنة الميلادية؟|يناير
+ماذا نسمي من يعلّم الطلاب؟|المعلم
+ما المعدن الأصفر الثمين؟|الذهب
+`;
+D.xo=`
+ما أطول نهر في العالم؟|النيل
+ما عاصمة اليابان؟|طوكيو
+كم لاعباً في فريق كرة القدم داخل الملعب؟|11
+ما أكبر كوكب في المجموعة الشمسية؟|المشتري
+ما أسرع حيوان بري؟|الفهد
+ما عاصمة فرنسا؟|باريس
+كم عدد قارات العالم؟|7
+ما الغاز الذي نتنفسه لنعيش؟|الأكسجين
+ما أصغر دولة في العالم مساحة؟|الفاتيكان
+ما عاصمة المملكة العربية السعودية؟|الرياض
+ما المعدن السائل في درجة حرارة الغرفة؟|الزئبق
+كم ضلعاً للمسدس؟|6
+من اشتهر باختراع المصباح الكهربائي؟|توماس إديسون
+ما عاصمة الأردن؟|عمّان
+ما أعلى جبل في العالم؟|إيفرست
+ما عملة اليابان؟|الين
+ما أكبر صحراء حارة في العالم؟|الصحراء الكبرى
+كم سناً للإنسان البالغ؟|32
+ما الكوكب الأقرب إلى الشمس؟|عطارد
+ما أكبر محيط في العالم؟|المحيط الهادئ
+في أي قارة تقع مصر؟|أفريقيا
+ما لون حجر الزمرد؟|أخضر
+كم يوماً في السنة الكبيسة؟|366
+ما عاصمة تركيا؟|أنقرة
+ما اسم صغير الحصان؟|مُهر
+ما عاصمة المغرب؟|الرباط
+كم عظمة في جسم الإنسان البالغ؟|206
+ما أطول برج في العالم؟|برج خليفة
+ما عاصمة قطر؟|الدوحة
+ما الطائر الذي يرمز للسلام؟|الحمامة
+ما عاصمة البحرين؟|المنامة
+كم دقيقة في ساعتين؟|120
+ما اللغة الرسمية في البرازيل؟|البرتغالية
+ما عاصمة لبنان؟|بيروت
+ما أكبر عضو في جسم الإنسان؟|الجلد
+ما عاصمة العراق؟|بغداد
+كم لوناً في علم سلطنة عمان؟|3 (الأحمر والأبيض والأخضر)
+في أي مدينة يقع المسجد الأقصى؟|القدس
+ما عاصمة سوريا؟|دمشق
+ما أقرب نجم إلى الأرض؟|الشمس
+ما الحيوان الثديي الذي يبيض؟|خلد الماء
+ما أكبر دولة عربية مساحة؟|الجزائر
+ما عاصمة اليمن؟|صنعاء
+ما الحاسة الأقوى عند الكلب؟|الشم
+ما عاصمة السودان؟|الخرطوم
+كم جزءاً في القرآن الكريم؟|30
+ما عاصمة ليبيا؟|طرابلس
+ما أكبر جزيرة في العالم؟|غرينلاند
+ما عاصمة إيطاليا؟|روما
+ما عاصمة إسبانيا؟|مدريد
+ما عاصمة ألمانيا؟|برلين
+ما عاصمة بريطانيا؟|لندن
+ما عاصمة الصين؟|بكين
+ما عاصمة روسيا؟|موسكو
+ما عاصمة الهند؟|نيودلهي
+ما أكبر حيوان على الأرض؟|الحوت الأزرق
+كم كوكباً في المجموعة الشمسية؟|8
+من أي مادة يُصنع الزجاج أساساً؟|الرمل
+من مؤسس علم الجبر؟|الخوارزمي
+من صاحب كتاب القانون في الطب؟|ابن سينا
+ما أول سورة في القرآن الكريم؟|الفاتحة
+ما أطول سورة في القرآن الكريم؟|البقرة
+كم ركعة في صلاة الفجر؟|2
+ما الغاز الذي تمتصه النباتات من الهواء؟|ثاني أكسيد الكربون
+ما درجة غليان الماء المئوية؟|100
+ما درجة تجمد الماء المئوية؟|0
+ما أصغر قارة في العالم؟|أستراليا
+ما عملة سلطنة عمان؟|الريال العماني
+ما عملة الكويت؟|الدينار الكويتي
+ما عملة مصر؟|الجنيه المصري
+ما عملة الاتحاد الأوروبي؟|اليورو
+في أي سنة هبط الإنسان على القمر أول مرة؟|1969
+من أول إنسان مشى على القمر؟|نيل أرمسترونغ
+ما أكبر بحيرة في العالم؟|بحر قزوين
+ما أطول عظمة في جسم الإنسان؟|عظمة الفخذ
+ما الكوكب الملقب بالكوكب الأحمر؟|المريخ
+ما الحيوان الذي يغير لونه؟|الحرباء
+كم ضلعاً للمثمن؟|8
+ما اسم بيت الأسد؟|العرين
+ما اسم بيت الطائر؟|العش
+ماذا نسمي صوت الحصان؟|صهيل
+ماذا نسمي صوت الذئب؟|عواء
+ما اسم صغير الأسد؟|شبل
+ما اسم صغير البقرة؟|عجل
+ما اسم صغير الجمل؟|حُوار
+ما المدينة الملقبة بعروس البحر المتوسط؟|الإسكندرية
+ما المدينة الملقبة بمدينة الضباب؟|لندن
+ما المدينة السورية الملقبة بالشهباء؟|حلب
+ما أقدم جامعة في العالم ما زالت تعمل؟|جامعة القرويين
+كم لاعباً في فريق كرة السلة داخل الملعب؟|5
+ما أعلى جبل في سلطنة عمان؟|جبل شمس
+ما عاصمة الإمارات؟|أبوظبي
+ما عاصمة الكويت؟|مدينة الكويت
+ما عاصمة تونس؟|تونس
+ما عاصمة الجزائر؟|الجزائر
+ما المحيط الذي يقع بين أفريقيا وأستراليا؟|المحيط الهندي
+ما عدد أضلاع المستطيل؟|4
+ما الحيوان الذي ينام معلقاً رأساً على عقب؟|الخفاش
+ما اسم الحجر الكريم الأحمر؟|الياقوت
+ما العضو الذي يضخ الدم في الجسم؟|القلب
+`;
+D.extract=`
+دول|مصر،عمان،قطر،ليبيا،تونس،سوريا،لبنان،ايران،تركيا،روسيا،كندا،فرنسا،ايطاليا،اسبانيا،بيرو،تشاد،مالي،كوبا،غانا،كينيا،نيبال،فيتنام،فلسطين،بلجيكا،هولندا،باكستان،ماليزيا،سويسرا،بولندا،رومانيا،اوغندا،رواندا،كولومبيا،تشيلي،قبرص،ايسلندا
+فواكه|تفاح،موز،عنب،رمان،تين،تمر،مشمش،خوخ،كرز،ليمون،برتقال،بطيخ،فراولة،مانجو،اناناس،كيوي،جوافة،توت،شمام،يوسفي،كمثرى،بابايا،نارنج،بلح،ليم
+حيوانات|اسد،نمر،فيل،قط،حصان،جمل،ذئب،دب،ارنب،غزال،زرافة،قرد،ثعلب،فار،بقرة،خروف،ماعز،حمار،نسر،صقر،بطة،ديك،تمساح،سنجاب،فهد،ضبع،وعل،حوت،قرش،نمس
+ألوان|احمر،اخضر،ازرق،اصفر،اسود،ابيض،بني،وردي،رمادي،بنفسجي،برتقالي،ذهبي،فضي،كحلي،زيتي،سماوي،عنابي،ليلكي
+أعضاء من جسم الإنسان|راس،يد،عين،انف،اذن،فم,قدم،ساق،ركبة،كتف،بطن،ظهر،صدر،رقبة،شعر،اصبع،لسان،سن،خد،جبين،قلب،كبد،رئة،معدة،كف،ذراع
+مهن|طبيب،معلم،مهندس،نجار،خباز،طيار،شرطي،حلاق،خياط،رسام،فلاح،صياد،طباخ،محامي،ممرض،بائع،سائق،كاتب،قاضي،حداد،نحات،مصور،مذيع،جندي
+مدن|مسقط،صلالة،صحار،نزوى،صور،دبي،جدة،مكة،بغداد،دمشق،بيروت،باريس،لندن،روما،طوكيو،مدريد،اثينا،موسكو،بكين،دلهي،حلب،حمص،طنطا،اربيل،ابها،تبوك،عجمان،بهلاء،عبري
+خضار|بصل،ثوم،جزر،خيار،طماطم،بطاطا،فلفل،خس،ملفوف،كوسا،باذنجان،بامية،فجل،لفت،سبانخ،بقدونس،نعناع،ذرة،فول،عدس،حمص،كرفس،قرع،شمندر
+أغراض من البيت|كرسي،طاولة،سرير،باب،شباك،ساعة،مكنسة،ثلاجة،فرن،صحن،كوب،ملعقة،شوكة،سكين،قدر،مقلاة،ابريق،وسادة،بطانية،مصباح،مراة،سجادة،ستارة،مروحة،خزانة
+`;
+/* ======================= التطبيق ======================= */
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=s=>s.trim().split('\n').map(x=>x.trim()).filter(Boolean);
+const P=s=>L(s).map(x=>x.split('|').map(y=>y.trim()));
+const SPL=s=>String(s||'').split(/[،,]/).map(x=>x.trim()).filter(Boolean);
+function rng(seed){let a=(Math.imul(seed|0,2654435761)>>>0)||7;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function shuf(arr,r=Math.random){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return Math.abs(h)%100000+1}
+const norm=s=>String(s??'').replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+const normW=s=>norm(s).replace(/^ال/,'').replace(/\s/g,'');
+const EAST='٠١٢٣٤٥٦٧٨٩';
+const fmt=n=>S.settings.digits==='east'?String(n).replace(/[0-9]/g,d=>EAST[d]):String(n);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- الحالة والتخزين ---------- */
+const KEY='lammaWanasa.v1';
+const TEAM_COLORS=['#7d2443','#2f5f8f','#6b7a4a','#b7792b'];
+const TEAM_NAMES=['فريق الصقور','فريق النخيل','فريق اللؤلؤ','فريق القمر'];
+const TIMED_DEF={nodots:30,secret:60,synonym:45,scratch:60,colors:30,scramble:60,extract:90};
+function defaults(){return{settings:{sound:true,digits:'west',autoTimer:true,times:{...TIMED_DEF},optTime:60,scratchStrokes:6,present:false},session:null,custom:{},used:{}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.settings){const d=defaults();return{...d,...s,settings:{...d.settings,...s.settings,times:{...d.settings.times,...(s.settings.times||{})}},custom:s.custom||{},used:s.used||{}}}}catch(e){}return defaults()}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ تعذّر الحفظ: مساحة التخزين ممتلئة')}}
+
+/* ---------- قاعدة الصور (IndexedDB مع بديل) ---------- */
+const IMG={db:null,keys:new Set(),cache:new Map(),
+ async init(){try{if(!window.indexedDB)throw 0;this.db=await new Promise((res,rej)=>{const r=indexedDB.open('lammaWanasaImages',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});const ks=await this.tx('readonly',s=>s.getAllKeys());(ks||[]).forEach(k=>this.keys.add(k))}catch(e){this.db=null;try{const m=JSON.parse(localStorage.getItem(KEY+'.img')||'{}');Object.keys(m).forEach(k=>{this.keys.add(k);this.cache.set(k,m[k])})}catch(_){}}},
+ tx(mode,fn){return new Promise((res,rej)=>{const t=this.db.transaction('img',mode);const q=fn(t.objectStore('img'));t.oncomplete=()=>res(q?q.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+ has(k){return this.keys.has(k)},
+ async get(k){if(this.cache.has(k))return this.cache.get(k);if(!this.db||!this.keys.has(k))return null;const v=await this.tx('readonly',s=>s.get(k));this.cache.set(k,v);return v},
+ async put(k,v){if(this.db)await this.tx('readwrite',s=>s.put(v,k));this.cache.set(k,v);this.keys.add(k);if(!this.db)this.ls()},
+ async del(k){if(this.db)await this.tx('readwrite',s=>s.delete(k));this.cache.delete(k);this.keys.delete(k);if(!this.db)this.ls()},
+ async clear(){if(this.db)await this.tx('readwrite',s=>s.clear());this.cache.clear();this.keys.clear();if(!this.db)this.ls()},
+ async all(){const o={};for(const k of this.keys)o[k]=await this.get(k);return o},
+ ls(){const o={};this.cache.forEach((v,k)=>o[k]=v);try{localStorage.setItem(KEY+'.img',JSON.stringify(o))}catch(e){toast('⚠️ المساحة لا تكفي لحفظ الصورة')}}
+};
+function pickFile(accept='image/*'){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.style.display='none';document.body.appendChild(i);i.onchange=()=>{res(i.files[0]||null);i.remove()};i.click()})}
+function fileToDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+async function resizeImg(file,max=1400){const url=await fileToDataURL(file);return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',.86))}catch(e){res(url)}};im.onerror=()=>res(url);im.src=url})}
+async function uploadImage(key,label,file){const f=file||await pickFile();if(!f)return false;if(!/^image\//.test(f.type)){toast('الملف المختار ليس صورة');return false}try{const d=await resizeImg(f);await IMG.put(key,d);toast('✓ تم حفظ الصورة محلياً'+(label?': '+label:''));Snd.win();updateStorage();return true}catch(e){toast('تعذّر حفظ الصورة');return false}}
+
+/* ---------- الأصوات (Web Audio فقط - بدون موسيقى) ---------- */
+const Snd={ctx:null,
+ ac(){if(!S.settings.sound)return null;try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx}catch(e){return null}},
+ tone(f,d,type='sine',v=.06,when=0,f2){const c=this.ac();if(!c)return;const t=c.currentTime+when;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)},
+ click(){this.tone(720,.06,'triangle',.045)},
+ tick(){this.tone(1180,.05,'sine',.05)},
+ end(){this.tone(660,.22,'sine',.07);this.tone(495,.32,'sine',.07,.2);this.tone(392,.45,'sine',.06,.45)},
+ win(){[523,659,784].forEach((f,i)=>this.tone(f,.2,'triangle',.055,i*.09))},
+ err(){this.tone(210,.22,'triangle',.06,0,150)}
+};
+
+/* ---------- واجهة عامة ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function modal(html){const m=$('#modal');m.innerHTML=`<div class="modal-box card orn">${html}</div>`;m.classList.add('show');m.onclick=e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal()};return m}
+function closeModal(){const m=$('#modal');m.classList.remove('show');m.innerHTML=''}
+function confirmBox(msg){return new Promise(res=>{const m=modal(`<h3 style="color:var(--wine)">تأكيد</h3><p style="font-size:1.1rem">${msg}</p><div class="row center"><button class="btn red" id="yes">نعم، متأكد</button><button class="btn ghost" id="no">إلغاء</button></div>`);$('#yes',m).onclick=()=>{closeModal();res(true)};$('#no',m).onclick=()=>{closeModal();res(false)}})}
+const revealBtn=(label,html)=>`<div class="reveal"><button class="btn gold" data-reveal>${label}</button><div class="reveal-body hidden">${html}</div></div>`;
+function shakeEl(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+const ART=[['#7d2443','#c9a35a'],['#6b7a4a','#e8d39a'],['#2f5f8f','#9fd3e6'],['#b7792b','#f3d27a'],['#5b1730','#e08aa5'],['#3d6b5a','#bfe0b0'],['#6a4c93','#e2c2ff'],['#a23e48','#ffcf9c']];
+const artBg=i=>{const[a,b]=ART[Math.abs(i)%ART.length];return`radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 40%),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 20px),linear-gradient(135deg,${a},${b})`};
+
+/* ---------- المؤقت ---------- */
+const Timer={total:60,left:60,iv:null,running:false,
+ set(sec){this.stop();this.total=this.left=Math.max(5,+sec||60);this.draw()},
+ start(){if(this.running)return;if(this.left<=0)this.left=this.total;$('#timerBox')?.classList.remove('done');this.running=true;this.iv=setInterval(()=>this.tick(),1000);this.draw()},
+ tick(){this.left--;if(this.left<=5&&this.left>0)Snd.tick();if(this.left<=0){this.left=0;this.stop();Snd.end();const b=$('#timerBox');if(b){b.classList.remove('done');void b.offsetWidth;b.classList.add('done')}toast('⏰ انتهى الوقت!')}this.draw()},
+ stop(){clearInterval(this.iv);this.iv=null;this.running=false;this.draw()},
+ toggle(){this.running?this.stop():this.start()},
+ reset(){this.stop();this.left=this.total;$('#timerBox')?.classList.remove('done');this.draw()},
+ add(s){this.left+=s;this.total=Math.max(this.total,this.left);this.draw()},
+ draw(){const b=$('#timerBox');if(!b)return;const m=Math.floor(this.left/60),s=this.left%60;$('#tText').textContent=fmt(m)+':'+fmt(String(s).padStart(2,'0'));const c=2*Math.PI*54;const p=this.total?this.left/this.total:0;const ring=$('#tRing');ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-p);b.classList.toggle('warn',this.left<=5&&this.left>0);$('#tPlay').textContent=this.running?'⏸ إيقاف':'▶ تشغيل'}};
+
+/* ======================= المولّدات ======================= */
+function genStory(){const A=SPL(D.storyA),B=SPL(D.storyB),C=SPL(D.storyC);const r=rng(333);const seen=new Set(),out=[];while(out.length<100){const t=[pick(r,A),pick(r,B),pick(r,C)];const k=t.join('|');if(!seen.has(k)){seen.add(k);out.push({w:t})}}return out}
+function genSeq(r){const t=ri(r,0,5);let a=[],ex;
+ if(t===0){const s=ri(r,1,20),d=ri(r,2,9);for(let k=0;k<6;k++)a.push(s+k*d);ex=`نضيف ${d} في كل مرة`}
+ else if(t===1){const s=ri(r,1,5),q=ri(r,2,3);for(let k=0;k<6;k++)a.push(s*q**k);ex=`نضرب في ${q} في كل مرة`}
+ else if(t===2){const n=ri(r,1,6);for(let k=0;k<6;k++)a.push((n+k)**2);ex=`مربعات أعداد متتالية: ${n}×${n}، ${n+1}×${n+1}، ...`}
+ else if(t===3){let s=ri(r,1,10);const st=ri(r,1,3);for(let k=0;k<6;k++){a.push(s);s+=st+k}ex=`الزيادة تكبر بمقدار 1 في كل خطوة: +${st} ثم +${st+1} ثم +${st+2} ...`}
+ else if(t===4){a=[ri(r,1,5),ri(r,1,6)];while(a.length<6)a.push(a[a.length-1]+a[a.length-2]);ex='كل عدد = مجموع العددين اللذين قبله'}
+ else{let s=ri(r,10,30);const p=ri(r,4,9),m=ri(r,1,p-1);for(let k=0;k<6;k++){a.push(s);s+=k%2===0?p:-m}ex=`نضيف ${p} ثم نطرح ${m} بالتناوب`}
+ const ans=a[5];const set=new Set([ans]);const dl=[1,2,3,4,5,-1,-2,-3,10,-10];let g=0;while(set.size<4&&g<200){g++;const v=ans+pick(r,dl)*ri(r,1,3);if(v>0)set.add(v)}
+ return{seq:a.slice(0,5),opts:shuf([...set],r),ans,ex}}
+function genVault(){const F=P(D.facts).map(([l,v])=>({l,v:+v}));const out=[];const seen=new Set();let s=0;
+ while(out.length<70&&s<6000){s++;const r=rng(s*7+3);
+  if(out.length%3<2){const[a,b,c]=shuf(F,r).slice(0,3);const code=''+a.v+b.v+c.v;if(code.length>5||seen.has(code))continue;seen.add(code);out.push({type:'num',parts:[a,b,c],code})}
+  else{const[a,b]=shuf(F,r).slice(0,2);const op=r()<.5?'×':'+';const v=op==='×'?a.v*b.v:a.v+b.v;const code=String(v);if(v<10||code.length>4||seen.has('o'+code))continue;seen.add('o'+code);out.push({type:'op',a,b,op,code})}}
+ const R=P(D.riddles).map(([q,a])=>({type:'word',q,code:a}));return shuf(out.concat(R),rng(99))}
+function genKeys(){const seq=[];for(let i=0;i<50;i++)seq.push(genSeq(rng(i*29+7)));
+ const odd=P(D.odd).map(([o,a,ex],i)=>({q:'أي مفتاح يحمل الكلمة الدخيلة (المختلفة عن البقية)؟',opts:shuf(SPL(o),rng(i+500)),ans:a,ex}));
+ const res=[];for(let i=0;i<Math.max(seq.length,odd.length);i++){if(odd[i])res.push(odd[i]);if(seq[i])res.push(seq[i])}return res}
+const lnorm=c=>c.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+function genExtract(){const CATS=P(D.extract).map(([t,w])=>({t,w:SPL(w)}));const ALPHA=[...'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'];const out=[];
+ for(let i=0;i<100;i++){const r=rng(i*13+101);const cat=CATS[i%CATS.length];const cap=i%3===0?16:12;let set=new Set();const sel=[];
+  for(const w of shuf(cat.w,r)){const u=new Set([...set,...lnorm(w)]);if(u.size<=cap){set=u;sel.push(w)}if(sel.length>=6)break}
+  let g=0;while(set.size<cap&&g<500){g++;set.add(pick(r,ALPHA))}
+  const ans=cat.w.filter(w=>[...lnorm(w)].every(c=>set.has(c)));
+  out.push({t:cat.t,l:shuf([...set],r),a:ans,n:Math.min(ans.length,5)})}
+ return out}
+function genMath(){const SETS=[['🍎','🍊','🍌'],['🍇','🍓','🍉'],['🐱','🐶','🐭'],['⭐','🌙','☀️'],['🚗','🚲','✈️'],['🍩','🧁','🍪'],['⚽','🏀','🎾'],['🌹','🌻','🌷'],['🐪','🐎','🐑'],['☕','🍵','🥛']];
+ const NM=['سالم','مريم','أحمد','فاطمة','خالد','نورة','علي','شيخة','يوسف','ريم'];
+ const eq=parts=>`<div class="eq">${parts.map(p=>typeof p==='number'?`<b>${fmt(p)}</b>`:/^[+−×÷=()]$/.test(p)?`<i>${p}</i>`:p==='؟'?`<b class="qm">؟</b>`:p==='□'?`<span class="box">؟</span>`:`<span>${p}</span>`).join('')}</div>`;
+ const WP=[
+ (r,n)=>{const x=ri(r,3,9),y=ri(r,4,12),z=ri(r,2,x*y-1);return{q:`اشترى ${n} ${x} علب حلوى، في كل علبة ${y} قطع، ثم وزّع ${z} قطعة على أصدقائه. كم قطعة بقيت معه؟`,a:x*y-z,ex:`${x} × ${y} = ${x*y}، ثم ${x*y} − ${z} = ${x*y-z}`}},
+ (r,n)=>{const a=ri(r,6,14),b=ri(r,2,9);return{q:`عمر ${n} ${a} سنة، وعمر والده ثلاثة أضعاف عمره. كم سيكون مجموع عمريهما بعد ${b} سنوات؟`,a:4*a+2*b,ex:`عمر الوالد = ${a} × 3 = ${3*a}، والمجموع الآن ${4*a}، وبعد ${b} سنوات يزيد كل منهما ${b}: ${4*a} + ${2*b} = ${4*a+2*b}`}},
+ (r,n)=>{const x=ri(r,3,8),y=ri(r,2,7),z=ri(r,1,x*y-1);return{q:`في حديقة ${x} أشجار، على كل شجرة ${y} عصافير، ثم طار ${z} منها. كم عصفوراً بقي؟`,a:x*y-z,ex:`${x} × ${y} = ${x*y}، ثم ${x*y} − ${z} = ${x*y-z}`}},
+ (r,n)=>{const v=ri(r,4,12)*10,h=ri(r,2,6);return{q:`سيارة تسير بسرعة ${v} كم في الساعة. كم كيلومتراً تقطع في ${h} ساعات؟`,a:v*h,ex:`المسافة = السرعة × الزمن = ${v} × ${h} = ${v*h}`}},
+ (r,n)=>{const b=ri(r,2,6),c=ri(r,2,9),a=b*c+ri(r,1,20);return{q:`مع ${n} ${a} ريالاً، اشترى ${b} دفاتر سعر الدفتر ${c} ريالات. كم ريالاً بقي معه؟`,a:a-b*c,ex:`${b} × ${c} = ${b*c}، ثم ${a} − ${b*c} = ${a-b*c}`}},
+ (r,n)=>{const a=ri(r,5,20)*2,b=ri(r,3,15);return{q:`في صحن ${a} تمرة، أكل الضيوف نصفها، ثم أضافت ${n} ${b} تمرات. كم تمرة في الصحن الآن؟`,a:a/2+b,ex:`${a} ÷ 2 = ${a/2}، ثم ${a/2} + ${b} = ${a/2+b}`}},
+ (r,n)=>{const w=ri(r,2,6),d=ri(r,2,6)*2;return{q:`${w} عمال ينجزون عملاً في ${d} أيام. كم يوماً يحتاج ${w*2} عمال لإنجاز العمل نفسه بالسرعة ذاتها؟`,a:d/2,ex:`تضاعف عدد العمال، فتنقص الأيام إلى النصف: ${d} ÷ 2 = ${d/2}`}},
+ (r,n)=>{const a=pick(r,[5,6,10,12,15,20,30]);return{q:`جرس يرن مرة كل ${a} دقائق. كم مرة يرن في ساعتين؟`,a:120/a,ex:`الساعتان = 120 دقيقة، و 120 ÷ ${a} = ${120/a}`}},
+ (r,n)=>{const p=ri(r,3,9),q=ri(r,2,5);return{q:`لدى ${n} ${p*q} بالونات، وزّعها بالتساوي على ${q} أطفال. كم بالوناً يأخذ كل طفل؟`,a:p,ex:`${p*q} ÷ ${q} = ${p}`}},
+ (r,n)=>{const l=ri(r,3,12),w=ri(r,2,9);return{q:`غرفة مستطيلة طولها ${l} أمتار وعرضها ${w} أمتار. كم محيطها بالأمتار؟`,a:2*(l+w),ex:`المحيط = (${l} + ${w}) × 2 = ${2*(l+w)}`}}];
+ const out=[];
+ for(let i=0;i<100;i++){const r=rng(i*17+3);const t=i%4;
+  if(t===0){const[A,B,C]=SETS[(i/4|0)%SETS.length];const a=ri(r,2,15),b=ri(r,3,10),c=ri(r,1,b-1);const v=r()<.5;const ans=v?c+a*b:a*b-c;
+   out.push({html:()=>`<div class="math-h">شغّل عقلك وحاول حل اللغز! 🧠</div>`+eq([A,'+',A,'+',A,'=',3*a])+eq([A,'+',B,'+',B,'=',a+2*b])+eq([B,'−',C,'=',b-c])+(v?eq([C,'+',A,'×',B,'=','؟']):eq([A,'×',B,'−',C,'=','؟'])),ans:()=>fmt(ans),ex:()=>fmt(`${A} = ${3*a} ÷ 3 = ${a} | ${B} = (${a+2*b} − ${a}) ÷ 2 = ${b} | ${C} = ${b} − ${b-c} = ${c} | الضرب أولاً قبل ${v?'الجمع':'الطرح'}: ${v?`${c} + ${a}×${b} = ${c} + ${a*b} = ${ans}`:`${a}×${b} − ${c} = ${a*b} − ${c} = ${ans}`}`)})}
+  else if(t===1){const x=ri(r,2,12),a=ri(r,2,9),b=ri(r,1,20);const f=ri(r,0,3);let parts,ans=x,ex;
+   if(f===0){const c=x*a+b;parts=['(','□','×',a,')','+',b,'=',c];ex=`${c} − ${b} = ${c-b}، ثم ${c-b} ÷ ${a} = ${x}`}
+   else if(f===1){const c=(x+b)*a;parts=['(','□','+',b,')','×',a,'=',c];ex=`${c} ÷ ${a} = ${x+b}، ثم ${x+b} − ${b} = ${x}`}
+   else if(f===2){const c=ri(r,1,10);ans=a*(c+b);parts=['□','÷',a,'−',b,'=',c];ex=`${c} + ${b} = ${c+b}، ثم ${c+b} × ${a} = ${ans}`}
+   else{const bb=ri(r,2,9);const tot=a*bb;ans=ri(r,1,tot-1);const c=tot-ans;parts=[a,'×',bb,'−','□','=',c];ex=`${a} × ${bb} = ${tot}، ثم ${tot} − ${c} = ${ans}`}
+   out.push({html:()=>`<div class="math-h">ما العدد المخفي في المربع؟</div>`+eq(parts),ans:()=>fmt(ans),ex:()=>fmt(ex)})}
+  else if(t===2){const s=genSeq(r);out.push({html:()=>`<div class="math-h">ما العدد التالي في السلسلة؟</div><div class="seq">${s.seq.map(n=>`<span>${fmt(n)}</span>`).join('')}<span class="qm">؟</span></div>`,ans:()=>fmt(s.ans),ex:()=>fmt(s.ex)})}
+  else{const w=WP[(i/4|0)%WP.length](r,pick(r,NM));out.push({html:()=>`<div class="math-h">مسألة ذكاء 💡</div><div class="wp">${fmt(w.q)}</div>`,ans:()=>fmt(w.a),ex:()=>fmt(w.ex)})}}
+ return out}
+
+/* ---------- مولّد الكلمات المتقاطعة ---------- */
+const CW_MEMO=new Map();
+function crossBank(){return P(D.bank).map(([w,c])=>({w,c})).concat((S.custom.cross||[]).map(x=>({w:x.w.replace(/\s/g,''),c:x.c})))}
+function genCross(seed){const mk='s'+seed+'_'+(S.custom.cross||[]).length;if(CW_MEMO.has(mk))return CW_MEMO.get(mk);
+ const all=crossBank().filter(w=>{const n=[...w.w].length;return n>=3&&n<=7});let best=null;
+ for(let at=0;at<25;at++){const r=rng(seed*97+at*13+5);const pool=shuf(all,r).slice(0,80);const cells=new Map();const placed=[];
+  const K=(y,x)=>y+','+x,get=(y,x)=>cells.get(K(y,x));let b={y0:0,y1:0,x0:0,x1:0};
+  const can=(ch,y,x,dir)=>{const dy=dir?1:0,dx=dir?0:1;if(get(y-dy,x-dx)||get(y+dy*ch.length,x+dx*ch.length))return-1;let cr=0;
+   for(let i=0;i<ch.length;i++){const cy=y+dy*i,cx=x+dx*i,c=get(cy,cx);if(c){if(norm(c.ch)!==norm(ch[i])||c.dirs.includes(dir))return-1;cr++}else if(get(cy+dx,cx+dy)||get(cy-dx,cx-dy))return-1}
+   const ny0=Math.min(b.y0,y),ny1=Math.max(b.y1,y+dy*(ch.length-1)),nx0=Math.min(b.x0,x),nx1=Math.max(b.x1,x+dx*(ch.length-1));if(ny1-ny0>9||nx1-nx0>9)return-1;return cr};
+  const put=(w,ch,y,x,dir)=>{const dy=dir?1:0,dx=dir?0:1;for(let i=0;i<ch.length;i++){const k=K(y+dy*i,x+dx*i),c=cells.get(k);if(c)c.dirs.push(dir);else cells.set(k,{ch:ch[i],dirs:[dir]})}placed.push({w:w.w,c:w.c,chars:ch,y,x,dir});b={y0:Math.min(b.y0,y),y1:Math.max(b.y1,y+dy*(ch.length-1)),x0:Math.min(b.x0,x),x1:Math.max(b.x1,x+dx*(ch.length-1))}};
+  put(pool[0],[...pool[0].w],0,0,0);
+  for(const w of pool.slice(1)){if(placed.length>=8)break;if(placed.some(p=>norm(p.w)===norm(w.w)))continue;const ch=[...w.w];const opts=[];
+   for(const p of placed)for(let i=0;i<p.chars.length;i++)for(let j=0;j<ch.length;j++){if(norm(p.chars[i])!==norm(ch[j]))continue;const dir=1-p.dir;const py=p.y+(p.dir?i:0),px=p.x+(p.dir?0:i);const y=py-(dir?j:0),x=px-(dir?0:j);if(can(ch,y,x,dir)>0)opts.push([y,x,dir])}
+   if(opts.length){const o=pick(r,opts);put(w,ch,o[0],o[1],o[2])}}
+  if(!best||placed.length>best.placed.length)best={placed,b};if(placed.length>=6)break}
+ const{placed,b}=best;placed.forEach(p=>{p.y-=b.y0;p.x-=b.x0});const res={W:b.x1-b.x0+1,H:b.y1-b.y0+1,placed};CW_MEMO.set(mk,res);return res}
+
+/* ---------- مولّد مشاهد الاختلافات ---------- */
+const PAL=['#e63946','#f4a261','#2a9d8f','#457b9d','#8e44ad','#e9c46a','#ff6b9a','#3a86ff','#06d6a0','#8d6e63','#ffd166','#1d3557'];
+function genScene(seed){const r=rng(seed*31+11);const O=[];let id=0;const add=o=>O.push({id:id++,s:1,...o});
+ add({t:'sky',col:pick(r,['#bfe3ff','#cdeefe','#ffe1c7','#d9f0ff','#e6dcff']),fixed:1});
+ const mx=ri(r,90,320);add({t:'mount',x:mx,y:215,col:pick(r,['#8aa1b1','#9b8fb5','#7fa38b','#b49a7c']),hx:mx,hy:165,hr:42,scalable:1,nohide:1});
+ add({t:'ground',col:pick(r,['#9ed36a','#b5d97a','#8cc56b','#a8cf74']),fixed:1});
+ const sx=ri(r,40,90);add({t:'sun',x:sx,y:48,col:'#ffc83d',hx:sx,hy:48,hr:28,scalable:1,ncol:1});
+ for(let k=0;k<2;k++){const x=ri(r,150+k*100,220+k*110),y=ri(r,30,70);add({t:'cloud',x,y,hx:x,hy:y,hr:30,scalable:1,ncol:1})}
+ const hx=ri(r,200,250),hy=ri(r,190,200);
+ add({t:'body',x:hx,y:hy,col:pick(r,PAL),hx,hy:hy+5,hr:30,nohide:1});
+ add({t:'roof',x:hx,y:hy,col:pick(r,PAL),hx,hy:hy-52,hr:28,nohide:1});
+ add({t:'door',x:hx,y:hy,col:pick(r,PAL),hx,hy:hy+17,hr:16});
+ add({t:'win',x:hx-29,y:hy-11,col:'#cfe8ff',hx:hx-29,hy:hy-11,hr:13});
+ add({t:'win',x:hx+29,y:hy-11,col:'#cfe8ff',hx:hx+29,hy:hy-11,hr:13});
+ add({t:'chim',x:hx+30,y:hy-66,col:'#8d5a3b',hx:hx+31,hy:hy-64,hr:12});
+ const t1=ri(r,30,70),t2=ri(r,320,370);add({t:'tree',x:t1,y:178,col:pick(r,['#2e8b57','#3c9d4a','#5aa63f']),hx:t1,hy:180,hr:32,scalable:1});add({t:'tree',x:t2,y:178,col:pick(r,['#2e8b57','#3c9d4a','#5aa63f']),hx:t2,hy:180,hr:32,scalable:1});
+ for(let k=0;k<4;k++){const x=ri(r,20+k*95,80+k*95),y=ri(r,252,282);add({t:'flower',x,y,col:pick(r,PAL),hx:x,hy:y+4,hr:14,scalable:1})}
+ for(let k=0;k<2;k++){const x=ri(r,130,330),y=ri(r,85,125);add({t:'bird',x,y,hx:x,hy:y,hr:14,ncol:1})}
+ const cx=ri(r,95,140);add({t:'car',x:cx,y:262,col:pick(r,PAL),hx:cx,hy:255,hr:28});
+ const bx=ri(r,120,190),by=ri(r,55,95);add({t:'balloon',x:bx,y:by,col:pick(r,PAL),hx:bx,hy:by+4,hr:20,scalable:1});
+ return O}
+function drawObj(o){if(o.hide)return'';const T=`transform="translate(${o.x} ${o.y}) scale(${o.s})"`;
+ switch(o.t){case'sky':return`<rect width="400" height="300" fill="${o.col}"/>`;
+ case'ground':return`<rect y="215" width="400" height="85" fill="${o.col}"/>`;
+ case'mount':return`<g ${T}><polygon points="-80,0 0,-90 80,0" fill="${o.col}"/><polygon points="-20,-67 0,-90 20,-67 8,-60 0,-68 -8,-60" fill="#fff" opacity=".9"/></g>`;
+ case'sun':return`<g ${T}>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="0" x2="${(32*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${(32*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="${o.col}" stroke-width="3"/>`).join('')}<circle r="21" fill="${o.col}"/></g>`;
+ case'cloud':return`<g ${T}><ellipse rx="26" ry="14" fill="#fff"/><ellipse cx="-18" cy="6" rx="16" ry="11" fill="#fff"/><ellipse cx="18" cy="6" rx="16" ry="11" fill="#fff"/></g>`;
+ case'body':return`<rect x="${o.x-45}" y="${o.y-35}" width="90" height="70" fill="${o.col}" stroke="#00000022"/>`;
+ case'roof':return`<polygon points="${o.x-55},${o.y-35} ${o.x+55},${o.y-35} ${o.x},${o.y-80}" fill="${o.col}"/>`;
+ case'door':return`<rect x="${o.x-12}" y="${o.y-2}" width="24" height="37" rx="3" fill="${o.col}"/><circle cx="${o.x+6}" cy="${o.y+18}" r="2" fill="#333"/>`;
+ case'win':return`<rect x="${o.x-9}" y="${o.y-9}" width="18" height="18" fill="${o.col}" stroke="#fff" stroke-width="2"/>`;
+ case'chim':return`<rect x="${o.x-6}" y="${o.y-11}" width="13" height="24" fill="${o.col}"/>`;
+ case'tree':return`<g ${T}><rect x="-6" y="12" width="12" height="36" fill="#8d5a3b"/><circle r="28" fill="${o.col}"/></g>`;
+ case'flower':return`<g ${T}><line y1="2" y2="22" stroke="#3f7d3a" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<circle cx="${(7*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(7*Math.sin(a*Math.PI/180)).toFixed(1)}" r="5.5" fill="${o.col}"/>`).join('')}<circle r="4" fill="#ffd23f"/></g>`;
+ case'bird':return`<g ${T}><path d="M-12 0 Q-6 -8 0 0 Q6 -8 12 0" fill="none" stroke="#333" stroke-width="2.5"/></g>`;
+ case'car':return`<g ${T}><rect x="-30" y="-14" width="60" height="18" rx="5" fill="${o.col}"/><rect x="-16" y="-27" width="32" height="15" rx="4" fill="${o.col}"/><rect x="-12" y="-24" width="10" height="9" fill="#cfe8ff"/><rect x="2" y="-24" width="10" height="9" fill="#cfe8ff"/><circle cx="-17" cy="6" r="7" fill="#333"/><circle cx="17" cy="6" r="7" fill="#333"/></g>`;
+ case'balloon':return`<g ${T}><path d="M0 18 Q5 30 -2 44" stroke="#555" fill="none"/><ellipse rx="14" ry="18" fill="${o.col}"/><ellipse cx="-5" cy="-6" rx="3" ry="5" fill="#fff" opacity=".5"/></g>`}return''}
+const svgScene=(objs,tag)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" data-s="${tag}">${objs.map(drawObj).join('')}<g class="marks"></g></svg>`;
+function sceneDiffs(seed,N=5){const sc=genScene(seed);const r=rng(seed*7+1);const mod=sc.map(o=>({...o}));const diffs=[];
+ for(const o of shuf(sc.filter(o=>!o.fixed),r)){if(diffs.length>=N)break;const m=mod[o.id];const ops=[];if(o.col&&!o.ncol)ops.push('color','color');if(!o.nohide)ops.push('hide');if(o.scalable)ops.push('scale');if(!ops.length)continue;const op=pick(r,ops);
+  if(op==='color')m.col=pick(r,PAL.filter(c=>c!==o.col));else if(op==='hide')m.hide=1;else m.s=1.45;diffs.push({x:o.hx,y:o.hy,r:o.hr*(op==='scale'?1.3:1)})}
+ return{sc,mod,diffs}}
+function svgPt(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+
+/* ======================= تعريف الألعاب ======================= */
+const DOTTED=[...'بتثجخذزشضظغفقنيةئ'];const DSET=new Set(DOTTED);
+const DIPLO_PHR=['مع فائق احترامي وتقديري','لا شكّ أنّ لك وجهة نظر جديرة بالاهتمام','لعلّنا نلتقي في منتصف الطريق','أقدّر حرصك واهتمامك','اسمح لي أن أقترح','يسعدني أن أوضّح','من باب الحرص على المودّة','أرجو أن يتّسع صدرك لرأيي'];
+const GAMES=[
+{id:'nodots',name:'بدون نقاط',icon:'🚫',timed:1,c:'#7d2443',desc:'تكلّم في الموضوع دون أي حرف منقوط!',rules:'يختار الفريق متحدثاً يتكلم في الموضوع حتى ينتهي الوقت دون أن ينطق كلمة فيها حرف منقوط. كل زلّة يكتشفها الفريق المنافس: اضغطوا «زلّة نقطة!» لخصم نقطة. إذا صمد المتحدث حتى نهاية الوقت يحصل فريقه على نقطتين.',fields:[['q','الموضوع أو السؤال']],build:()=>P(D.nodots).map(([q])=>({q})),render:rNoDots},
+{id:'diplo',name:'الرد الدبلوماسي الفصيح',icon:'🎩',c:'#5b1730',desc:'ردّ بلباقة وبالفصحى على مواقف محرجة.',rules:'يُقرأ الموقف، وعلى الفريق أن يرد بالعربية الفصحى رداً دبلوماسياً لبقاً لا يجرح ولا يكذب. يمنح الحكَم أو تصويت الحضور نقطة لأجمل رد وأكثره فصاحة.',fields:[['q','الموقف']],build:()=>P(D.diplo).map(([q])=>({q})),render:rDiplo},
+{id:'proverbs',name:'الأمثال الناقصة',icon:'📜',c:'#b7792b',desc:'أكمل المثل العربي المشهور.',rules:'تظهر بداية مثل عربي، وأول فريق يكمله بشكل صحيح يحصل على نقطة.',fields:[['a','بداية المثل'],['b','تكملة المثل']],build:()=>P(D.proverbs).map(([a,b])=>({a,b})),render:rProverb},
+{id:'story3',name:'حكاية من 3 كلمات',icon:'📖',c:'#6b7a4a',desc:'ألّف حكاية تجمع ثلاث كلمات.',rules:'كوّنوا حكاية قصيرة ومترابطة تجمع الكلمات الثلاث خلال دقيقة تقريباً. الحضور يصوّتون لأطرف وأذكى حكاية.',fields:[['w','الكلمات الثلاث (افصل بينها بفاصلة)']],conv:o=>({w:SPL(o.w).slice(0,3)}),build:genStory,render:rStory},
+{id:'secret',name:'الرسالة السرية',icon:'✉️',timed:1,c:'#2f5f8f',desc:'أوصل الكلمة لفريقك دون أن تنطقها.',rules:'يرى لاعب واحد الكلمة السرية ثم يخفيها، ويحاول إيصالها لفريقه بالشرح أو التمثيل دون نطقها أو نطق جزء منها قبل انتهاء الوقت.',fields:[['w','الكلمة السرية'],['c','الفئة']],build:()=>P(D.secret).flatMap(([c,ws])=>SPL(ws).map(w=>({w,c}))),render:rSecret},
+{id:'synonym',name:'مرادف ولا أسهل',icon:'🔁',timed:1,c:'#3d6b5a',desc:'اذكر أكبر عدد من المرادفات.',rules:'تظهر كلمة، وعلى الفريق ذكر أكبر عدد من المرادفات الصحيحة قبل انتهاء الوقت. كل مرادف صحيح = نقطة.',fields:[['w','الكلمة'],['s','المرادفات (افصل بفاصلة)']],build:()=>P(D.syn).map(([w,s])=>({w,s})),render:rSyn},
+{id:'vault',name:'كلمة السر (الخزانة)',icon:'🔐',c:'#3f0f21',desc:'حلّ اللغز وأدخل الرمز لفتح الخزانة.',rules:'حلّوا اللغز لتعرفوا الرمز السري للخزانة (رقماً أو كلمة)، ثم أدخلوه لفتحها. الفريق الذي يفتح الخزانة أولاً يفوز بالنقطة.',fields:[['q','اللغز أو التلميح'],['code','الرمز السري أو كلمة السر'],['ex','الشرح (اختياري)']],build:genVault,render:rVault},
+{id:'keys',name:'مفاتيح الخزنة',icon:'🗝️',c:'#a9823d',desc:'اختر المفتاح الوحيد الذي يفتح الخزنة.',rules:'أمامكم أربعة مفاتيح، واحد فقط يفتح الخزنة! اختاروا المفتاح الصحيح من أول محاولة لتحصلوا على النقطة.',fields:[['q','السؤال'],['opts','الخيارات الأربعة (افصل بفاصلة)'],['ans','الإجابة الصحيحة (مطابقة لأحد الخيارات)'],['ex','الشرح (اختياري)']],conv:o=>({q:o.q,opts:SPL(o.opts),ans:String(o.ans||'').trim(),ex:o.ex}),build:genKeys,render:rKeys},
+{id:'cross',name:'الكلمات المتقاطعة',icon:'✏️',c:'#55613a',desc:'شبكة عربية تفاعلية بتعريفات أفقية ورأسية.',rules:'املؤوا الشبكة بالكلمات حسب التعريفات الأفقية (من اليمين لليسار) والرأسية (من الأعلى للأسفل). استخدموا «كشف حرف» عند الحاجة.',fields:[['w','كلمة جديدة لبنك الكلمات (3-7 حروف)'],['c','تعريف الكلمة']],bankOnly:1,build:()=>Array.from({length:100},(_,i)=>({seed:i+1})),render:rCross},
+{id:'emoji',name:'اكتشف المثل من الإيموجي',icon:'😃',c:'#e0a019',desc:'رموز تعبيرية تخفي مثلاً عربياً.',rules:'الرموز التعبيرية تشير إلى مثل عربي مشهور، وأول فريق يقول المثل الصحيح يأخذ النقطة.',fields:[['e','الإيموجي'],['a','المثل']],build:()=>P(D.emoji).map(([e,a])=>({e,a})),render:rEmoji},
+{id:'scratch',name:'قشّط واربح',icon:'🪙',timed:1,img:1,c:'#c9a35a',desc:'اكشط بعدد محدود وخمّن الصورة.',rules:'لكل فريق عدد محدود من الكشطات لكشف أجزاء من الصورة المخفية، ثم عليه تخمين ما فيها. كلما خمّن بكشطات أقل كان أذكى!',fields:[['n','الإجابة (اسم ما في الصورة)'],['e','إيموجي بديل (اختياري)']],build:()=>{const o=[];P(D.scratch).forEach(([c,list])=>SPL(list).forEach(x=>{const sp=x.indexOf(' ');o.push({e:x.slice(0,sp),n:x.slice(sp+1).trim(),c})}));return o.map((it,i)=>({...it,key:'b'+(i+1)}))},render:rScratch},
+{id:'diff',name:'الاختلافات بين الصور',icon:'🔍',img:2,c:'#457b9d',desc:'اعثر على الفروقات بين صورتين.',rules:'قارنوا الصورتين وابحثوا عن الاختلافات الخمسة، والمسوا مكان الاختلاف في أي صورة. يمكنكم رفع صوركم الخاصة من «المحتوى والصور».',fields:[['t','عنوان البطاقة']],build:()=>Array.from({length:100},(_,i)=>({seed:i+1,key:'b'+(i+1)})),render:rDiff},
+{id:'guess',name:'لعبة التخمين',icon:'🤔',img:3,c:'#8e44ad',desc:'تلميحات متدرجة من الأصعب للأسهل.',rules:'تظهر التلميحات واحداً تلو الآخر من الأصعب للأسهل، وكلما خمّن الفريق مبكراً حصل على نقاط أكثر.',fields:[['a','الإجابة'],['c','الفئة'],['h','التلميحات (كل تلميح في سطر، من الأصعب للأسهل)','ta']],conv:o=>({a:o.a,c:o.c,h:String(o.h||'').split('\n').map(s=>s.trim()).filter(Boolean)}),build:()=>P(D.guess).map(([a,c,...h],i)=>({a,c,h,key:'b'+(i+1)})),render:rGuess},
+{id:'colors',name:'تحدي قراءة الألوان',icon:'🎨',timed:1,c:'#e63946',desc:'اقرأ اللون وليس الكلمة!',rules:'اقرؤوا لون الكلمة وليس الكلمة المكتوبة! من يقرأ الشبكة كاملة دون خطأ قبل انتهاء الوقت يفوز.',fields:null,build:()=>Array.from({length:100},(_,i)=>({seed:i+1})),render:rColors},
+{id:'xo',name:'إكس أو',icon:'❌',c:'#1d3557',desc:'لوحة 3×3 مع أسئلة سريعة.',rules:'يختار الفريق خانة ثم يجيب عن سؤال سريع؛ إن أصاب ثبتت علامته، وإن أخطأ انتقل الدور. أول فريق يكمل صفاً أو عموداً أو قطراً يفوز بنقطة.',fields:[['q','السؤال'],['a','الإجابة']],build:()=>P(D.xo).map(([q,a])=>({q,a})),render:rXO},
+{id:'wrong',name:'جاوب غلط',icon:'🙃',c:'#ff6b9a',desc:'أجب إجابة خاطئة ذكية!',rules:'أجب إجابة خاطئة لكن ذكية أو طريفة، ومن يقول الإجابة الصحيحة سهواً يخسر نقطة!',fields:[['q','السؤال'],['a','الإجابة الصحيحة (الممنوعة)']],build:()=>P(D.wrong).map(([q,a])=>({q,a})),render:rWrong},
+{id:'scramble',name:'ترتيب الحروف',icon:'🔤',timed:1,c:'#2a9d8f',desc:'رتّب الحروف المبعثرة لتكوين كلمة.',rules:'رتّبوا الحروف المبعثرة بالضغط عليها لتكوين الكلمة الصحيحة قبل انتهاء الوقت. التلميح يساعدكم!',fields:[['w','الكلمة'],['c','التلميح']],build:()=>P(D.bank).map(([w,c])=>({w,c})),render:rScramble},
+{id:'extract',name:'تحدي «طلّع منه»',icon:'🧩',timed:1,c:'#6a4c93',desc:'استخرج كلمات من شبكة حروف.',rules:'استخرجوا من الحروف كلمات تنتمي للفئة المطلوبة، ويمكن استخدام الحرف أكثر من مرة. كل كلمة صحيحة = نقطة.',fields:[['t','الفئة (مثال: دول)'],['l','الحروف (افصل بينها بمسافة)'],['a','الإجابات (افصل بفاصلة)']],conv:o=>{const a=SPL(o.a);return{t:o.t,l:String(o.l||'').split(/\s+/).filter(Boolean),a,n:a.length}},build:genExtract,render:rExtract},
+{id:'math',name:'لغز العمليات الحسابية',icon:'🧮',c:'#f4a261',desc:'معادلات وألغاز رقمية مع الشرح.',rules:'حلّوا اللغز الحسابي، وانتبهوا لترتيب العمليات: الضرب والقسمة قبل الجمع والطرح.',fields:[['q','اللغز'],['a','الإجابة'],['ex','الشرح (اختياري)']],build:genMath,render:rMath}];
+const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
+const ITEMS={};
+function builtin(id){if(!ITEMS[id])ITEMS[id]=G[id].build();return ITEMS[id]}
+function items(id){const g=G[id];const b=builtin(id);if(g.bankOnly)return b;return b.concat((S.custom[id]||[]).map(x=>({...(g.conv?g.conv(x):x),key:x.key,custom:1})))}
+
+/* ======================= عارضات الألعاب ======================= */
+function rNoDots(el,it){
+ el.innerHTML=`<div class="big-q">${esc(it.q)}</div>
+ <p class="note center">🚫 الحروف المنقوطة الممنوعة:</p><div class="letters bad">${DOTTED.map(c=>`<span>${c}</span>`).join('')}</div>
+ <p class="note center">✅ الحروف المسموحة:</p><div class="letters ok">${[...'اءحدرسصطعكلمهوى'].map(c=>`<span>${c}</span>`).join('')}</div>
+ <div class="row center"><button class="btn red xl" id="slip">⚠️ زلّة نقطة! (−${fmt(1)})</button><button class="btn olive" id="hold">🏅 صمد للنهاية (+${fmt(2)})</button></div>
+ <div class="checker"><input class="inp" id="chk" placeholder="✍️ جرّب جملة لتكشف الحروف المنقوطة فيها..."><div id="chkOut" class="chk-out"></div></div>`;
+ $('#slip',el).onclick=()=>{addScore(S.session.turn,-1);shakeEl(el)};
+ $('#hold',el).onclick=()=>addScore(S.session.turn,2);
+ $('#chk',el).oninput=e=>{$('#chkOut',el).innerHTML=[...e.target.value].map(c=>DSET.has(c)?`<b class="dot">${esc(c)}</b>`:esc(c)).join('')}}
+function rDiplo(el,it){el.innerHTML=`<div class="cat-chip">🎭 الموقف</div><div class="big-q">${esc(it.q)}</div><p class="note center">ردّوا بالفصحى وبلباقة دبلوماسية دون جرح المشاعر ودون كذب.</p><p class="note center">عبارات مساعدة:</p><div class="phr">${DIPLO_PHR.map(p=>`<span>${p}</span>`).join('')}</div>`}
+function rProverb(el,it){el.innerHTML=`<div class="big-q">${esc(it.a)} <span class="blank">…؟</span></div>${revealBtn('📜 إظهار تكملة المثل',`<div class="answer">${esc(it.a)} <span style="color:var(--wine)">${esc(it.b)}</span></div>`)}`}
+function rStory(el,it){el.innerHTML=`<p class="note center">ألّفوا حكاية قصيرة تجمع الكلمات الثلاث:</p><div class="chips">${it.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`}
+function rSecret(el,it){el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it.c)}</div><div class="secret hide" id="sw">${esc(it.w)}</div><div class="row center"><button class="btn gold xl" id="tg">👁️ إظهار الكلمة</button></div><p class="note center">يرى الكلمة لاعب واحد فقط، ثم يخفيها ويوصلها لفريقه بالشرح أو التمثيل دون أن ينطقها.</p><div class="row center"><button class="btn olive" id="got">✓ وصلت الرسالة (+${fmt(1)})</button></div>`;
+ $('#tg',el).onclick=()=>{const sw=$('#sw',el);sw.classList.toggle('hide');$('#tg',el).textContent=sw.classList.contains('hide')?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة';Snd.click()};
+ $('#got',el).onclick=()=>addScore(S.session.turn,1)}
+function rSyn(el,it){el.innerHTML=`<div class="big-q" style="font-size:3rem">${esc(it.w)}</div><p class="note center">اذكروا مرادفات لهذه الكلمة أو كلمة أسهل منها بالمعنى نفسه.</p><div class="row center"><button class="btn olive" id="sp">+${fmt(1)} مرادف صحيح</button></div>${revealBtn('🔁 إظهار المرادفات',`<div class="answer">${esc(it.s)}</div>`)}`;
+ $('#sp',el).onclick=()=>addScore(S.session.turn,1)}
+const vaultHTML=()=>`<div class="vault-in">💰💎✨</div><div class="vault-door"><i class="bolt b1"></i><i class="bolt b2"></i><div class="dial">🔒</div><div class="handle"></div></div>`;
+function rVault(el,it){const alts=String(it.code).split('/').map(s=>s.trim());const isNum=/^\d+$/.test(alts[0]);let q,ex='';
+ if(it.type==='num'){q=`🔐 الرمز السري مكوّن من ثلاثة أجزاء متتالية:<ol>${it.parts.map(p=>`<li>${esc(p.l)}</li>`).join('')}</ol>`;ex=it.parts.map(p=>`${esc(p.l)} = ${fmt(p.v)}`).join('<br>')}
+ else if(it.type==='op'){q=`🔐 الرمز السري = (${esc(it.a.l)}) ${it.op} (${esc(it.b.l)})`;ex=`${fmt(it.a.v)} ${it.op} ${fmt(it.b.v)} = ${fmt(it.code)}`}
+ else{q=`🧩 ${esc(it.q)}<div class="note">كلمة السر هي حل اللغز</div>`;ex=esc(it.ex||'')}
+ let entry='';
+ el.innerHTML=`<div class="vault-layout"><div class="vault" id="vault">${vaultHTML()}</div><div><div class="clue">${q}</div>
+ ${isNum?`<div class="code-display" id="cd"></div><div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${fmt(n)}</button>`).join('')}<button data-k="del">⌫</button><button data-k="0">${fmt(0)}</button><button data-k="clr">C</button></div>`:`<input class="inp" id="ans" style="font-size:1.4rem;margin-top:.7rem;text-align:center" placeholder="اكتب كلمة السر هنا">`}
+ <div class="row center"><button class="btn xl" id="try">🔓 افتح الخزانة</button></div></div></div>
+ ${revealBtn('🗝️ إظهار الرمز والحل',`<div class="answer">الرمز: ${esc(fmt(alts[0]))}</div>${ex?`<p class="ex">${ex}</p>`:''}`)}`;
+ const cd=$('#cd',el);const draw=()=>{if(cd)cd.textContent=(fmt(entry)||'').padEnd(alts[0].length,'•')};draw();
+ $$('.keypad button',el).forEach(b=>b.onclick=()=>{Snd.click();const k=b.dataset.k;if(k==='del')entry=entry.slice(0,-1);else if(k==='clr')entry='';else if(entry.length<8)entry+=k;draw()});
+ $('#try',el).onclick=()=>{const v=isNum?entry:($('#ans',el).value||'');const ok=isNum?alts.includes(v):alts.some(a=>normW(a)===normW(v));const vt=$('#vault',el);
+  if(ok){vt.classList.add('spin');setTimeout(()=>vt.classList.add('open'),500);Snd.win();toast('🎉 انفتحت الخزانة! أحسنتم')}else{shakeEl(vt);Snd.err();toast('❌ الرمز غير صحيح')}}}
+function rKeys(el,it){const q=it.seq?`ما العدد التالي في السلسلة؟<div class="seq">${it.seq.map(n=>`<span>${fmt(n)}</span>`).join('')}<span class="qm">؟</span></div>`:esc(it.q);let done=false;
+ el.innerHTML=`<div class="vault-layout"><div class="vault" id="vault">${vaultHTML()}</div><div><div class="big-q sm">${q}</div><div class="keys">${it.opts.map((o,i)=>`<button class="key" data-i="${i}"><span class="kh">🗝️</span><span>${esc(fmt(o))}</span></button>`).join('')}</div></div></div>
+ ${revealBtn('إظهار المفتاح الصحيح',`<div class="answer">${esc(fmt(it.ans))}</div>${it.ex?`<p class="ex">${esc(fmt(it.ex))}</p>`:''}`)}`;
+ $$('.key',el).forEach(b=>b.onclick=()=>{if(done||b.classList.contains('wrong'))return;const o=it.opts[+b.dataset.i];const vt=$('#vault',el);
+  if(String(o)===String(it.ans)){done=true;b.classList.add('correct');vt.classList.add('spin');setTimeout(()=>vt.classList.add('open'),500);Snd.win();toast('🎉 المفتاح الصحيح! انفتحت الخزنة')}else{b.classList.add('wrong');shakeEl(b);Snd.err()}})}
+function rCross(el,it){const cw=genCross(it.seed);const{W,H,placed}=cw;const grid=Array.from({length:H},()=>Array(W).fill(null));
+ placed.forEach(p=>p.chars.forEach((ch,i)=>{const y=p.y+(p.dir?i:0),x=p.x+(p.dir?0:i);grid[y][x]=grid[y][x]||{ch}}));
+ const num={};let n=0;[...placed].sort((a,b)=>a.y-b.y||a.x-b.x).forEach(p=>{const k=p.y+','+p.x;if(!num[k])num[k]=++n;p.n=num[k]});
+ const across=placed.filter(p=>!p.dir).sort((a,b)=>a.n-b.n),down=placed.filter(p=>p.dir).sort((a,b)=>a.n-b.n);
+ const li=p=>`<li><b>${fmt(p.n)}.</b> ${esc(p.c)} <small class="muted">(${fmt(p.chars.length)} حروف)</small></li>`;
+ el.innerHTML=`<div class="cw-layout"><div class="cw-wrap"><table class="cw">${grid.map((row,y)=>`<tr>${row.map((c,x)=>c?`<td data-y="${y}" data-x="${x}">${num[y+','+x]?`<sup>${fmt(num[y+','+x])}</sup>`:''}<input maxlength="2" autocomplete="off" aria-label="خانة"></td>`:'<td class="blk"></td>').join('')}</tr>`).join('')}</table></div>
+ <div class="clues"><h4>⬅️ أفقي (من اليمين إلى اليسار)</h4><ol>${across.map(li).join('')}</ol><h4>⬇️ رأسي (من الأعلى إلى الأسفل)</h4><ol>${down.map(li).join('')}</ol></div></div>
+ <div class="row center"><button class="btn" id="cc">✔ تحقق</button><button class="btn gold" id="ch">💡 كشف حرف</button><button class="btn olive" id="cs">🧩 إظهار الحل</button><button class="btn ghost" id="cr">↺ مسح</button></div>`;
+ const td=(y,x)=>el.querySelector(`td[data-y="${y}"][data-x="${x}"]`);let dir=0;
+ $$('td[data-y]',el).forEach(c=>{const y=+c.dataset.y,x=+c.dataset.x,inp=$('input',c);
+  inp.onfocus=()=>{const h=td(y,x+1)||td(y,x-1),v=td(y+1,x)||td(y-1,x);if(h&&!v)dir=0;else if(v&&!h)dir=1};
+  inp.oninput=()=>{inp.value=[...inp.value].slice(-1).join('');c.classList.remove('ok','bad');if(!inp.value)return;const nx=dir?td(y+1,x):td(y,x+1);const alt=dir?td(y,x+1):td(y+1,x);(nx||alt)&&$('input',nx||alt).focus()};
+  inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value){const pv=dir?td(y-1,x):td(y,x-1);pv&&$('input',pv).focus()}}});
+ const cellsOf=()=>$$('td[data-y]',el).map(c=>({c,inp:$('input',c),ch:grid[+c.dataset.y][+c.dataset.x].ch}));
+ $('#cc',el).onclick=()=>{let all=true;cellsOf().forEach(({c,inp,ch})=>{c.classList.remove('ok','bad');if(!inp.value){all=false;return}const ok=norm(inp.value)===norm(ch);c.classList.add(ok?'ok':'bad');if(!ok)all=false});all?(Snd.win(),toast('🎉 أحسنتم! حللتم الشبكة كاملة')):Snd.click()};
+ $('#ch',el).onclick=()=>{const e=cellsOf().filter(({inp,ch})=>norm(inp.value)!==norm(ch));if(!e.length)return toast('الشبكة مكتملة ✓');const z=e[Math.floor(Math.random()*e.length)];z.inp.value=z.ch;z.c.classList.add('ok');Snd.click()};
+ $('#cs',el).onclick=()=>{cellsOf().forEach(({c,inp,ch})=>{inp.value=ch;c.classList.add('ok')});Snd.click()};
+ $('#cr',el).onclick=()=>{cellsOf().forEach(({c,inp})=>{inp.value='';c.classList.remove('ok','bad')})}}
+function rEmoji(el,it){el.innerHTML=`<p class="note center">ما المثل العربي الذي تعبّر عنه هذه الرموز؟</p><div class="emoji-big">${esc(it.e)}</div>${revealBtn('💡 إظهار المثل',`<div class="answer">${esc(it.a)}</div>`)}`}
+function imgAlert(label,btns,onDone,note=''){const box=$('#imgAlert');if(!box)return;
+ box.innerHTML=`<div class="img-alert"><span>⚠️</span><span class="sp">هذه البطاقة/اللعبة تحتاج صورة: <b>${esc(label)}</b>${note?`<br><small style="font-weight:400">${note}</small>`:''}</span>${btns.map((b,i)=>`<button class="btn sm red" data-ui="${i}">${b.btn||'📤 رفع صورة من الجهاز'}</button>`).join('')}<button class="x" data-hide title="إخفاء التنبيه">✕</button></div>`;
+ $$('[data-ui]',box).forEach(b=>b.onclick=async()=>{const t=btns[+b.dataset.ui];if(await uploadImage(t.key,t.label))onDone()});$('[data-hide]',box).onclick=()=>box.innerHTML=''}
+async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has(key)?await IMG.get(key):null;
+ if(!src)imgAlert(`قشّط واربح — البطاقة رقم ${fmt(idx+1)}`,[{key,label:`قشّط واربح — البطاقة ${idx+1}`}],()=>renderPlay(),'اللعبة تعمل الآن ببطاقة بصرية بديلة مولّدة تلقائياً.');
+ const max=S.settings.scratchStrokes;let left=max;
+ el.innerHTML=`<p class="note center">اكشطوا بالإصبع أو بالفأرة — لديكم عدد محدود من الكشطات، ثم خمّنوا ما في الصورة!</p>
+ <div class="scratch-wrap"><div class="scratch-under">${src?`<img src="${src}" alt="">`:`<div class="fallback-art" style="background:${artBg(idx)}"><span>${esc(it.e||'❓')}</span></div>`}</div><canvas id="sc"></canvas></div>
+ <div class="row center"><span class="pill big" id="sl"></span><button class="btn ghost sm" id="more">➕ كشطة إضافية</button></div>
+ ${revealBtn('🎉 إظهار الإجابة',`<div class="answer">${esc(it.e||'')} ${esc(it.n)}</div>`)}`;
+ const cv=$('#sc',el),wrap=cv.parentElement,ctx=cv.getContext('2d');let W=0,Hh=0;
+ const cover=()=>{const r=wrap.getBoundingClientRect();W=r.width;Hh=r.height;const d=window.devicePixelRatio||1;cv.width=Math.max(1,W*d);cv.height=Math.max(1,Hh*d);ctx.setTransform(d,0,0,d,0,0);ctx.globalCompositeOperation='source-over';
+  const g=ctx.createLinearGradient(0,0,W,Hh);g.addColorStop(0,'#cfa95c');g.addColorStop(.45,'#f5e4b4');g.addColorStop(.55,'#e8cf8f');g.addColorStop(1,'#b18640');ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
+  ctx.fillStyle='rgba(91,23,48,.13)';for(let y=12,k=0;y<Hh;y+=24,k++)for(let x=12+(k%2)*12;x<W;x+=24){ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill()}
+  ctx.fillStyle='rgba(63,15,33,.78)';ctx.font=`800 ${Math.round(W/13)}px Tahoma,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✨ اكشط هنا ✨',W/2,Hh/2)};
+ let drawing=false,len=0,last=null;const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ const scr=(a,b)=>{ctx.globalCompositeOperation='destination-out';ctx.lineWidth=W*.09;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x+.01,b.y);ctx.stroke()};
+ const upd=()=>{$('#sl',el).textContent=`الكشطات المتبقية: ${fmt(left)} من ${fmt(max)}`};
+ cv.onpointerdown=e=>{if(left<=0){Snd.err();toast('انتهت الكشطات! خمّنوا الآن 🤔');return}drawing=true;len=0;last=pos(e);left--;upd();try{cv.setPointerCapture(e.pointerId)}catch(_){}scr(last,last);Snd.click()};
+ cv.onpointermove=e=>{if(!drawing)return;const p=pos(e),d=Math.hypot(p.x-last.x,p.y-last.y);if(len+d>W*.35){drawing=false;return}len+=d;scr(last,p);last=p};
+ cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
+ $('#more',el).onclick=()=>{left++;upd()};
+ $('[data-reveal]',el).addEventListener('click',()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();Snd.win()});
+ upd();requestAnimationFrame(cover)}
+async function rDiff(el,it,idx){const ka='diff:'+it.key+':a',kb='diff:'+it.key+':b';const ha=IMG.has(ka),hb=IMG.has(kb);const lab=`الاختلافات بين الصور — البطاقة رقم ${fmt(idx+1)}${it.t?' ('+it.t+')':''}`;
+ if(!ha||!hb)imgAlert(lab,[!ha&&{key:ka,label:'الصورة الأولى',btn:'📤 رفع الصورة الأولى'},!hb&&{key:kb,label:'الصورة الثانية',btn:'📤 رفع الصورة الثانية'}].filter(Boolean),()=>renderPlay(),'اللعبة تعمل الآن بمشهد مرسوم تلقائياً فيه 5 اختلافات.');
+ if(ha&&hb){const[a,b]=await Promise.all([IMG.get(ka),IMG.get(kb)]);let n=0;
+  el.innerHTML=`<p class="note center">صوركم المرفوعة: المسوا مكان كل اختلاف تجدونه لوضع علامة عليه.</p><div class="diff-pair"><div><div class="cap">الصورة الأولى</div><div class="diff-box"><img class="diff-img" src="${a}" alt=""></div></div><div><div class="cap">الصورة الثانية</div><div class="diff-box"><img class="diff-img" src="${b}" alt=""></div></div></div><div class="row center"><span class="pill big" id="fc">العلامات: ${fmt(0)}</span><button class="btn ghost" id="clr">↺ مسح العلامات</button></div>`;
+  $$('.diff-box',el).forEach(bx=>bx.onclick=e=>{const r=bx.getBoundingClientRect();n++;const m=document.createElement('div');m.className='mk';m.textContent=fmt(n);m.style.right=((r.right-e.clientX)/r.width*100)+'%';m.style.top=((e.clientY-r.top)/r.height*100)+'%';bx.appendChild(m);Snd.win();$('#fc',el).textContent='العلامات: '+fmt(n)});
+  $('#clr',el).onclick=()=>{n=0;$$('.diff-box .mk',el).forEach(m=>m.remove());$('#fc',el).textContent='العلامات: '+fmt(0)};return}
+ const N=5;const{sc,mod,diffs}=sceneDiffs(it.seed||hash(it.key),N);const found=new Set();
+ el.innerHTML=`<p class="note center">اعثروا على ${fmt(N)} اختلافات — المسوا مكان الاختلاف في أي من الصورتين</p><div class="diff-pair"><div><div class="cap">الصورة الأولى</div>${svgScene(sc,'A')}</div><div><div class="cap">الصورة الثانية</div>${svgScene(mod,'B')}</div></div><div class="row center"><span class="pill big" id="fc"></span><button class="btn gold" id="sol">🧩 إظهار الحل</button></div>`;
+ const svgs=$$('svg[data-s]',el);const upd=()=>$('#fc',el).textContent=`وجدتم ${fmt(found.size)} من ${fmt(N)}`;upd();
+ const mark=(d,cls)=>svgs.forEach(s=>$('.marks',s).insertAdjacentHTML('beforeend',`<circle cx="${d.x}" cy="${d.y}" r="${Math.max(16,d.r)}" class="mk ${cls}"/>`));
+ svgs.forEach(s=>s.addEventListener('click',e=>{const p=svgPt(s,e);let best=-1,bd=1e9;diffs.forEach((d,i)=>{if(found.has(i))return;const dd=Math.hypot(d.x-p.x,d.y-p.y);if(dd<Math.max(d.r,18)+8&&dd<bd){bd=dd;best=i}});
+  if(best>=0){found.add(best);mark(diffs[best],'ok');Snd.win();upd();if(found.size===N)toast('🎉 ممتاز! وجدتم كل الاختلافات')}else{Snd.err();$('.marks',s).insertAdjacentHTML('beforeend',`<circle cx="${p.x}" cy="${p.y}" r="10" class="miss"/>`)}}));
+ $('#sol',el).onclick=()=>{diffs.forEach((d,i)=>{if(!found.has(i))mark(d,'sol')});Snd.click()}}
+async function rGuess(el,it){let shown=1;const key='guess:'+it.key;const src=IMG.has(key)?await IMG.get(key):null;
+ el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it.c)}</div><div id="gb"></div><div class="row center"><button class="btn gold" id="nh">💡 التلميح التالي</button><button class="btn olive" id="gp">✓ خمّنوا صح</button></div>${revealBtn('🎯 إظهار الإجابة',`<div class="answer">${esc(it.a)}</div>${src?`<img class="guess-img" src="${src}" alt="">`:''}`)}`;
+ const pts=()=>Math.max(1,it.h.length-shown+1);
+ const draw=()=>{$('#gb',el).innerHTML=`<p class="center" style="font-weight:700">النقاط المتاحة الآن: <span class="pill">${fmt(pts())}</span></p><ol class="hints">${it.h.map((h,i)=>`<li class="${i<shown?'on':''}">${i<shown?esc(h):'🔒 تلميح مقفل'}</li>`).join('')}</ol>`;$('#nh',el).disabled=shown>=it.h.length};
+ $('#nh',el).onclick=()=>{shown++;Snd.click();draw()};$('#gp',el).onclick=()=>addScore(S.session.turn,pts());draw()}
+const CL=[['أحمر','#d62828'],['أخضر','#2b9348'],['أزرق','#1d4ed8'],['أصفر','#e3b505'],['أسود','#111111']];
+function rColors(el,it){let seed=it.seed;
+ el.innerHTML=`<div class="center" style="display:flex;justify-content:center"><div class="title-band">تحدّي اليوم.. اقرأ اللون وليس الكلمة 🔍</div></div><div class="stroop" id="st"></div><div class="row center"><button class="btn gold" id="nr">🔄 جولة جديدة</button><button class="btn ghost" id="sh">👁️ إظهار الحل</button></div>`;
+ const draw=()=>{const r=rng(seed*19+5);let h='';for(let i=0;i<24;i++){const w=ri(r,0,4);let c=ri(r,0,4);if(c===w)c=(c+ri(r,1,4))%5;h+=`<span data-c="${c}" style="color:${CL[c][1]}">${CL[w][0]}<small>${CL[c][0]}</small></span>`}$('#st',el).innerHTML=h;$('#st',el).classList.remove('sol')};
+ $('#nr',el).onclick=()=>{seed+=1000;draw();Snd.click();Timer.reset();if(S.settings.autoTimer)Timer.start()};
+ $('#sh',el).onclick=()=>{$('#st',el).classList.toggle('sol');Snd.click()};draw()}
+const xoClean=a=>String(a).replace(/\s*\(.*?\)\s*/g,'').trim();
+function xoOptions(q,all,seed){const r=rng(seed*53+7);const ans=xoClean(q.a);const set=new Set([ans]);const n=Number(ans);
+ if(/^\d+$/.test(ans)){const steps=n>=1000?[1,2,3,5,-1,-2,-3]:n>50?[2,4,6,10,-2,-4,-6,-10]:[1,2,3,-1,-2,-3,4];let g=0;while(set.size<4&&g<100){g++;const v=n+pick(r,steps);if(v>=0)set.add(String(v))}}
+ else{const key=q.q.split(' ').slice(0,2).join(' ');const same=shuf(all.filter(x=>x!==q&&x.q.startsWith(key)).map(x=>xoClean(x.a)).filter(x=>!/^\d+$/.test(x)),r);for(const v of same){if(set.size>=4)break;set.add(v)}
+  const rest=shuf(all.map(x=>xoClean(x.a)).filter(x=>!/^\d+$/.test(x)),r);for(const v of rest){if(set.size>=4)break;set.add(v)}}
+ return shuf([...set],r)}
+function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;const T=[ss.turn,(ss.turn+1)%ss.teams.length];let b=Array(9).fill(null),cur=0,over=false,winLine=null;
+ const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const M=['X','O'];
+ const draw=()=>{el.innerHTML=`<div class="xo-legend"><span class="X">✕ ${esc(ss.teams[T[0]].name)}</span><span class="O">◯ ${esc(ss.teams[T[1]].name)}</span></div><div class="turnline">${over?'انتهت اللعبة':`الدور على: <b class="${M[cur]}">${esc(ss.teams[T[cur]].name)} (${cur?'◯':'✕'})</b>`}</div><div class="xo">${b.map((v,i)=>`<button data-c="${i}" class="${v||''} ${winLine&&winLine.includes(i)?'win':''}">${v==='X'?'✕':v==='O'?'◯':''}</button>`).join('')}</div><div class="row center"><button class="btn ghost" id="xr">🔄 لوحة جديدة</button></div>`;
+  $$('.xo button',el).forEach(btn=>btn.onclick=()=>ask(+btn.dataset.c));$('#xr',el).onclick=()=>{b=Array(9).fill(null);cur=0;over=false;winLine=null;draw()}};
+ const ask=i=>{if(over||b[i])return;Snd.click();const q=all[qi%all.length];qi++;const m=modal(`<h3 style="color:var(--wine);text-align:center">سؤال سريع لـ ${esc(ss.teams[T[cur]].name)}</h3><div class="big-q sm">${esc(q.q)}</div><div class="row center"><button class="btn ghost" id="optB">🔢 خيارات (للأسئلة الصعبة)</button></div><div class="xo-opts hidden" id="optG">${xoOptions(q,all,qi).map(o=>`<button data-o="${esc(o)}">${esc(fmt(o))}</button>`).join('')}</div>${revealBtn('إظهار الإجابة',`<div class="answer">${esc(fmt(q.a))}</div>`)}<div class="row center"><button class="btn olive" id="ok">✓ إجابة صحيحة — ضع ${cur?'◯':'✕'}</button><button class="btn red" id="no">✗ خطأ — ينتقل الدور</button></div>`);
+  $('#optB',m).onclick=()=>{$('#optG',m).classList.toggle('hidden');Snd.click()};
+  $$('#optG button',m).forEach(ob=>ob.onclick=()=>{if($('#optG',m).dataset.done)return;$('#optG',m).dataset.done=1;const good=ob.dataset.o===xoClean(q.a);ob.classList.add(good?'ok':'no');if(!good)$$('#optG button',m).find(x=>x.dataset.o===xoClean(q.a))?.classList.add('ok');good?Snd.win():Snd.err();setTimeout(()=>$(good?'#ok':'#no',m)?.click(),1100)});
+  $('#ok',m).onclick=()=>{b[i]=M[cur];closeModal();const w=LINES.find(l=>l.every(k=>b[k]===M[cur]));if(w){winLine=w;over=true;draw();addScore(T[cur],1);toast('🏆 فاز '+ss.teams[T[cur]].name+' بالجولة!');confetti(1500);return}if(b.every(Boolean)){over=true;toast('🤝 تعادل!');draw();return}Snd.click();cur=1-cur;draw()};
+  $('#no',m).onclick=()=>{Snd.err();closeModal();cur=1-cur;draw()}};draw()}
+function rWrong(el,it){el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة بسرعة.</p><div class="row center"><button class="btn red" id="oops">😅 قال الإجابة الصحيحة! (−${fmt(1)})</button><button class="btn olive" id="nice">😂 إجابة خاطئة ذكية (+${fmt(1)})</button></div>${revealBtn('🔒 إظهار الإجابة الصحيحة (الممنوعة)',`<div class="answer">${esc(fmt(it.a))}</div>`)}`;
+ $('#oops',el).onclick=()=>{addScore(S.session.turn,-1);shakeEl(el)};$('#nice',el).onclick=()=>addScore(S.session.turn,1)}
+function rScramble(el,it){const chars=[...it.w];let order=chars.map((_,i)=>i);let g=0;do{order=shuf(order);g++}while(chars.length>1&&g<20&&order.map(i=>chars[i]).join('')===it.w);let picked=[];
+ el.innerHTML=`<p class="note center">اضغطوا على الحروف بالترتيب لتكوين كلمة صحيحة (${fmt(chars.length)} حروف)</p><div id="sb"></div><div class="row center"><button class="btn" id="chk">✔ تحقق</button><button class="btn ghost" id="clr">↺ مسح</button></div>${revealBtn('💡 تلميح',`<div class="answer sm">${esc(it.c)}</div>`)}${revealBtn('🧩 إظهار الحل',`<div class="answer">${esc(it.w)}</div>`)}`;
+ const draw=(ok)=>{$('#sb',el).innerHTML=`<div class="tiles slots ${ok?'ok':''}">${chars.map((_,k)=>picked[k]!=null?`<button class="tile-l" data-p="${k}">${chars[picked[k]]}</button>`:'<span class="tile-l empty"></span>').join('')}</div><div class="tiles">${order.map(i=>picked.includes(i)?'<span class="tile-l used"></span>':`<button class="tile-l" data-i="${i}">${chars[i]}</button>`).join('')}</div>`;
+  $$('[data-i]',el).forEach(t=>t.onclick=()=>{picked.push(+t.dataset.i);Snd.click();draw()});$$('[data-p]',el).forEach(t=>t.onclick=()=>{picked.splice(+t.dataset.p,1);draw()})};
+ $('#chk',el).onclick=()=>{const w=picked.map(i=>chars[i]).join('');if(picked.length===chars.length&&norm(w)===norm(it.w)){draw(true);Snd.win();toast('🎉 صحيح! '+it.w)}else{shakeEl($('#sb',el));Snd.err()}};
+ $('#clr',el).onclick=()=>{picked=[];draw()};draw()}
+function rExtract(el,it){const cols=it.l.length>12?4:3;const found=[];const gs=new Set(it.l.map(lnorm));
+ el.innerHTML=`<div style="display:flex;justify-content:center"><div class="title-band">اتحدّاكم تطلّعون ${fmt(it.n)} ${esc(it.t)}</div></div><div class="lgrid" style="--c:${cols}">${it.l.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="note center">يمكن تكرار الحرف أكثر من مرة • اكتبوا كل كلمة تجدونها</p>
+ <form class="row center" id="ef" style="max-width:30rem;margin-inline:auto"><input class="inp" id="ew" style="flex:1" placeholder="اكتب كلمة وجدتموها..."><button class="btn">➕ أضف</button></form><div class="row center"><span class="pill big" id="fcount"></span></div><div class="found" id="fl"></div>${revealBtn('🧩 إظهار كل الإجابات',`<div class="answer">${it.a.map(esc).join('، ')}</div>`)}`;
+ const draw=()=>{const ok=found.filter(f=>f.ok).length;$('#fcount',el).textContent=`الكلمات الصحيحة: ${fmt(ok)} / ${fmt(it.n)}`;$('#fl',el).innerHTML=found.map((f,i)=>`<span class="${f.ok?'ok':''}">${f.ok?'✓':'❓'} ${esc(f.w)}${f.ok?'':` <button data-acc="${i}">قبول</button>`}</span>`).join('');$$('[data-acc]',el).forEach(b=>b.onclick=()=>{found[+b.dataset.acc].ok=true;Snd.win();draw()})};
+ $('#ef',el).onsubmit=e=>{e.preventDefault();const inp=$('#ew',el);const w=inp.value.trim();if(!w)return;
+  if(![...lnorm(w.replace(/\s/g,''))].every(c=>gs.has(c))){Snd.err();toast('❌ في الكلمة حرف غير موجود في الشبكة');return}
+  if(found.some(f=>normW(f.w)===normW(w))){toast('هذه الكلمة مضافة مسبقاً');return}
+  const ok=it.a.some(a=>normW(a)===normW(w));found.push({w,ok});ok?Snd.win():Snd.click();if(!ok)toast('كلمة غير موجودة في القائمة — يمكنكم قبولها يدوياً');inp.value='';draw()};draw()}
+function rMath(el,it){if(it.html)el.innerHTML=`<div class="math">${it.html()}</div>${revealBtn('🧮 إظهار الحل والشرح',`<div class="answer">${it.ans()}</div><p class="ex">${esc(it.ex())}</p>`)}`;
+ else el.innerHTML=`<div class="math"><div class="wp">${esc(fmt(it.q))}</div></div>${revealBtn('🧮 إظهار الحل والشرح',`<div class="answer">${esc(fmt(it.a))}</div>${it.ex?`<p class="ex">${esc(fmt(it.ex))}</p>`:''}`)}`}
+
+/* ======================= الجلسة والنقاط ======================= */
+function nextIdx(id){const n=items(id).length;if(!n)return 0;const used=S.used[id]||(S.used[id]=[]);if(used.length>=n)used.length=0;const free=[];for(let i=0;i<n;i++)if(!used.includes(i))free.push(i);const idx=free[Math.floor(Math.random()*free.length)];used.push(idx);save();return idx}
+function newRound(rotate=true){const ss=S.session;if(rotate){ss.turn=(ss.turn+1)%ss.teams.length;ss.round++}
+ let gid=ss.mode==='single'?ss.game:null;if(!gid||!G[gid]){const pool=(ss.pool&&ss.pool.length?ss.pool:GAMES.map(g=>g.id)).filter(x=>G[x]);const prev=ss.cur&&ss.cur.game;const c=pool.length>1?pool.filter(x=>x!==prev):pool;gid=c[Math.floor(Math.random()*c.length)]}
+ ss.cur={game:gid,idx:nextIdx(gid)};save()}
+function addScore(i,d){const ss=S.session;if(!ss)return;ss.teams[i].score+=d;save();renderTeams();d>0?Snd.win():Snd.err();const el=$$('.team .tscore')[i];if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
+function makeSession(names,mode,game,pool){S.session={teams:names.map(n=>({name:n,score:0})),turn:0,mode,game,pool,round:1,cur:null};S.used={};save()}
+function renderTeams(){const ss=S.session;const el=$('#teams');if(!el||!ss)return;
+ el.innerHTML=ss.teams.map((t,i)=>`<div class="team ${i===ss.turn?'turn':''}" style="--tc:${TEAM_COLORS[i]}"><button class="tname" data-turn="${i}" title="اجعل الدور لهذا الفريق">${i===ss.turn?'👑 ':''}${esc(t.name)}</button><div class="tscore">${fmt(t.score)}</div><div class="tbtns"><button class="pm plus" data-sc="${i}" data-d="1">+${fmt(1)}</button><button class="pm minus" data-sc="${i}" data-d="-1">−${fmt(1)}</button></div></div>`).join('');
+ el.onclick=e=>{const s=e.target.closest('[data-sc]');if(s)return addScore(+s.dataset.sc,+s.dataset.d);const t=e.target.closest('[data-turn]');if(t){ss.turn=+t.dataset.turn;save();Snd.click();renderPlay()}}}
+
+/* ======================= الشاشات ======================= */
+let screen='home',renderToken=0;
+function go(s){screen=s;Timer.stop();closeModal();$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===s));({home:renderHome,play:renderPlay,studio:renderStudio,settings:renderSettings,final:renderFinal}[s]||renderHome)();window.scrollTo({top:0})}
+function tileHTML(g){const n=g.bankOnly||g.id==='colors'?builtin(g.id).length:items(g.id).length;return`<div class="card tile"><div class="ban" style="--tc:${g.c}"><span class="tag ${g.timed?'t':''}">${g.timed?'⏱️ بمؤقت':'🕊️ بدون مؤقت'}</span><span class="num">${fmt(n)}${g.id==='colors'?'+':''} بطاقة</span>${g.icon}</div><h3>${g.name}${g.img?' <span class="badge">🖼️</span>':''}</h3><p>${g.desc}</p><button class="btn sm" data-playgame="${g.id}">▶ العب الآن</button></div>`}
+function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mixed';
+ $('#app').innerHTML=`<div class="home"><section class="card orn setup"><h2 class="ttl">إعداد الجلسة</h2>
+ ${ss?`<div class="resume"><b>📌 جلسة محفوظة:</b> ${ss.teams.map(t=>esc(t.name)+' ('+fmt(t.score)+')').join(' • ')}<div class="row"><button class="btn olive sm" id="resume">▶ متابعة الجلسة</button><button class="btn ghost sm" data-nav="final">🏆 التتويج</button></div></div>`:''}
+ <label class="lbl">عدد الفرق</label><div class="seg" id="tcount">${[2,3,4].map(k=>`<button data-n="${k}" class="${k===n?'on':''}">${fmt(k)} فرق</button>`).join('')}</div>
+ <div id="tnames"></div>
+ <label class="lbl">وضع اللعب</label><div class="seg" id="mode"><button data-m="mixed" class="on">🎲 جولات متنوعة</button><button data-m="single">🎯 لعبة محددة</button></div>
+ <div id="modeOpts"></div>
+ <label class="lbl">المؤقت والعرض</label>
+ <label class="chk"><input type="checkbox" id="autoT" ${S.settings.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً في الألعاب المؤقتة</label>
+ <label class="chk"><input type="checkbox" id="presentChk" ${S.settings.present?'checked':''}> 📺 وضع العرض للجميع (خطوط كبيرة)</label>
+ <button class="btn ghost sm" data-nav="settings">⚙️ تعديل أوقات الألعاب</button>
+ <div class="row"><button class="btn xl block" id="start">🚀 ابدأ جلسة جديدة</button></div></section>
+ <section><h2 class="ttl">مكتبة الألعاب <small>(${fmt(GAMES.length)} لعبة — أكثر من ${fmt(1900)} بطاقة وسؤال)</small></h2><div class="lib">${GAMES.map(tileHTML).join('')}</div></section></div>`;
+ const old=ss?ss.teams.map(t=>t.name):[];
+ const names=()=>{const box=$('#tnames');const cur=$$('#tnames input').map(i=>i.value);box.innerHTML=Array.from({length:n},(_,i)=>`<div class="tname-row"><i style="background:${TEAM_COLORS[i]}"></i><input class="inp" value="${esc(cur[i]||old[i]||TEAM_NAMES[i])}" placeholder="اسم الفريق ${fmt(i+1)}"></div>`).join('')};names();
+ $$('#tcount button').forEach(b=>b.onclick=()=>{n=+b.dataset.n;$$('#tcount button').forEach(x=>x.classList.toggle('on',x===b));Snd.click();names()});
+ const opts=()=>{$('#modeOpts').innerHTML=mode==='single'?`<label class="lbl">اختر اللعبة</label><select class="inp" id="gsel">${GAMES.map(g=>`<option value="${g.id}">${g.icon} ${g.name}</option>`).join('')}</select>`:`<label class="lbl">الألعاب المشمولة في الجولات <button class="btn ghost sm" id="allG" type="button">تحديد/إلغاء الكل</button></label><div class="games-pick">${GAMES.map(g=>`<label class="chk"><input type="checkbox" value="${g.id}" checked> ${g.icon} ${g.name}</label>`).join('')}</div>`;
+  $('#allG')&&($('#allG').onclick=()=>{const c=$$('.games-pick input');const v=!c.every(x=>x.checked);c.forEach(x=>x.checked=v)})};opts();
+ $$('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));Snd.click();opts()});
+ $('#autoT').onchange=e=>{S.settings.autoTimer=e.target.checked;save()};
+ $('#presentChk').onchange=e=>{S.settings.present=e.target.checked;save();applyPresent()};
+ const teamNames=()=>$$('#tnames input').map((i,k)=>i.value.trim()||TEAM_NAMES[k]);
+ $('#start').onclick=async()=>{if(S.session&&!(await confirmBox('ستبدأ جلسة جديدة وتُصفَّر نقاط الجلسة الحالية. هل تريد المتابعة؟')))return;const pool=mode==='mixed'?$$('.games-pick input:checked').map(x=>x.value):[];if(mode==='mixed'&&!pool.length)return toast('اختر لعبة واحدة على الأقل');makeSession(teamNames(),mode,mode==='single'?$('#gsel').value:null,pool);Snd.win();go('play')};
+ $('#resume')&&($('#resume').onclick=()=>go('play'));
+ $$('[data-playgame]').forEach(b=>b.onclick=()=>{const id=b.dataset.playgame;if(!S.session)makeSession(teamNames(),'single',id,[]);S.session.cur={game:id,idx:nextIdx(id)};save();Snd.click();go('play')})}
+function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أولاً من الصفحة الرئيسية');return go('home')}
+ if(!ss.cur||!G[ss.cur.game])newRound(false);const g=G[ss.cur.game];const its=items(g.id);if(ss.cur.idx>=its.length)ss.cur.idx=0;const it=its[ss.cur.idx];const tok=++renderToken;
+ $('#app').innerHTML=`<div class="teams" id="teams"></div>
+ <div class="card toolbar"><div class="timer" id="timerBox"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tRing"/></svg><div class="ttext" id="tText"></div></div><span class="tlabel">${g.timed?'⏱️ تلقائي':'⏱️ اختياري'}</span><button class="btn sm" id="tPlay">▶ تشغيل</button><button class="btn ghost sm" id="tReset" title="إعادة">↺</button><button class="btn ghost sm" id="tAdd">+${fmt(15)}</button></div>
+ <i class="sep"></i><button class="btn gold sm" id="swap">🔀 تبديل البطاقة</button><button class="btn sm" id="next">⏭️ الجولة التالية</button>
+ <select id="jump" class="inp"><option value="">🎯 لعبة أخرى...</option>${GAMES.map(x=>`<option value="${x.id}">${x.icon} ${x.name}</option>`).join('')}</select>
+ <button class="btn olive sm" id="presentT">📺 ${S.settings.present?'إيقاف العرض':'وضع العرض'}</button><button class="btn ghost sm" id="finish">🏆 تتويج</button></div>
+ <section class="card orn stage">
+ <div class="stage-head"><span class="gicon">${g.icon}</span><div style="flex:1"><h2>${g.name}</h2><div class="meta"><span class="badge">الجولة ${fmt(ss.round)}</span><span class="badge">البطاقة ${fmt(ss.cur.idx+1)} / ${fmt(its.length)}</span>${it&&it.custom?'<span class="badge olive">محتوى مضاف</span>':''}<span class="badge gold">الدور: ${esc(ss.teams[ss.turn].name)}</span>${ss.mode==='mixed'?'<span class="badge">🎲 متنوعة</span>':''}</div></div></div>
+ <div id="imgAlert"></div><details class="rules"><summary>📘 طريقة اللعب</summary><p>${g.rules}</p></details><div id="area" class="area"></div></section>`;
+ renderTeams();Timer.set(g.timed?(S.settings.times[g.id]||60):S.settings.optTime);
+ $('#tPlay').onclick=()=>{Snd.click();Timer.toggle()};$('#tReset').onclick=()=>{Snd.click();Timer.reset()};$('#tAdd').onclick=()=>{Snd.click();Timer.add(15)};
+ $('#swap').onclick=()=>{Snd.click();ss.cur.idx=nextIdx(ss.cur.game);save();renderPlay()};
+ $('#next').onclick=()=>{Snd.click();newRound(true);renderPlay()};
+ $('#jump').onchange=e=>{const id=e.target.value;if(!id)return;ss.cur={game:id,idx:nextIdx(id)};if(ss.mode==='single')ss.game=id;save();Snd.click();renderPlay()};
+ $('#presentT').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();renderPlay()};
+ $('#finish').onclick=()=>go('final');
+ if(!it){$('#area').innerHTML='<p class="note center">لا توجد بطاقات في هذه اللعبة بعد.</p>';return}
+ Promise.resolve(g.render($('#area'),it,ss.cur.idx)).catch(e=>{console.error(e);$('#area').innerHTML='<p class="note center">تعذّر عرض البطاقة، جرّب تبديلها.</p>'});
+ if(g.timed&&S.settings.autoTimer)setTimeout(()=>{if(tok===renderToken&&screen==='play')Timer.start()},700)}
+
+/* ---------- الاستوديو: المحتوى والصور ---------- */
+let studioGame='scratch',studioTab='images',imgGame='scratch',imgFilter='all',pending={};
+function renderStudio(){
+ $('#app').innerHTML=`<div class="studio"><section class="card orn"><h2 class="ttl">صانع الأسئلة والألغاز الجديدة</h2><label class="lbl">نوع اللعبة</label><select id="sg" class="inp">${GAMES.filter(g=>g.fields).map(g=>`<option value="${g.id}" ${g.id===studioGame?'selected':''}>${g.icon} ${g.name}</option>`).join('')}</select><form id="sf"></form></section>
+ <section><div class="tabs">${[['images','🖼️ إدارة الصور والبطاقات البصرية'],['content','📝 المحتوى المضاف'],['bank','📊 بنك المحتوى']].map(([k,l])=>`<button data-tab="${k}" class="${k===studioTab?'on':''}">${l}</button>`).join('')}</div><div id="tabBody"></div></section></div>`;
+ $('#sg').onchange=e=>{studioGame=e.target.value;pending={};drawForm();if(studioTab==='content')drawTab()};
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{studioTab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));drawTab()});drawForm();drawTab()}
+function dropZone(id,label){return`<div class="drop" data-drop="${id}">📷 ${label}<br><small class="muted">إسقاط أو تحميل صورة</small><div class="prev"></div></div>`}
+function drawForm(){const g=G[studioGame];const f=$('#sf');
+ f.innerHTML=g.fields.map(([k,l,t])=>`<label class="lbl">${l}</label>${t==='ta'?`<textarea class="inp" name="${k}"></textarea>`:`<input class="inp" name="${k}">`}`).join('')
+ +(g.id==='scratch'?`<label class="lbl">إضافة وسائط</label>${dropZone('a','صورة البطاقة')}`:'')+(g.id==='diff'?`<label class="lbl">إضافة وسائط</label><div class="two-slots">${dropZone('a','الصورة الأولى')}${dropZone('b','الصورة الثانية')}</div>`:'')+(g.id==='guess'?`<label class="lbl">صورة للحل (اختياري)</label>${dropZone('a','صورة الإجابة')}`:'')
+ +`<div class="row"><button class="btn block">💾 حفظ وإضافة إلى اللعبة</button><button type="button" class="btn gold block" id="fcancel">إلغاء</button></div>`;
+ $$('[data-drop]',f).forEach(z=>{const set=async file=>{if(!file||!/^image\//.test(file.type))return toast('اختر ملف صورة');pending[z.dataset.drop]=await resizeImg(file);$('.prev',z).innerHTML=`<img src="${pending[z.dataset.drop]}" alt="">`};
+  z.onclick=async()=>set(await pickFile());z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');set(e.dataTransfer.files[0])}});
+ $('#fcancel').onclick=()=>{f.reset();pending={};$$('.prev',f).forEach(p=>p.innerHTML='')};
+ f.onsubmit=async e=>{e.preventDefault();const o={};g.fields.forEach(([k])=>o[k]=(f.elements[k].value||'').trim());const first=g.fields[0][0];if(!o[first])return toast('أكمل الحقل الأول على الأقل');
+  if(g.id==='keys'){const op=SPL(o.opts);if(op.length<2||!op.includes(o.ans))return toast('أدخل الخيارات، واجعل الإجابة الصحيحة مطابقة لأحدها')}
+  if(g.id==='cross'&&([...o.w.replace(/\s/g,'')].length<3||[...o.w.replace(/\s/g,'')].length>7))return toast('الكلمة يجب أن تكون من 3 إلى 7 حروف');
+  if(g.id==='story3'&&SPL(o.w).length<3)return toast('اكتب ثلاث كلمات مفصولة بفواصل');
+  o.key='c'+Date.now();try{if(g.id==='scratch'&&pending.a)await IMG.put('scratch:'+o.key,pending.a);if(g.id==='guess'&&pending.a)await IMG.put('guess:'+o.key,pending.a);if(g.id==='diff'){if(pending.a)await IMG.put('diff:'+o.key+':a',pending.a);if(pending.b)await IMG.put('diff:'+o.key+':b',pending.b)}}catch(_){toast('تعذّر حفظ الصورة')}
+  (S.custom[g.id]=S.custom[g.id]||[]).push(o);save();CW_MEMO.clear();pending={};f.reset();$$('.prev',f).forEach(p=>p.innerHTML='');Snd.win();toast('✓ تمت الإضافة إلى «'+g.name+'»');updateStorage();drawTab()}}
+function imgTargets(gid){const list=[];
+ if(gid==='scratch')items('scratch').forEach((it,i)=>list.push({i,it,slots:[{k:'scratch:'+it.key,l:'صورة البطاقة'}],title:`قشّط واربح — البطاقة ${i+1}`,sub:'الإجابة: '+it.n,req:1}));
+ if(gid==='diff')items('diff').forEach((it,i)=>list.push({i,it,slots:[{k:'diff:'+it.key+':a',l:'الصورة الأولى'},{k:'diff:'+it.key+':b',l:'الصورة الثانية'}],title:`الاختلافات بين الصور — البطاقة ${i+1}${it.t?' ('+it.t+')':''}`,sub:'بديل: مشهد مرسوم تلقائياً',req:1}));
+ if(gid==='guess')items('guess').forEach((it,i)=>list.push({i,it,slots:[{k:'guess:'+it.key,l:'صورة الحل'}],title:`لعبة التخمين — البطاقة ${i+1}`,sub:'الإجابة: '+it.a,req:0}));return list}
+async function drawTab(){const body=$('#tabBody');if(!body)return;
+ if(studioTab==='images'){const list=imgTargets(imgGame);const miss=t=>t.slots.some(s=>!IMG.has(s.k));const shown=list.filter(t=>imgFilter==='all'||(imgFilter==='miss'?miss(t):!miss(t)));
+  const up=['scratch','diff','guess'].map(g=>imgTargets(g).reduce((a,t)=>a+t.slots.filter(s=>IMG.has(s.k)).length,0));
+  body.innerHTML=`<div class="card" style="margin-bottom:1rem"><div class="row" style="margin:0"><div class="seg" id="ig">${[['scratch','🪙 قشّط واربح'],['diff','🔍 الاختلافات'],['guess','🤔 بطاقات التخمين']].map(([k,l],j)=>`<button data-g="${k}" class="${k===imgGame?'on':''}">${l} (${fmt(up[j])})</button>`).join('')}</div><div class="seg" id="if">${[['all','الكل'],['miss','تحتاج صورة'],['done','مرفوعة']].map(([k,l])=>`<button data-f="${k}" class="${k===imgFilter?'on':''}">${l}</button>`).join('')}</div></div>
+  <p class="note">${imgGame==='guess'?'صور التخمين اختيارية وتظهر مع الإجابة.':'كل بطاقة بلا صورة تعمل فوراً ببديل بصري مولّد تلقائياً، ويمكنك رفع صورتك في أي وقت لتُحفظ محلياً على هذا الجهاز.'} • المعروض: ${fmt(shown.length)}</p></div>
+  <div class="imgcards">${shown.map(t=>`<div class="card icard">${t.slots.length===2?`<div class="two-slots">${t.slots.map(s=>`<div class="thumb" style="background:${artBg(t.i)}">${IMG.has(s.k)?`<img data-k="${s.k}" alt="">`:`<span style="font-size:.85rem;color:#fff;padding:.3rem;text-align:center">${s.l}<br>بديل مولّد</span>`}<span class="tag ${IMG.has(s.k)?'':'miss'}">${IMG.has(s.k)?'✔':'!'}</span></div>`).join('')}</div>`:`<div class="thumb" style="background:${artBg(t.i)}">${IMG.has(t.slots[0].k)?`<img data-k="${t.slots[0].k}" alt="">`:`<span>${esc(t.it.e||'🖼️')}</span>`}<span class="tag ${IMG.has(t.slots[0].k)?'':'miss'}">${IMG.has(t.slots[0].k)?'✔ صورة مرفوعة':t.req?'بديل مولّد':'اختيارية'}</span></div>`}
+  <h4>${esc(t.title)}</h4><div class="muted" style="font-size:.85rem">${esc(t.sub)}</div>
+  ${t.slots.map(s=>IMG.has(s.k)?`<div class="ok-strip">✔ ${s.l}: محفوظة محلياً</div>`:t.req?`<div class="alert-strip">⚠️ هذه البطاقة/اللعبة تحتاج صورة: ${esc(t.title)}${t.slots.length>1?' — '+s.l:''}</div>`:'').join('')}
+  <div class="row">${t.slots.map(s=>`<button class="btn sm" data-up="${s.k}" data-l="${esc(t.title+' — '+s.l)}">📤 ${IMG.has(s.k)?'تغيير':'رفع'} ${t.slots.length>1?s.l:'صورة من الجهاز'}</button>${IMG.has(s.k)?`<button class="btn ghost sm" data-del="${s.k}">🗑️</button>`:''}`).join('')}</div></div>`).join('')||'<p class="note">لا توجد بطاقات مطابقة.</p>'}</div>`;
+  $$('#ig button').forEach(b=>b.onclick=()=>{imgGame=b.dataset.g;drawTab()});$$('#if button').forEach(b=>b.onclick=()=>{imgFilter=b.dataset.f;drawTab()});
+  $$('[data-up]',body).forEach(b=>b.onclick=async()=>{if(await uploadImage(b.dataset.up,b.dataset.l))drawTab()});
+  $$('[data-del]',body).forEach(b=>b.onclick=async()=>{if(await confirmBox('حذف هذه الصورة من الجهاز؟')){await IMG.del(b.dataset.del);toast('تم حذف الصورة');updateStorage();drawTab()}});
+  for(const im of $$('img[data-k]',body)){IMG.get(im.dataset.k).then(v=>{if(v)im.src=v})}}
+ else if(studioTab==='content'){const g=G[studioGame];const list=S.custom[g.id]||[];
+  body.innerHTML=`<div class="card"><h3 style="color:var(--wine)">${g.icon} المحتوى المضاف إلى «${g.name}» (${fmt(list.length)})</h3>${g.bankOnly?'<p class="note">الكلمات المضافة هنا تدخل في بنك الكلمات المتقاطعة وتظهر في الشبكات المولّدة.</p>':''}${list.length?`<ul class="clist">${list.map((o,i)=>`<li><span>${esc(g.fields.map(([k])=>o[k]).filter(Boolean).join(' — ').slice(0,160))}</span><button class="btn ghost sm" data-rm="${i}">🗑️ حذف</button></li>`).join('')}</ul>`:'<p class="note">لم تُضف محتوى لهذه اللعبة بعد. استخدم «صانع الأسئلة» لإضافة بطاقاتك.</p>'}</div>`;
+  $$('[data-rm]',body).forEach(b=>b.onclick=async()=>{if(!(await confirmBox('حذف هذا العنصر؟')))return;const o=list[+b.dataset.rm];list.splice(+b.dataset.rm,1);for(const k of['scratch:','guess:'])if(IMG.has(k+o.key))await IMG.del(k+o.key);for(const s of[':a',':b'])if(IMG.has('diff:'+o.key+s))await IMG.del('diff:'+o.key+s);S.used[g.id]=[];save();CW_MEMO.clear();toast('تم الحذف');drawTab()})}
+ else{body.innerHTML=`<div class="card"><h3 style="color:var(--wine)">📊 بنك المحتوى</h3><table class="stat"><tr><th>اللعبة</th><th>المدمج</th><th>المضاف</th><th>النوع</th></tr>${GAMES.map(g=>`<tr><td>${g.icon} ${g.name}</td><td>${fmt(builtin(g.id).length)}${g.id==='colors'?' (جولات لا نهائية)':''}</td><td>${fmt((S.custom[g.id]||[]).length)}</td><td>${g.timed?'⏱️ بمؤقت تلقائي':'🕊️ مؤقت اختياري'}</td></tr>`).join('')}</table></div>`}}
+
+/* ---------- الإعدادات ---------- */
+function renderSettings(){const st=S.settings;
+ $('#app').innerHTML=`<div class="settings"><section class="card orn"><h2 class="ttl">⏱️ أوقات الألعاب المؤقتة (بالثواني)</h2>${GAMES.filter(g=>g.timed).map(g=>`<div class="trow"><span>${g.icon} ${g.name}</span><input class="inp" type="number" min="5" max="600" data-t="${g.id}" value="${st.times[g.id]}"></div>`).join('')}
+ <div class="trow"><span>🕊️ المؤقت الاختياري لباقي الألعاب</span><input class="inp" type="number" min="5" max="600" id="optT" value="${st.optTime}"></div>
+ <div class="trow"><span>🪙 عدد الكشطات في «قشّط واربح»</span><input class="inp" type="number" min="1" max="30" id="strk" value="${st.scratchStrokes}"></div>
+ <label class="chk"><input type="checkbox" id="autoT2" ${st.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً عند عرض البطاقة</label></section>
+ <section class="card orn"><h2 class="ttl">🎛️ العرض والصوت</h2>
+ <label class="lbl">نمط الأرقام</label><div class="seg" id="dig"><button data-d="west" class="${st.digits==='west'?'on':''}">123 أرقام عربية</button><button data-d="east" class="${st.digits==='east'?'on':''}">١٢٣ أرقام مشرقية</button></div>
+ <label class="chk"><input type="checkbox" id="snd" ${st.sound?'checked':''}> 🔊 المؤثرات الصوتية الهادئة (بدون موسيقى)</label>
+ <label class="chk"><input type="checkbox" id="pres" ${st.present?'checked':''}> 📺 وضع العرض للجميع</label>
+ <div class="row"><button class="btn ghost sm" id="testS">🔈 تجربة الأصوات</button></div>
+ <h2 class="ttl" style="margin-top:1rem">📲 التثبيت والعمل دون إنترنت</h2><p class="note">كل البيانات تُحفظ على هذا الجهاز فقط. يمكنك تثبيت التطبيق من زر «⬇️ تثبيت» أو من قائمة المتصفح. إذا رفعت الملف على استضافة ويب، ضع بجانبه ملف <b>sw.js</b> لتفعيل التخزين المؤقت الكامل دون إنترنت.</p>
+ <div class="row"><button class="btn olive sm" id="inst">⬇️ تثبيت التطبيق</button><button class="btn ghost sm" id="swdl">📄 تنزيل ملف sw.js</button></div></section>
+ <section class="card orn"><h2 class="ttl">💾 النسخ الاحتياطي والإعادة</h2><p class="note">النسخة الاحتياطية تشمل الإعدادات والنقاط والتقدم والمحتوى المضاف والصور المرفوعة.</p>
+ <div class="row"><button class="btn" id="exp">📤 تصدير نسخة احتياطية</button><button class="btn gold" id="imp">📥 استيراد نسخة احتياطية</button></div>
+ <div class="row"><button class="btn ghost" id="rs">🔄 إعادة ضبط الجلسة</button><button class="btn red" id="rall">🗑️ مسح كل البيانات</button></div><p class="note" id="usage"></p></section></div>`;
+ $$('[data-t]').forEach(i=>i.onchange=()=>{st.times[i.dataset.t]=Math.max(5,Math.min(600,+i.value||30));save();toast('✓ تم الحفظ')});
+ $('#optT').onchange=e=>{st.optTime=Math.max(5,+e.target.value||60);save()};$('#strk').onchange=e=>{st.scratchStrokes=Math.max(1,+e.target.value||6);save()};
+ $('#autoT2').onchange=e=>{st.autoTimer=e.target.checked;save()};
+ $$('#dig button').forEach(b=>b.onclick=()=>{st.digits=b.dataset.d;save();renderSettings()});
+ $('#snd').onchange=e=>{st.sound=e.target.checked;save();updateMute()};$('#pres').onchange=e=>{st.present=e.target.checked;save();applyPresent()};
+ $('#testS').onclick=async()=>{Snd.click();await sleep(300);Snd.tick();await sleep(300);Snd.win();await sleep(600);Snd.err();await sleep(500);Snd.end()};
+ $('#inst').onclick=install;$('#swdl').onclick=()=>download(new Blob([SW_SRC],{type:'text/javascript'}),'sw.js');
+ $('#exp').onclick=exportBackup;$('#imp').onclick=importBackup;
+ $('#rs').onclick=async()=>{if(await confirmBox('إعادة ضبط الجلسة الحالية (الفرق والنقاط والتقدم)؟ المحتوى والصور لن تُحذف.')){S.session=null;S.used={};save();toast('تمت إعادة ضبط الجلسة');go('home')}};
+ $('#rall').onclick=async()=>{if(await confirmBox('سيُحذف كل شيء: الإعدادات والمحتوى المضاف والصور. لا يمكن التراجع. هل أنت متأكد؟')){await IMG.clear();localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.img');S=defaults();save();applyPresent();updateMute();updateStorage();toast('تم مسح كل البيانات');go('home')}};
+ updateStorage()}
+
+/* ---------- التتويج ---------- */
+function renderFinal(){const ss=S.session;if(!ss){toast('لا توجد جلسة');return go('home')}
+ const R=ss.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score);const top=R[0];const tie=R.filter(t=>t.score===top.score).length>1;
+ $('#app').innerHTML=`<div class="card orn final"><div class="crown">👑</div><h1>${tie?'تعادل في القمة! 🤝':'مبروك لـ '+esc(top.name)+'!'}</h1><p class="note">${fmt(ss.round)} جولة من المتعة واللمّة الحلوة</p>
+ <div class="podium">${R.map((t,k)=>`<div class="pod p${k+1}" style="--tc:${TEAM_COLORS[t.i]}"><div class="medal">${['🥇','🥈','🥉','🎖️'][k]}</div><div class="pn">${esc(t.name)}</div><div class="ps">${fmt(t.score)} نقطة</div><div class="stand">${fmt(k+1)}</div></div>`).join('')}</div>
+ <div class="row center"><button class="btn olive" id="cont">↩ متابعة اللعب</button><button class="btn" id="newS">🔁 جلسة جديدة</button></div></div>`;
+ $('#cont').onclick=()=>go('play');$('#newS').onclick=()=>{S.session=null;S.used={};save();go('home')};Snd.win();setTimeout(()=>Snd.win(),400);confetti(4500)}
+function confetti(ms=3500){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#c9a35a','#7d2443','#6b7a4a','#2f5f8f','#f4a261','#ffd166'];
+ const ps=Array.from({length:170},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.25,c:cols[Math.random()*cols.length|0]}));const t0=performance.now();
+ (function f(t){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t-t0<ms)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0)}
+
+/* ---------- نسخ احتياطي ---------- */
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+async function exportBackup(){try{const data={app:'lamma-wanasa',v:1,date:new Date().toISOString(),state:S,images:await IMG.all()};download(new Blob([JSON.stringify(data)],{type:'application/json'}),`lamma-wanasa-backup-${new Date().toISOString().slice(0,10)}.json`);toast('✓ تم تصدير النسخة الاحتياطية')}catch(e){toast('تعذّر التصدير')}}
+async function importBackup(){const f=await pickFile('application/json,.json');if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='lamma-wanasa'||!d.state)throw 0;const def=defaults();const s=d.state;S={...def,...s,settings:{...def.settings,...s.settings,times:{...def.settings.times,...((s.settings||{}).times||{})}},custom:s.custom||{},used:s.used||{}};save();for(const k in d.images||{})await IMG.put(k,d.images[k]);CW_MEMO.clear();applyPresent();updateMute();updateStorage();toast('✓ تم استيراد النسخة الاحتياطية');go('home')}catch(e){toast('❌ ملف النسخة الاحتياطية غير صالح')}}
+
+/* ---------- التثبيت (Manifest ديناميكي + Service Worker اختياري) ---------- */
+const SW_SRC="const C='lamma-wanasa-v1';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])).catch(()=>{}))});self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))))});";
+let deferredPrompt=null;
+function makeIcon(sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,sz);g.addColorStop(0,'#7d2443');g.addColorStop(1,'#3f0f21');x.fillStyle=g;x.fillRect(0,0,sz,sz);x.strokeStyle='#c9a35a';x.lineWidth=sz*.035;x.strokeRect(sz*.08,sz*.08,sz*.84,sz*.84);x.fillStyle='#f3dfae';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${sz*.3}px Tahoma,sans-serif`;x.fillText('لمّة',sz/2,sz*.42);x.font=`700 ${sz*.16}px Tahoma,sans-serif`;x.fillStyle='#c9a35a';x.fillText('وناسة',sz/2,sz*.7);return c.toDataURL('image/png')}
+function setupPWA(){try{const i192=makeIcon(192),i512=makeIcon(512);const base=location.href.split('#')[0];
+ const man={name:'لمّة وناسة - ألعاب للجمعات والمناسبات',short_name:'لمّة وناسة',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',dir:'rtl',lang:'ar',background_color:'#f6efe2',theme_color:'#5b1730',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+ $('#manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));$('#appleIcon').href=i192}catch(e){}
+ if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)return navigator.serviceWorker.register('sw.js')}).catch(()=>{})}
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+ window.addEventListener('appinstalled',()=>toast('✓ تم تثبيت «لمّة وناسة»'))}
+async function install(){if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;return}
+ modal(`<h3 style="color:var(--wine)">⬇️ تثبيت «لمّة وناسة»</h3><ul style="line-height:2.1"><li><b>آيفون/آيباد (Safari):</b> زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد (Chrome):</b> قائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان، أو احفظ الملف وافتحه مباشرة — يعمل دون إنترنت.</li></ul><p class="note">بياناتك وصورك محفوظة محلياً على الجهاز في كل الحالات.</p><div class="row center"><button class="btn" data-close>حسناً</button></div>`)}
+
+/* ---------- الحالة العامة ---------- */
+function applyPresent(){document.body.classList.toggle('present',!!S.settings.present);$('#presentBtn').classList.toggle('on',!!S.settings.present)}
+function updateMute(){$('#muteBtn').textContent=S.settings.sound?'🔊':'🔇';$('#muteBtn').classList.toggle('on',!S.settings.sound)}
+function netStatus(){const on=navigator.onLine;$('#netTxt').innerHTML=on?'متصل — <b>كل البيانات تُحفظ محلياً</b>':'وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)'}
+async function updateStorage(){try{let used=0,quota=0;if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=e.usage||0;quota=e.quota||0}else{used=(localStorage.getItem(KEY)||'').length*2}
+ const mb=used/1048576;const pct=quota?used/quota*100:0;$('#storeBar').style.width=Math.max(3,Math.min(100,pct*10))+'%';$('#storeTxt').textContent=`الذاكرة المحلية: ${fmt(mb<1?mb.toFixed(2):mb.toFixed(1))} م.ب • صور: ${fmt(IMG.keys.size)}`;const u=$('#usage');if(u)u.textContent=`المستخدم حالياً: ${fmt(mb.toFixed(2))} ميغابايت${quota?` من نحو ${fmt(Math.round(quota/1048576))} ميغابايت متاحة`:''}.`}catch(e){}}
+
+/* ---------- الأحداث العامة ---------- */
+document.addEventListener('click',e=>{const rv=e.target.closest('[data-reveal]');if(rv){const b=rv.nextElementSibling;b.classList.toggle('hidden');Snd.click();return}
+ const nv=e.target.closest('[data-nav]');if(nv){Snd.click();go(nv.dataset.nav)}});
+$('#muteBtn').onclick=()=>{S.settings.sound=!S.settings.sound;save();updateMute();Snd.click()};
+$('#presentBtn').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();if(screen==='play')renderPlay()};
+$('#installBtn').onclick=install;
+window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);
+document.addEventListener('keydown',e=>{if(screen!=='play'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#modal').classList.contains('show'))return;
+ if(e.code==='Space'){e.preventDefault();Timer.toggle()}else if(e.key==='n'||e.key==='ى'){$('#next')?.click()}else if(e.key==='s'||e.key==='س'){$('#swap')?.click()}});
+(async function init(){await IMG.init();applyPresent();updateMute();netStatus();setupPWA();updateStorage();go('home')})();
+</script>
+</body>
+</html>
