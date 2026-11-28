@@ -8,8 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="لمّة وناسة">
 <title>لمّة وناسة - ألعاب للجمعات والمناسبات</title>
-<link rel="manifest" id="manifestLink">
-<link rel="apple-touch-icon" id="appleIcon">
+<link rel="manifest" id="manifestLink" href="manifest.json">
+<link rel="apple-touch-icon" id="appleIcon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--wine:#5b1730;--wine2:#7d2443;--wine3:#3f0f21;--gold:#c9a35a;--gold2:#ead6a6;--gold3:#a9823d;--cream:#f6efe2;--paper:#fffbf3;--olive:#6b7a4a;--olive2:#55613a;--ink:#2e1b20;--muted:#7a675c;--line:#e7d8bc;--red:#c43d3d;--green:#2f8a52;--blue:#2f5f8f;--s:1;--r:18px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2028,13 +2030,13 @@ async function exportBackup(){try{const data={app:'lamma-wanasa',v:1,date:new Da
 async function importBackup(){const f=await pickFile('application/json,.json');if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='lamma-wanasa'||!d.state)throw 0;const def=defaults();const s=d.state;S={...def,...s,settings:{...def.settings,...s.settings,times:{...def.settings.times,...((s.settings||{}).times||{})}},custom:s.custom||{},used:s.used||{}};save();for(const k in d.images||{})await IMG.put(k,d.images[k]);CW_MEMO.clear();applyPresent();updateMute();updateStorage();toast('✓ تم استيراد النسخة الاحتياطية');go('home')}catch(e){toast('❌ ملف النسخة الاحتياطية غير صالح')}}
 
 /* ---------- التثبيت (Manifest ديناميكي + Service Worker اختياري) ---------- */
-const SW_SRC="const C='lamma-wanasa-v1';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])).catch(()=>{}))});self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))))});";
+const SW_SRC="const C='lamma-wanasa-v2';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])).catch(()=>{}))});self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('./'))))});";
 let deferredPrompt=null;
 function makeIcon(sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,sz);g.addColorStop(0,'#7d2443');g.addColorStop(1,'#3f0f21');x.fillStyle=g;x.fillRect(0,0,sz,sz);x.strokeStyle='#c9a35a';x.lineWidth=sz*.035;x.strokeRect(sz*.08,sz*.08,sz*.84,sz*.84);x.fillStyle='#f3dfae';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${sz*.3}px Tahoma,sans-serif`;x.fillText('لمّة',sz/2,sz*.42);x.font=`700 ${sz*.16}px Tahoma,sans-serif`;x.fillStyle='#c9a35a';x.fillText('وناسة',sz/2,sz*.7);return c.toDataURL('image/png')}
-function setupPWA(){try{const i192=makeIcon(192),i512=makeIcon(512);const base=location.href.split('#')[0];
+function setupPWA(){const web=/^https?:$/.test(location.protocol);if(!web)try{const i192=makeIcon(192),i512=makeIcon(512);const base=location.href.split('#')[0];
  const man={name:'لمّة وناسة - ألعاب للجمعات والمناسبات',short_name:'لمّة وناسة',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',dir:'rtl',lang:'ar',background_color:'#f6efe2',theme_color:'#5b1730',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
  $('#manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));$('#appleIcon').href=i192}catch(e){}
- if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){fetch('sw.js',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)return navigator.serviceWorker.register('sw.js')}).catch(()=>{})}
+ if('serviceWorker'in navigator&&web){navigator.serviceWorker.register('sw.js').catch(()=>{})}
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
  window.addEventListener('appinstalled',()=>toast('✓ تم تثبيت «لمّة وناسة»'))}
 async function install(){if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;return}
