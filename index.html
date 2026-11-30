@@ -376,15 +376,12 @@ body.present .toolbar .ring-wrap{width:4rem;height:4rem}
   <nav class="nav">
     <button data-nav="home">🏠 الرئيسية</button>
     <button data-nav="play">🎲 اللعب</button>
-    <button data-nav="studio">🗂️ المحتوى والصور</button>
     <button data-nav="settings">⚙️ الإعدادات</button>
   </nav>
   <div class="status">
     <div class="netpill" id="netPill"><i class="dot"></i><span id="netTxt">وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)</span></div>
     <div class="meter"><div>سعة التخزين المحلي</div><div class="bar"><i id="storeBar"></i></div><div id="storeTxt">الذاكرة المحلية: —</div></div>
-    <button class="icon" id="presentBtn" title="وضع العرض للجميع">📺</button>
     <button class="icon" id="muteBtn" title="كتم الصوت">🔊</button>
-    <button class="icon" id="installBtn" title="تثبيت التطبيق">⬇️ تثبيت</button>
   </div>
 </header>
 <main id="app"></main>
@@ -1720,7 +1717,6 @@ const DOTTED=[...'بتثجخذزشضظغفقنيةئ'];const DSET=new Set(DOTTED
 const DIPLO_PHR=['مع فائق احترامي وتقديري','لا شكّ أنّ لك وجهة نظر جديرة بالاهتمام','لعلّنا نلتقي في منتصف الطريق','أقدّر حرصك واهتمامك','اسمح لي أن أقترح','يسعدني أن أوضّح','من باب الحرص على المودّة','أرجو أن يتّسع صدرك لرأيي'];
 const GAMES=[
 {id:'nodots',name:'بدون نقاط',icon:'🚫',timed:1,c:'#7d2443',desc:'تكلّم في الموضوع دون أي حرف منقوط!',rules:'يختار الفريق متحدثاً يتكلم في الموضوع حتى ينتهي الوقت دون أن ينطق كلمة فيها حرف منقوط. كل زلّة يكتشفها الفريق المنافس: اضغطوا «زلّة نقطة!» لخصم نقطة. إذا صمد المتحدث حتى نهاية الوقت يحصل فريقه على نقطتين.',fields:[['q','الموضوع أو السؤال']],build:()=>P(D.nodots).map(([q])=>({q})),render:rNoDots},
-{id:'diplo',name:'الرد الدبلوماسي الفصيح',icon:'🎩',c:'#5b1730',desc:'ردّ بلباقة وبالفصحى على مواقف محرجة.',rules:'يُقرأ الموقف، وعلى الفريق أن يرد بالعربية الفصحى رداً دبلوماسياً لبقاً لا يجرح ولا يكذب. يمنح الحكَم أو تصويت الحضور نقطة لأجمل رد وأكثره فصاحة.',fields:[['q','الموقف']],build:()=>P(D.diplo).map(([q])=>({q})),render:rDiplo},
 {id:'proverbs',name:'الأمثال الناقصة',icon:'📜',c:'#b7792b',desc:'أكمل المثل العربي المشهور.',rules:'تظهر بداية مثل عربي، وأول فريق يكمله بشكل صحيح يحصل على نقطة.',fields:[['a','بداية المثل'],['b','تكملة المثل']],build:()=>P(D.proverbs).map(([a,b])=>({a,b})),render:rProverb},
 {id:'story3',name:'حكاية من 3 كلمات',icon:'📖',c:'#6b7a4a',desc:'ألّف حكاية تجمع ثلاث كلمات.',rules:'كوّنوا حكاية قصيرة ومترابطة تجمع الكلمات الثلاث خلال دقيقة تقريباً. الحضور يصوّتون لأطرف وأذكى حكاية.',fields:[['w','الكلمات الثلاث (افصل بينها بفاصلة)']],conv:o=>({w:SPL(o.w).slice(0,3)}),build:genStory,render:rStory},
 {id:'secret',name:'الرسالة السرية',icon:'✉️',timed:1,c:'#2f5f8f',desc:'أوصل الكلمة لفريقك دون أن تنطقها.',rules:'يرى لاعب واحد الكلمة السرية ثم يخفيها، ويحاول إيصالها لفريقه بالشرح أو التمثيل دون نطقها أو نطق جزء منها قبل انتهاء الوقت.',fields:[['w','الكلمة السرية'],['c','الفئة']],build:()=>P(D.secret).flatMap(([c,ws])=>SPL(ws).map(w=>({w,c}))),render:rSecret},
@@ -1729,7 +1725,7 @@ const GAMES=[
 {id:'keys',name:'مفاتيح الخزنة',icon:'🗝️',c:'#a9823d',desc:'اختر المفتاح الوحيد الذي يفتح الخزنة.',rules:'أمامكم أربعة مفاتيح، واحد فقط يفتح الخزنة! اختاروا المفتاح الصحيح من أول محاولة لتحصلوا على النقطة.',fields:[['q','السؤال'],['opts','الخيارات الأربعة (افصل بفاصلة)'],['ans','الإجابة الصحيحة (مطابقة لأحد الخيارات)'],['ex','الشرح (اختياري)']],conv:o=>({q:o.q,opts:SPL(o.opts),ans:String(o.ans||'').trim(),ex:o.ex}),build:genKeys,render:rKeys},
 {id:'cross',name:'الكلمات المتقاطعة',icon:'✏️',c:'#55613a',desc:'شبكة عربية تفاعلية بتعريفات أفقية ورأسية.',rules:'املؤوا الشبكة بالكلمات حسب التعريفات الأفقية (من اليمين لليسار) والرأسية (من الأعلى للأسفل). استخدموا «كشف حرف» عند الحاجة.',fields:[['w','كلمة جديدة لبنك الكلمات (3-7 حروف)'],['c','تعريف الكلمة']],bankOnly:1,build:()=>Array.from({length:100},(_,i)=>({seed:i+1})),render:rCross},
 {id:'emoji',name:'اكتشف المثل من الإيموجي',icon:'😃',c:'#e0a019',desc:'رموز تعبيرية تخفي مثلاً عربياً.',rules:'الرموز التعبيرية تشير إلى مثل عربي مشهور، وأول فريق يقول المثل الصحيح يأخذ النقطة.',fields:[['e','الإيموجي'],['a','المثل']],build:()=>P(D.emoji).map(([e,a])=>({e,a})),render:rEmoji},
-{id:'scratch',name:'قشّط واربح',icon:'🪙',timed:1,img:1,c:'#c9a35a',desc:'اكشط بعدد محدود وخمّن الصورة.',rules:'لكل فريق عدد محدود من الكشطات لكشف أجزاء من الصورة المخفية، ثم عليه تخمين ما فيها. كلما خمّن بكشطات أقل كان أذكى!',fields:[['n','الإجابة (اسم ما في الصورة)'],['e','إيموجي بديل (اختياري)']],build:()=>{const o=[];P(D.scratch).forEach(([c,list])=>SPL(list).forEach(x=>{const sp=x.indexOf(' ');o.push({e:x.slice(0,sp),n:x.slice(sp+1).trim(),c})}));return o.map((it,i)=>({...it,key:'b'+(i+1)}))},render:rScratch},
+{id:'scratch',name:'اكشط واكتشف',icon:'🪙',timed:1,img:1,c:'#c9a35a',desc:'اكشط بعدد محدود وخمّن الصورة.',rules:'لكل فريق عدد محدود من الكشطات لكشف أجزاء من الصورة المخفية، ثم عليه تخمين ما فيها. كلما خمّن بكشطات أقل كان أذكى!',fields:[['n','الإجابة (اسم ما في الصورة)'],['e','إيموجي بديل (اختياري)']],build:()=>{const o=[];P(D.scratch).forEach(([c,list])=>SPL(list).forEach(x=>{const sp=x.indexOf(' ');o.push({e:x.slice(0,sp),n:x.slice(sp+1).trim(),c})}));return o.map((it,i)=>({...it,key:'b'+(i+1)}))},render:rScratch},
 {id:'diff',name:'الاختلافات بين الصور',icon:'🔍',img:2,c:'#457b9d',desc:'اعثر على الفروقات بين صورتين.',rules:'قارنوا الصورتين وابحثوا عن الاختلافات الخمسة، والمسوا مكان الاختلاف في أي صورة. يمكنكم رفع صوركم الخاصة من «المحتوى والصور».',fields:[['t','عنوان البطاقة']],build:()=>Array.from({length:100},(_,i)=>({seed:i+1,key:'b'+(i+1)})),render:rDiff},
 {id:'guess',name:'لعبة التخمين',icon:'🤔',img:3,c:'#8e44ad',desc:'تلميحات متدرجة من الأصعب للأسهل.',rules:'تظهر التلميحات واحداً تلو الآخر من الأصعب للأسهل، وكلما خمّن الفريق مبكراً حصل على نقاط أكثر.',fields:[['a','الإجابة'],['c','الفئة'],['h','التلميحات (كل تلميح في سطر، من الأصعب للأسهل)','ta']],conv:o=>({a:o.a,c:o.c,h:String(o.h||'').split('\n').map(s=>s.trim()).filter(Boolean)}),build:()=>P(D.guess).map(([a,c,...h],i)=>({a,c,h,key:'b'+(i+1)})),render:rGuess},
 {id:'colors',name:'تحدي قراءة الألوان',icon:'🎨',timed:1,c:'#e63946',desc:'اقرأ اللون وليس الكلمة!',rules:'اقرؤوا لون الكلمة وليس الكلمة المكتوبة! من يقرأ الشبكة كاملة دون خطأ قبل انتهاء الوقت يفوز.',fields:null,build:()=>Array.from({length:100},(_,i)=>({seed:i+1})),render:rColors},
@@ -1803,7 +1799,7 @@ function imgAlert(label,btns,onDone,note=''){const box=$('#imgAlert');if(!box)re
  box.innerHTML=`<div class="img-alert"><span>⚠️</span><span class="sp">هذه البطاقة/اللعبة تحتاج صورة: <b>${esc(label)}</b>${note?`<br><small style="font-weight:400">${note}</small>`:''}</span>${btns.map((b,i)=>`<button class="btn sm red" data-ui="${i}">${b.btn||'📤 رفع صورة من الجهاز'}</button>`).join('')}<button class="x" data-hide title="إخفاء التنبيه">✕</button></div>`;
  $$('[data-ui]',box).forEach(b=>b.onclick=async()=>{const t=btns[+b.dataset.ui];if(await uploadImage(t.key,t.label))onDone()});$('[data-hide]',box).onclick=()=>box.innerHTML=''}
 async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has(key)?await IMG.get(key):null;
- if(!src)imgAlert(`قشّط واربح — البطاقة رقم ${fmt(idx+1)}`,[{key,label:`قشّط واربح — البطاقة ${idx+1}`}],()=>renderPlay(),'اللعبة تعمل الآن ببطاقة بصرية بديلة مولّدة تلقائياً.');
+ if(!src)imgAlert(`اكشط واكتشف — البطاقة رقم ${fmt(idx+1)}`,[{key,label:`اكشط واكتشف — البطاقة ${idx+1}`}],()=>renderPlay(),'اللعبة تعمل الآن ببطاقة بصرية بديلة مولّدة تلقائياً.');
  const max=S.settings.scratchStrokes;let left=max;
  el.innerHTML=`<p class="note center">اكشطوا بالإصبع أو بالفأرة — لديكم عدد محدود من الكشطات، ثم خمّنوا ما في الصورة!</p>
  <div class="scratch-wrap"><div class="scratch-under">${src?`<img src="${src}" alt="">`:`<div class="fallback-art" style="background:${artBg(idx)}"><span>${esc(it.e||'❓')}</span></div>`}</div><canvas id="sc"></canvas></div>
@@ -1894,7 +1890,7 @@ function renderTeams(){const ss=S.session;const el=$('#teams');if(!el||!ss)retur
 
 /* ======================= الشاشات ======================= */
 let screen='home',renderToken=0;
-function go(s){screen=s;Timer.stop();closeModal();$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===s));({home:renderHome,play:renderPlay,studio:renderStudio,settings:renderSettings,final:renderFinal}[s]||renderHome)();window.scrollTo({top:0})}
+function go(s){screen=s;Timer.stop();closeModal();$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===s||(s==='studio'&&b.dataset.nav==='settings')));({home:renderHome,play:renderPlay,studio:renderStudio,settings:renderSettings,final:renderFinal}[s]||renderHome)();window.scrollTo({top:0})}
 function tileHTML(g){const n=g.bankOnly||g.id==='colors'?builtin(g.id).length:items(g.id).length;return`<div class="card tile"><div class="ban" style="--tc:${g.c}"><span class="tag ${g.timed?'t':''}">${g.timed?'⏱️ بمؤقت':'🕊️ بدون مؤقت'}</span><span class="num">${fmt(n)}${g.id==='colors'?'+':''} بطاقة</span>${g.icon}</div><h3>${g.name}${g.img?' <span class="badge">🖼️</span>':''}</h3><p>${g.desc}</p><button class="btn sm" data-playgame="${g.id}">▶ العب الآن</button></div>`}
 function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mixed';
  $('#app').innerHTML=`<div class="home"><section class="card orn setup"><h2 class="ttl">إعداد الجلسة</h2>
@@ -1964,13 +1960,13 @@ function drawForm(){const g=G[studioGame];const f=$('#sf');
   o.key='c'+Date.now();try{if(g.id==='scratch'&&pending.a)await IMG.put('scratch:'+o.key,pending.a);if(g.id==='guess'&&pending.a)await IMG.put('guess:'+o.key,pending.a);if(g.id==='diff'){if(pending.a)await IMG.put('diff:'+o.key+':a',pending.a);if(pending.b)await IMG.put('diff:'+o.key+':b',pending.b)}}catch(_){toast('تعذّر حفظ الصورة')}
   (S.custom[g.id]=S.custom[g.id]||[]).push(o);save();CW_MEMO.clear();pending={};f.reset();$$('.prev',f).forEach(p=>p.innerHTML='');Snd.win();toast('✓ تمت الإضافة إلى «'+g.name+'»');updateStorage();drawTab()}}
 function imgTargets(gid){const list=[];
- if(gid==='scratch')items('scratch').forEach((it,i)=>list.push({i,it,slots:[{k:'scratch:'+it.key,l:'صورة البطاقة'}],title:`قشّط واربح — البطاقة ${i+1}`,sub:'الإجابة: '+it.n,req:1}));
+ if(gid==='scratch')items('scratch').forEach((it,i)=>list.push({i,it,slots:[{k:'scratch:'+it.key,l:'صورة البطاقة'}],title:`اكشط واكتشف — البطاقة ${i+1}`,sub:'الإجابة: '+it.n,req:1}));
  if(gid==='diff')items('diff').forEach((it,i)=>list.push({i,it,slots:[{k:'diff:'+it.key+':a',l:'الصورة الأولى'},{k:'diff:'+it.key+':b',l:'الصورة الثانية'}],title:`الاختلافات بين الصور — البطاقة ${i+1}${it.t?' ('+it.t+')':''}`,sub:'بديل: مشهد مرسوم تلقائياً',req:1}));
  if(gid==='guess')items('guess').forEach((it,i)=>list.push({i,it,slots:[{k:'guess:'+it.key,l:'صورة الحل'}],title:`لعبة التخمين — البطاقة ${i+1}`,sub:'الإجابة: '+it.a,req:0}));return list}
 async function drawTab(){const body=$('#tabBody');if(!body)return;
  if(studioTab==='images'){const list=imgTargets(imgGame);const miss=t=>t.slots.some(s=>!IMG.has(s.k));const shown=list.filter(t=>imgFilter==='all'||(imgFilter==='miss'?miss(t):!miss(t)));
   const up=['scratch','diff','guess'].map(g=>imgTargets(g).reduce((a,t)=>a+t.slots.filter(s=>IMG.has(s.k)).length,0));
-  body.innerHTML=`<div class="card" style="margin-bottom:1rem"><div class="row" style="margin:0"><div class="seg" id="ig">${[['scratch','🪙 قشّط واربح'],['diff','🔍 الاختلافات'],['guess','🤔 بطاقات التخمين']].map(([k,l],j)=>`<button data-g="${k}" class="${k===imgGame?'on':''}">${l} (${fmt(up[j])})</button>`).join('')}</div><div class="seg" id="if">${[['all','الكل'],['miss','تحتاج صورة'],['done','مرفوعة']].map(([k,l])=>`<button data-f="${k}" class="${k===imgFilter?'on':''}">${l}</button>`).join('')}</div></div>
+  body.innerHTML=`<div class="card" style="margin-bottom:1rem"><div class="row" style="margin:0"><div class="seg" id="ig">${[['scratch','🪙 اكشط واكتشف'],['diff','🔍 الاختلافات'],['guess','🤔 بطاقات التخمين']].map(([k,l],j)=>`<button data-g="${k}" class="${k===imgGame?'on':''}">${l} (${fmt(up[j])})</button>`).join('')}</div><div class="seg" id="if">${[['all','الكل'],['miss','تحتاج صورة'],['done','مرفوعة']].map(([k,l])=>`<button data-f="${k}" class="${k===imgFilter?'on':''}">${l}</button>`).join('')}</div></div>
   <p class="note">${imgGame==='guess'?'صور التخمين اختيارية وتظهر مع الإجابة.':'كل بطاقة بلا صورة تعمل فوراً ببديل بصري مولّد تلقائياً، ويمكنك رفع صورتك في أي وقت لتُحفظ محلياً على هذا الجهاز.'} • المعروض: ${fmt(shown.length)}</p></div>
   <div class="imgcards">${shown.map(t=>`<div class="card icard">${t.slots.length===2?`<div class="two-slots">${t.slots.map(s=>`<div class="thumb" style="background:${artBg(t.i)}">${IMG.has(s.k)?`<img data-k="${s.k}" alt="">`:`<span style="font-size:.85rem;color:#fff;padding:.3rem;text-align:center">${s.l}<br>بديل مولّد</span>`}<span class="tag ${IMG.has(s.k)?'':'miss'}">${IMG.has(s.k)?'✔':'!'}</span></div>`).join('')}</div>`:`<div class="thumb" style="background:${artBg(t.i)}">${IMG.has(t.slots[0].k)?`<img data-k="${t.slots[0].k}" alt="">`:`<span>${esc(t.it.e||'🖼️')}</span>`}<span class="tag ${IMG.has(t.slots[0].k)?'':'miss'}">${IMG.has(t.slots[0].k)?'✔ صورة مرفوعة':t.req?'بديل مولّد':'اختيارية'}</span></div>`}
   <h4>${esc(t.title)}</h4><div class="muted" style="font-size:.85rem">${esc(t.sub)}</div>
@@ -1987,9 +1983,9 @@ async function drawTab(){const body=$('#tabBody');if(!body)return;
 
 /* ---------- الإعدادات ---------- */
 function renderSettings(){const st=S.settings;
- $('#app').innerHTML=`<div class="settings"><section class="card orn"><h2 class="ttl">⏱️ أوقات الألعاب المؤقتة (بالثواني)</h2>${GAMES.filter(g=>g.timed).map(g=>`<div class="trow"><span>${g.icon} ${g.name}</span><input class="inp" type="number" min="5" max="600" data-t="${g.id}" value="${st.times[g.id]}"></div>`).join('')}
+ $('#app').innerHTML=`<div class="settings"><section class="card orn"><h2 class="ttl">🗂️ المحتوى والصور</h2><p class="note">أضف بطاقات جديدة للألعاب، وارفع الصور وعدّلها.</p><div class="row"><button class="btn" id="toStudio">🗂️ فتح المحتوى والصور</button></div></section><section class="card orn"><h2 class="ttl">⏱️ أوقات الألعاب المؤقتة (بالثواني)</h2>${GAMES.filter(g=>g.timed).map(g=>`<div class="trow"><span>${g.icon} ${g.name}</span><input class="inp" type="number" min="5" max="600" data-t="${g.id}" value="${st.times[g.id]}"></div>`).join('')}
  <div class="trow"><span>🕊️ المؤقت الاختياري لباقي الألعاب</span><input class="inp" type="number" min="5" max="600" id="optT" value="${st.optTime}"></div>
- <div class="trow"><span>🪙 عدد الكشطات في «قشّط واربح»</span><input class="inp" type="number" min="1" max="30" id="strk" value="${st.scratchStrokes}"></div>
+ <div class="trow"><span>🪙 عدد الكشطات في «اكشط واكتشف»</span><input class="inp" type="number" min="1" max="30" id="strk" value="${st.scratchStrokes}"></div>
  <label class="chk"><input type="checkbox" id="autoT2" ${st.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً عند عرض البطاقة</label></section>
  <section class="card orn"><h2 class="ttl">🎛️ العرض والصوت</h2>
  <label class="lbl">نمط الأرقام</label><div class="seg" id="dig"><button data-d="west" class="${st.digits==='west'?'on':''}">123 أرقام عربية</button><button data-d="east" class="${st.digits==='east'?'on':''}">١٢٣ أرقام مشرقية</button></div>
@@ -2007,7 +2003,7 @@ function renderSettings(){const st=S.settings;
  $$('#dig button').forEach(b=>b.onclick=()=>{st.digits=b.dataset.d;save();renderSettings()});
  $('#snd').onchange=e=>{st.sound=e.target.checked;save();updateMute()};$('#pres').onchange=e=>{st.present=e.target.checked;save();applyPresent()};
  $('#testS').onclick=async()=>{Snd.click();await sleep(300);Snd.tick();await sleep(300);Snd.win();await sleep(600);Snd.err();await sleep(500);Snd.end()};
- $('#inst').onclick=install;$('#swdl').onclick=()=>download(new Blob([SW_SRC],{type:'text/javascript'}),'sw.js');
+ $('#inst').onclick=install;$('#toStudio').onclick=()=>go('studio');$('#swdl').onclick=()=>download(new Blob([SW_SRC],{type:'text/javascript'}),'sw.js');
  $('#exp').onclick=exportBackup;$('#imp').onclick=importBackup;
  $('#rs').onclick=async()=>{if(await confirmBox('إعادة ضبط الجلسة الحالية (الفرق والنقاط والتقدم)؟ المحتوى والصور لن تُحذف.')){S.session=null;S.used={};save();toast('تمت إعادة ضبط الجلسة');go('home')}};
  $('#rall').onclick=async()=>{if(await confirmBox('سيُحذف كل شيء: الإعدادات والمحتوى المضاف والصور. لا يمكن التراجع. هل أنت متأكد؟')){await IMG.clear();localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.img');S=defaults();save();applyPresent();updateMute();updateStorage();toast('تم مسح كل البيانات');go('home')}};
@@ -2043,7 +2039,7 @@ async function install(){if(deferredPrompt){deferredPrompt.prompt();try{await de
  modal(`<h3 style="color:var(--wine)">⬇️ تثبيت «لمّة وناسة»</h3><ul style="line-height:2.1"><li><b>آيفون/آيباد (Safari):</b> زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد (Chrome):</b> قائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان، أو احفظ الملف وافتحه مباشرة — يعمل دون إنترنت.</li></ul><p class="note">بياناتك وصورك محفوظة محلياً على الجهاز في كل الحالات.</p><div class="row center"><button class="btn" data-close>حسناً</button></div>`)}
 
 /* ---------- الحالة العامة ---------- */
-function applyPresent(){document.body.classList.toggle('present',!!S.settings.present);$('#presentBtn').classList.toggle('on',!!S.settings.present)}
+function applyPresent(){document.body.classList.toggle('present',!!S.settings.present);($('#presentBtn')||{classList:{toggle(){}}}).classList.toggle('on',!!S.settings.present)}
 function updateMute(){$('#muteBtn').textContent=S.settings.sound?'🔊':'🔇';$('#muteBtn').classList.toggle('on',!S.settings.sound)}
 function netStatus(){const on=navigator.onLine;$('#netTxt').innerHTML=on?'متصل — <b>كل البيانات تُحفظ محلياً</b>':'وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)'}
 async function updateStorage(){try{let used=0,quota=0;if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=e.usage||0;quota=e.quota||0}else{used=(localStorage.getItem(KEY)||'').length*2}
@@ -2053,8 +2049,8 @@ async function updateStorage(){try{let used=0,quota=0;if(navigator.storage&&navi
 document.addEventListener('click',e=>{const rv=e.target.closest('[data-reveal]');if(rv){const b=rv.nextElementSibling;b.classList.toggle('hidden');Snd.click();return}
  const nv=e.target.closest('[data-nav]');if(nv){Snd.click();go(nv.dataset.nav)}});
 $('#muteBtn').onclick=()=>{S.settings.sound=!S.settings.sound;save();updateMute();Snd.click()};
-$('#presentBtn').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();if(screen==='play')renderPlay()};
-$('#installBtn').onclick=install;
+if($('#presentBtn'))$('#presentBtn').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();if(screen==='play')renderPlay()};
+if($('#installBtn'))$('#installBtn').onclick=install;
 window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);
 document.addEventListener('keydown',e=>{if(screen!=='play'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#modal').classList.contains('show'))return;
  if(e.code==='Space'){e.preventDefault();Timer.toggle()}else if(e.key==='n'||e.key==='ى'){$('#next')?.click()}else if(e.key==='s'||e.key==='س'){$('#swap')?.click()}});
