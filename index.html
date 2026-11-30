@@ -1914,9 +1914,8 @@ function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mi
  <div id="tnames"></div>
  <label class="lbl">وضع اللعب</label><div class="seg" id="mode"><button data-m="mixed" class="on">🎲 جولات متنوعة</button><button data-m="single">🎯 لعبة محددة</button></div>
  <div id="modeOpts"></div>
- <label class="lbl">المؤقت والعرض</label>
+ <label class="lbl">المؤقت</label>
  <label class="chk"><input type="checkbox" id="autoT" ${S.settings.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً في الألعاب المؤقتة</label>
- <label class="chk"><input type="checkbox" id="presentChk" ${S.settings.present?'checked':''}> 📺 وضع العرض للجميع (خطوط كبيرة)</label>
  <button class="btn ghost sm" data-nav="settings">⚙️ تعديل أوقات الألعاب</button>
  <div class="row"><button class="btn xl block" id="start">🚀 ابدأ جلسة جديدة</button></div></section>
  <section><h2 class="ttl">مكتبة الألعاب <small>(${fmt(GAMES.length)} لعبة — أكثر من ${fmt(1900)} بطاقة وسؤال)</small></h2><div class="lib">${GAMES.map(tileHTML).join('')}</div></section></div>`;
@@ -1927,7 +1926,7 @@ function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mi
   $('#allG')&&($('#allG').onclick=()=>{const c=$$('.games-pick input');const v=!c.every(x=>x.checked);c.forEach(x=>x.checked=v)})};opts();
  $$('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));Snd.click();opts()});
  $('#autoT').onchange=e=>{S.settings.autoTimer=e.target.checked;save()};
- $('#presentChk').onchange=e=>{S.settings.present=e.target.checked;save();applyPresent()};
+ 
  const teamNames=()=>$$('#tnames input').map((i,k)=>i.value.trim()||TEAM_NAMES[k]);
  $('#start').onclick=async()=>{if(S.session&&!(await confirmBox('ستبدأ جلسة جديدة وتُصفَّر نقاط الجلسة الحالية. هل تريد المتابعة؟')))return;const pool=mode==='mixed'?$$('.games-pick input:checked').map(x=>x.value):[];if(mode==='mixed'&&!pool.length)return toast('اختر لعبة واحدة على الأقل');makeSession(teamNames(),mode,mode==='single'?$('#gsel').value:null,pool);Snd.win();go('play')};
  $('#resume')&&($('#resume').onclick=()=>go('play'));
@@ -1937,7 +1936,7 @@ function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أول
  $('#app').innerHTML=`<div class="teams" id="teams"></div>
  <div class="card toolbar"><div class="timer" id="timerBox"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tRing"/></svg><div class="ttext" id="tText"></div></div><button class="btn sm" id="tPlay">▶<span class="lab"> تشغيل</span></button><button class="btn ghost sm" id="tReset" title="إعادة المؤقت">↺</button><button class="btn ghost sm mob-hide" id="tAdd" title="إضافة ١٥ ثانية">+${fmt(15)}</button></div>
  <i class="sep"></i><div class="tinfo"><b>${g.icon} ${g.name}</b><small>ج${fmt(ss.round)} · ب${fmt(ss.cur.idx+1)}/${fmt(its.length)}${it&&it.custom?' · مضاف':''}</small><small class="turn">الدور: ${esc(ss.teams[ss.turn].name)}</small></div>
- <button class="btn ghost sm mob-only" id="moreB" title="المزيد">⋯</button><i class="sep"></i><button class="btn ghost sm mob-hide" id="rulesB" title="طريقة اللعب">📘<span class="lab"> طريقة اللعب</span></button><button class="btn gold sm" id="swap" title="تبديل البطاقة">🔀<span class="lab"> تبديل</span></button><button class="btn sm" id="next" title="الجولة التالية">⏭️<span class="lab"> التالية</span></button><button class="btn ghost sm mob-hide" id="jumpB" title="لعبة أخرى">🎯<span class="lab"> لعبة أخرى</span></button><button class="btn olive sm mob-hide" id="presentT" title="وضع العرض">📺<span class="lab"> ${S.settings.present?'إيقاف العرض':'العرض'}</span></button><button class="btn ghost sm mob-hide" id="finish" title="تتويج">🏆<span class="lab"> تتويج</span></button></div>
+ <button class="btn ghost sm mob-only" id="moreB" title="المزيد">⋯</button><i class="sep"></i><button class="btn ghost sm mob-hide" id="rulesB" title="طريقة اللعب">📘<span class="lab"> طريقة اللعب</span></button><button class="btn gold sm" id="swap" title="تبديل البطاقة">🔀<span class="lab"> تبديل</span></button><button class="btn sm" id="next" title="الجولة التالية">⏭️<span class="lab"> التالية</span></button><button class="btn ghost sm mob-hide" id="jumpB" title="لعبة أخرى">🎯<span class="lab"> لعبة أخرى</span></button><button class="btn ghost sm mob-hide" id="finish" title="تتويج">🏆<span class="lab"> تتويج</span></button></div>
  <section class="card stage"><div id="imgAlert"></div><div id="area" class="area"></div></section>`;
  renderTeams();Timer.set(g.timed?(S.settings.times[g.id]||60):S.settings.optTime);
  $('#tPlay').onclick=()=>{Snd.click();Timer.toggle()};$('#tReset').onclick=()=>{Snd.click();Timer.reset()};$('#tAdd').onclick=()=>{Snd.click();Timer.add(15)};
@@ -1945,9 +1944,8 @@ function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أول
  $('#next').onclick=()=>{Snd.click();newRound(true);renderPlay()};
  $('#rulesB').onclick=()=>{Snd.click();modal(`<h3 style="color:var(--wine)">${g.icon} ${g.name} — طريقة اللعب</h3><p style="font-size:1.1rem;line-height:2">${g.rules}</p><div class="row center"><button class="btn" data-close>تمام</button></div>`)};
  $('#jumpB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">🎯 اختر لعبة</h3><div class="jgrid">${GAMES.map(x=>`<button class="btn ghost" data-j="${x.id}">${x.icon} ${x.name}</button>`).join('')}</div><div class="row center"><button class="btn ghost sm" data-close>إلغاء</button></div>`);$$('[data-j]',m).forEach(b=>b.onclick=()=>{closeModal();jumpTo(b.dataset.j)})};
- $('#moreB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">⋯ المزيد</h3><div class="jgrid"><button class="btn ghost" data-m="tAdd">⏱️ +${fmt(15)} ثانية للمؤقت</button><button class="btn ghost" data-m="rulesB">📘 طريقة اللعب</button><button class="btn ghost" data-m="jumpB">🎯 لعبة أخرى</button><button class="btn olive" data-m="presentT">📺 ${S.settings.present?'إيقاف العرض':'وضع العرض'}</button><button class="btn ghost" data-m="finish">🏆 تتويج</button></div><div class="row center"><button class="btn ghost sm" data-close>إغلاق</button></div>`);$$('[data-m]',m).forEach(b=>b.onclick=()=>{closeModal();setTimeout(()=>$('#'+b.dataset.m).click(),30)})};
+ $('#moreB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">⋯ المزيد</h3><div class="jgrid"><button class="btn ghost" data-m="tAdd">⏱️ +${fmt(15)} ثانية للمؤقت</button><button class="btn ghost" data-m="rulesB">📘 طريقة اللعب</button><button class="btn ghost" data-m="jumpB">🎯 لعبة أخرى</button><button class="btn ghost" data-m="finish">🏆 تتويج</button></div><div class="row center"><button class="btn ghost sm" data-close>إغلاق</button></div>`);$$('[data-m]',m).forEach(b=>b.onclick=()=>{closeModal();setTimeout(()=>$('#'+b.dataset.m).click(),30)})};
  const jumpTo=id=>{if(!id)return;ss.cur={game:id,idx:nextIdx(id)};if(ss.mode==='single')ss.game=id;save();Snd.click();renderPlay()};
- $('#presentT').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();renderPlay()};
  $('#finish').onclick=()=>go('final');
  if(!it){$('#area').innerHTML='<p class="note center">لا توجد بطاقات في هذه اللعبة بعد.</p>';return}
  Promise.resolve(g.render($('#area'),it,ss.cur.idx)).catch(e=>{console.error(e);$('#area').innerHTML='<p class="note center">تعذّر عرض البطاقة، جرّب تبديلها.</p>'});
@@ -2002,10 +2000,10 @@ function renderSettings(){const st=S.settings;
  <div class="trow"><span>🕊️ المؤقت الاختياري لباقي الألعاب</span><input class="inp" type="number" min="5" max="600" id="optT" value="${st.optTime}"></div>
  <div class="trow"><span>🪙 عدد الكشطات في «اكشط واكتشف»</span><input class="inp" type="number" min="1" max="30" id="strk" value="${st.scratchStrokes}"></div>
  <label class="chk"><input type="checkbox" id="autoT2" ${st.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً عند عرض البطاقة</label></section>
- <section class="card orn"><h2 class="ttl">🎛️ العرض والصوت</h2>
+ <section class="card orn"><h2 class="ttl">🎛️ الصوت</h2>
  <label class="lbl">نمط الأرقام</label><div class="seg" id="dig"><button data-d="west" class="${st.digits==='west'?'on':''}">123 أرقام عربية</button><button data-d="east" class="${st.digits==='east'?'on':''}">١٢٣ أرقام مشرقية</button></div>
  <label class="chk"><input type="checkbox" id="snd" ${st.sound?'checked':''}> 🔊 المؤثرات الصوتية الهادئة (بدون موسيقى)</label>
- <label class="chk"><input type="checkbox" id="pres" ${st.present?'checked':''}> 📺 وضع العرض للجميع</label>
+ 
  <div class="row"><button class="btn ghost sm" id="testS">🔈 تجربة الأصوات</button></div>
  <h2 class="ttl" style="margin-top:1rem">📲 التثبيت والعمل دون إنترنت</h2><p class="note">كل البيانات تُحفظ على هذا الجهاز فقط. يمكنك تثبيت التطبيق من زر «⬇️ تثبيت» أو من قائمة المتصفح. إذا رفعت الملف على استضافة ويب، ضع بجانبه ملف <b>sw.js</b> لتفعيل التخزين المؤقت الكامل دون إنترنت.</p>
  <div class="row"><button class="btn olive sm" id="inst">⬇️ تثبيت التطبيق</button><button class="btn ghost sm" id="swdl">📄 تنزيل ملف sw.js</button></div></section>
@@ -2016,7 +2014,7 @@ function renderSettings(){const st=S.settings;
  $('#optT').onchange=e=>{st.optTime=Math.max(5,+e.target.value||60);save()};$('#strk').onchange=e=>{st.scratchStrokes=Math.max(1,+e.target.value||6);save()};
  $('#autoT2').onchange=e=>{st.autoTimer=e.target.checked;save()};
  $$('#dig button').forEach(b=>b.onclick=()=>{st.digits=b.dataset.d;save();renderSettings()});
- $('#snd').onchange=e=>{st.sound=e.target.checked;save();updateMute()};$('#pres').onchange=e=>{st.present=e.target.checked;save();applyPresent()};
+ $('#snd').onchange=e=>{st.sound=e.target.checked;save();updateMute()};
  $('#testS').onclick=async()=>{Snd.click();await sleep(300);Snd.tick();await sleep(300);Snd.win();await sleep(600);Snd.err();await sleep(500);Snd.end()};
  $('#inst').onclick=install;$('#toStudio').onclick=()=>{studioTab='content';go('studio')};$('#toImgs').onclick=()=>{studioTab='images';go('studio');setTimeout(()=>{const t=document.querySelector('.tabs');if(t)t.scrollIntoView({behavior:'smooth'})},80)};$('#swdl').onclick=()=>download(new Blob([SW_SRC],{type:'text/javascript'}),'sw.js');
  $('#exp').onclick=exportBackup;$('#imp').onclick=importBackup;
@@ -2054,7 +2052,7 @@ async function install(){if(deferredPrompt){deferredPrompt.prompt();try{await de
  modal(`<h3 style="color:var(--wine)">⬇️ تثبيت «لمّة وناسة»</h3><ul style="line-height:2.1"><li><b>آيفون/آيباد (Safari):</b> زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</li><li><b>أندرويد (Chrome):</b> قائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li><b>الكمبيوتر (Chrome/Edge):</b> أيقونة التثبيت في شريط العنوان، أو احفظ الملف وافتحه مباشرة — يعمل دون إنترنت.</li></ul><p class="note">بياناتك وصورك محفوظة محلياً على الجهاز في كل الحالات.</p><div class="row center"><button class="btn" data-close>حسناً</button></div>`)}
 
 /* ---------- الحالة العامة ---------- */
-function applyPresent(){document.body.classList.toggle('present',!!S.settings.present);($('#presentBtn')||{classList:{toggle(){}}}).classList.toggle('on',!!S.settings.present)}
+function applyPresent(){document.body.classList.remove('present')}
 function updateMute(){$('#muteBtn').textContent=S.settings.sound?'🔊':'🔇';$('#muteBtn').classList.toggle('on',!S.settings.sound)}
 function netStatus(){const on=navigator.onLine;$('#netTxt').innerHTML=on?'متصل — <b>كل البيانات تُحفظ محلياً</b>':'وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)'}
 async function updateStorage(){try{let used=0,quota=0;if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=e.usage||0;quota=e.quota||0}else{used=(localStorage.getItem(KEY)||'').length*2}
@@ -2064,7 +2062,7 @@ async function updateStorage(){try{let used=0,quota=0;if(navigator.storage&&navi
 document.addEventListener('click',e=>{const rv=e.target.closest('[data-reveal]');if(rv){const b=rv.nextElementSibling;b.classList.toggle('hidden');Snd.click();return}
  const nv=e.target.closest('[data-nav]');if(nv){Snd.click();go(nv.dataset.nav)}});
 $('#muteBtn').onclick=()=>{S.settings.sound=!S.settings.sound;save();updateMute();Snd.click()};
-if($('#presentBtn'))$('#presentBtn').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();if(screen==='play')renderPlay()};
+
 if($('#installBtn'))$('#installBtn').onclick=install;
 window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);
 document.addEventListener('keydown',e=>{if(screen!=='play'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#modal').classList.contains('show'))return;
