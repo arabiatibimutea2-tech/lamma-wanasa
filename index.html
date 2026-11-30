@@ -368,6 +368,19 @@ body.present .nav{display:none}
 .stage{min-height:75vh}
 body.present .toolbar .ring-wrap{width:4rem;height:4rem}
 @media (max-width:700px){.toolbar{padding:.3rem .45rem;gap:.3rem}.toolbar .tlabel{display:none}.toolbar .btn{font-size:.72rem;padding:.3rem .45rem}.toolbar .ring-wrap{width:2.9rem;height:2.9rem}.toolbar .ttext{font-size:.8rem}}
+
+/* شريط اللعب الموحّد */
+.toolbar{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:.35rem;position:sticky;top:.3rem;z-index:20}
+.tinfo{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.tinfo b{color:var(--wine);font-size:.88rem;white-space:nowrap}
+.tinfo small{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.tinfo .turn{color:#8a6420;font-weight:700}
+.stage{min-height:calc(100vh - 12rem);padding-top:.7rem}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.4rem;margin:.6rem 0;max-height:60vh;overflow:auto}
+.jgrid .btn{justify-content:flex-start;font-size:.9rem}
+
+.toolbar .mob-only{display:none}
+@media (max-width:700px){.toolbar{flex-wrap:nowrap;justify-content:space-between;gap:.22rem;padding:.3rem .35rem}.toolbar .mob-hide{display:none}.toolbar .mob-only{display:inline-flex}.toolbar .timer{gap:.22rem}.toolbar .ring-wrap{width:2.7rem;height:2.7rem}.toolbar .btn{min-width:1.95rem;padding:.3rem .35rem}.tinfo{flex:1 1 auto;overflow:hidden}.tinfo b,.tinfo small{overflow:hidden;text-overflow:ellipsis}.toolbar .lab{display:none}.toolbar .btn{min-width:2.1rem;justify-content:center}.toolbar .sep{display:none}.tinfo b{font-size:.8rem}.stage{min-height:calc(100vh - 13rem)}}
 </style>
 </head>
 <body>
@@ -1595,7 +1608,7 @@ const Timer={total:60,left:60,iv:null,running:false,
  toggle(){this.running?this.stop():this.start()},
  reset(){this.stop();this.left=this.total;$('#timerBox')?.classList.remove('done');this.draw()},
  add(s){this.left+=s;this.total=Math.max(this.total,this.left);this.draw()},
- draw(){const b=$('#timerBox');if(!b)return;const m=Math.floor(this.left/60),s=this.left%60;$('#tText').textContent=fmt(m)+':'+fmt(String(s).padStart(2,'0'));const c=2*Math.PI*54;const p=this.total?this.left/this.total:0;const ring=$('#tRing');ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-p);b.classList.toggle('warn',this.left<=5&&this.left>0);$('#tPlay').textContent=this.running?'⏸ إيقاف':'▶ تشغيل'}};
+ draw(){const b=$('#timerBox');if(!b)return;const m=Math.floor(this.left/60),s=this.left%60;$('#tText').textContent=fmt(m)+':'+fmt(String(s).padStart(2,'0'));const c=2*Math.PI*54;const p=this.total?this.left/this.total:0;const ring=$('#tRing');ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-p);b.classList.toggle('warn',this.left<=5&&this.left>0);$('#tPlay').innerHTML=this.running?'⏸<span class="lab"> إيقاف</span>':'▶<span class="lab"> تشغيل</span>'}};
 
 /* ======================= المولّدات ======================= */
 function genStory(){const A=SPL(D.storyA),B=SPL(D.storyB),C=SPL(D.storyC);const r=rng(333);const seen=new Set(),out=[];while(out.length<100){const t=[pick(r,A),pick(r,B),pick(r,C)];const k=t.join('|');if(!seen.has(k)){seen.add(k);out.push({w:t})}}return out}
@@ -1922,18 +1935,18 @@ function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mi
 function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أولاً من الصفحة الرئيسية');return go('home')}
  if(!ss.cur||!G[ss.cur.game])newRound(false);const g=G[ss.cur.game];const its=items(g.id);if(ss.cur.idx>=its.length)ss.cur.idx=0;const it=its[ss.cur.idx];const tok=++renderToken;
  $('#app').innerHTML=`<div class="teams" id="teams"></div>
- <div class="card toolbar"><div class="timer" id="timerBox"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tRing"/></svg><div class="ttext" id="tText"></div></div><span class="tlabel">${g.timed?'⏱️ تلقائي':'⏱️ اختياري'}</span><button class="btn sm" id="tPlay">▶ تشغيل</button><button class="btn ghost sm" id="tReset" title="إعادة">↺</button><button class="btn ghost sm" id="tAdd">+${fmt(15)}</button></div>
- <i class="sep"></i><button class="btn gold sm" id="swap">🔀 تبديل البطاقة</button><button class="btn sm" id="next">⏭️ الجولة التالية</button>
- <select id="jump" class="inp"><option value="">🎯 لعبة أخرى...</option>${GAMES.map(x=>`<option value="${x.id}">${x.icon} ${x.name}</option>`).join('')}</select>
- <button class="btn olive sm" id="presentT">📺 ${S.settings.present?'إيقاف العرض':'وضع العرض'}</button><button class="btn ghost sm" id="finish">🏆 تتويج</button></div>
- <section class="card orn stage">
- <div class="stage-head"><span class="gicon">${g.icon}</span><div style="flex:1"><h2>${g.name}</h2><div class="meta"><span class="badge">الجولة ${fmt(ss.round)}</span><span class="badge">البطاقة ${fmt(ss.cur.idx+1)} / ${fmt(its.length)}</span>${it&&it.custom?'<span class="badge olive">محتوى مضاف</span>':''}<span class="badge gold">الدور: ${esc(ss.teams[ss.turn].name)}</span>${ss.mode==='mixed'?'<span class="badge">🎲 متنوعة</span>':''}</div></div></div>
- <div id="imgAlert"></div><details class="rules"><summary>📘 طريقة اللعب</summary><p>${g.rules}</p></details><div id="area" class="area"></div></section>`;
+ <div class="card toolbar"><div class="timer" id="timerBox"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tRing"/></svg><div class="ttext" id="tText"></div></div><button class="btn sm" id="tPlay">▶<span class="lab"> تشغيل</span></button><button class="btn ghost sm" id="tReset" title="إعادة المؤقت">↺</button><button class="btn ghost sm mob-hide" id="tAdd" title="إضافة ١٥ ثانية">+${fmt(15)}</button></div>
+ <i class="sep"></i><div class="tinfo"><b>${g.icon} ${g.name}</b><small>ج${fmt(ss.round)} · ب${fmt(ss.cur.idx+1)}/${fmt(its.length)}${it&&it.custom?' · مضاف':''}</small><small class="turn">الدور: ${esc(ss.teams[ss.turn].name)}</small></div>
+ <button class="btn ghost sm mob-only" id="moreB" title="المزيد">⋯</button><i class="sep"></i><button class="btn ghost sm mob-hide" id="rulesB" title="طريقة اللعب">📘<span class="lab"> طريقة اللعب</span></button><button class="btn gold sm" id="swap" title="تبديل البطاقة">🔀<span class="lab"> تبديل</span></button><button class="btn sm" id="next" title="الجولة التالية">⏭️<span class="lab"> التالية</span></button><button class="btn ghost sm mob-hide" id="jumpB" title="لعبة أخرى">🎯<span class="lab"> لعبة أخرى</span></button><button class="btn olive sm mob-hide" id="presentT" title="وضع العرض">📺<span class="lab"> ${S.settings.present?'إيقاف العرض':'العرض'}</span></button><button class="btn ghost sm mob-hide" id="finish" title="تتويج">🏆<span class="lab"> تتويج</span></button></div>
+ <section class="card stage"><div id="imgAlert"></div><div id="area" class="area"></div></section>`;
  renderTeams();Timer.set(g.timed?(S.settings.times[g.id]||60):S.settings.optTime);
  $('#tPlay').onclick=()=>{Snd.click();Timer.toggle()};$('#tReset').onclick=()=>{Snd.click();Timer.reset()};$('#tAdd').onclick=()=>{Snd.click();Timer.add(15)};
  $('#swap').onclick=()=>{Snd.click();ss.cur.idx=nextIdx(ss.cur.game);save();renderPlay()};
  $('#next').onclick=()=>{Snd.click();newRound(true);renderPlay()};
- $('#jump').onchange=e=>{const id=e.target.value;if(!id)return;ss.cur={game:id,idx:nextIdx(id)};if(ss.mode==='single')ss.game=id;save();Snd.click();renderPlay()};
+ $('#rulesB').onclick=()=>{Snd.click();modal(`<h3 style="color:var(--wine)">${g.icon} ${g.name} — طريقة اللعب</h3><p style="font-size:1.1rem;line-height:2">${g.rules}</p><div class="row center"><button class="btn" data-close>تمام</button></div>`)};
+ $('#jumpB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">🎯 اختر لعبة</h3><div class="jgrid">${GAMES.map(x=>`<button class="btn ghost" data-j="${x.id}">${x.icon} ${x.name}</button>`).join('')}</div><div class="row center"><button class="btn ghost sm" data-close>إلغاء</button></div>`);$$('[data-j]',m).forEach(b=>b.onclick=()=>{closeModal();jumpTo(b.dataset.j)})};
+ $('#moreB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">⋯ المزيد</h3><div class="jgrid"><button class="btn ghost" data-m="tAdd">⏱️ +${fmt(15)} ثانية للمؤقت</button><button class="btn ghost" data-m="rulesB">📘 طريقة اللعب</button><button class="btn ghost" data-m="jumpB">🎯 لعبة أخرى</button><button class="btn olive" data-m="presentT">📺 ${S.settings.present?'إيقاف العرض':'وضع العرض'}</button><button class="btn ghost" data-m="finish">🏆 تتويج</button></div><div class="row center"><button class="btn ghost sm" data-close>إغلاق</button></div>`);$$('[data-m]',m).forEach(b=>b.onclick=()=>{closeModal();setTimeout(()=>$('#'+b.dataset.m).click(),30)})};
+ const jumpTo=id=>{if(!id)return;ss.cur={game:id,idx:nextIdx(id)};if(ss.mode==='single')ss.game=id;save();Snd.click();renderPlay()};
  $('#presentT').onclick=()=>{S.settings.present=!S.settings.present;save();applyPresent();renderPlay()};
  $('#finish').onclick=()=>go('final');
  if(!it){$('#area').innerHTML='<p class="note center">لا توجد بطاقات في هذه اللعبة بعد.</p>';return}
