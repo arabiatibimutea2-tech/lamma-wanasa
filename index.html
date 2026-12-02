@@ -409,6 +409,7 @@ body.player-mode .nav,body.player-mode .top .tools,body.player-mode #liveChip{di
 .pl-big{font-size:4.5rem}.pl-teams{display:flex;flex-direction:column;gap:.6rem;width:100%}.pl-teams .btn{font-size:1.2rem;padding:.9rem}
 .pl-buzz{width:min(70vw,16rem);aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);background:radial-gradient(circle at 35% 30%,#c23a62,#7d2443 70%);color:#fff;font:inherit;font-size:4rem;box-shadow:0 12px 0 #4a1027,0 20px 30px rgba(0,0,0,.3);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}.pl-buzz span{font-size:1.6rem;font-weight:900}.pl-buzz:active{transform:translateY(8px);box-shadow:0 4px 0 #4a1027}.pl-buzz:disabled{opacity:.6}
 .pl-ta{width:100%;min-height:7rem;font-size:1.2rem}.pl-send{width:100%;font-size:1.2rem;padding:.8rem}
+.pl-q{padding:.8rem 1rem;margin-bottom:.6rem;text-align:center;font-size:1.25rem;font-weight:700;line-height:1.8;color:var(--wine3);max-height:40vh;overflow:auto}.pl-q small{display:block;color:var(--muted);font-size:.8rem;font-weight:700}.pl-q+.pl-card{min-height:38vh}
 </style>
 </head>
 <body>
@@ -2125,12 +2126,12 @@ async function playerNet(code,pid,onMsg,onStatus){
 
 /* ---------- المتحكم (التابلت) ---------- */
 const LKEY='lammaWanasa.live';
-const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],answers:{},revealed:false,net:null,status:'',lastKey:'',panel:false,flashed:0,awarded:{},blocked:{},
+const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],answers:{},revealed:false,net:null,status:'',lastKey:'',panel:false,flashed:0,awarded:{},blocked:{},q:null,obs:null,
  load(){try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&d.code){Object.assign(this,{code:d.code,players:d.players||{},mode:d.mode||'buzz'});for(const p of Object.values(this.players))p.online=false;return true}}catch(e){}return false},
  save(){try{localStorage.setItem(LKEY,JSON.stringify({code:this.code,players:this.players,mode:this.mode}))}catch(e){}},
  teams(){return S.session?S.session.teams.map(t=>t.name):['الفريق الأول','الفريق الثاني']},
  joinURL(){return location.origin+location.pathname+'?join='+this.code+(NET.test?'&net=bc':'')},
- async start(resume){if(this.on)return;if(!resume||!this.load()){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';this.code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');this.players={};this.mode='buzz'}
+ async start(resume){if(this.on)return;setTimeout(()=>this.watch(),500);if(!resume||!this.load()){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';this.code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');this.players={};this.mode='buzz'}
   this.on=true;this.status='connecting';this.newRound(false);this.save();this.ui();
   try{this.net=await hostNet(this.code,(pid,m)=>this.msg(pid,m),(s,why)=>{this.status=s;if(s==='ok'&&this.net)this.net.send('*',{t:'who'});this.ui()})}catch(e){this.on=false;this.status='';toast('⚠️ تعذّر الربط — تأكد من اتصال الإنترنت');this.ui();return}},
  stop(){if(this.net)this.net.close();this.net=null;this.on=false;try{localStorage.removeItem(LKEY)}catch(e){}this.ui()},
@@ -2142,7 +2143,7 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   if(m.round!==this.round||!this.open||!p.active)return this.push(pid);
   if(m.t==='buzz'&&this.mode==='buzz'&&!this.order.includes(pid)&&!this.blocked[pid]){this.order.push(pid);if(this.order.length===1){Snd.win();this.flash()}this.pushAll();this.ui()}
   else if(m.t==='ans'&&this.mode==='text'){const txt=String(m.text||'').trim().slice(0,200);if(!txt)return;this.answers[pid]=txt;if(!this.order.includes(pid)){this.order.push(pid);Snd.click()}this.push(pid);this.ui()}},
- stateFor(pid){const p=this.players[pid]||{};const rank=this.order.indexOf(pid);return{t:'st',teams:this.teams(),name:p.name,team:p.team,active:!!p.active,mode:this.mode,open:this.open,round:this.round,rank:rank<0?null:rank+1,sent:this.answers[pid]||null,count:this.order.length,revealed:this.revealed,won:!!this.awarded[pid],out:!!this.blocked[pid]}},
+ stateFor(pid){const p=this.players[pid]||{};const rank=this.order.indexOf(pid);return{t:'st',teams:this.teams(),name:p.name,team:p.team,active:!!p.active,mode:this.mode,open:this.open,round:this.round,rank:rank<0?null:rank+1,sent:this.answers[pid]||null,count:this.order.length,revealed:this.revealed,won:!!this.awarded[pid],out:!!this.blocked[pid],q:this.q}},
  push(pid){if(this.net)this.net.send(pid,this.stateFor(pid))},
  pushAll(){for(const pid in this.players)this.push(pid)},
  newRound(push=true){this.round=Date.now();this.order=[];this.answers={};this.revealed=false;this.open=true;this.awarded={};this.blocked={};$('#liveFlash')?.remove();if(push){this.pushAll();this.ui()}},
@@ -2153,7 +2154,9 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   d.innerHTML=`<div class="lf-box"><div class="lf-bell">🔔</div><div class="lf-name">${esc(p.name)}</div><div class="lf-team">${esc(tn)}</div><div class="row center"><button class="btn olive" data-a="ok">✓ صح +1</button><button class="btn ghost" data-a="no">✗ غلط</button><button class="btn ghost sm" data-a="x">إغلاق</button></div></div>`;
   document.body.appendChild(d);d.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='ok'){this.award(pid);d.remove()}else if(a==='no'){d.remove();Snd.err();this.blocked[pid]=1;this.order=this.order.filter(x=>x!==pid);this.pushAll();if(this.order.length)this.flash();this.ui()}else d.remove()}},
  cardKey(){const ss=S.session;return ss&&ss.cur?`${ss.round}|${ss.cur.game}|${ss.cur.idx}`:''},
- afterPlay(){const k=this.cardKey();if(this.on&&k&&this.lastKey&&k!==this.lastKey)this.newRound();this.lastKey=k;this.ui()},
+ snapQ(){const a=$('#area');if(!a||screen!=='play'||!S.session)return null;const skip=new Set($$('button,select,option,label,input,textarea',a).map(b=>(b.innerText||b.value||'').trim()).filter(Boolean));const lines=a.innerText.split('\n').map(s=>s.trim()).filter(s=>s&&!skip.has(s));const g=G[S.session.cur.game];return{g:g?g.icon+' '+g.name:'',t:lines.join('\n').slice(0,700)}},
+ watch(){if(this.obs)this.obs.disconnect();const a=$('#area');if(!a||!this.on)return;let tm;const upd=()=>{const q=this.snapQ();if(JSON.stringify(q)!==JSON.stringify(this.q)){this.q=q;this.pushAll()}};this.obs=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(upd,250)});this.obs.observe(a,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden']});setTimeout(upd,300)},
+ afterPlay(){this.watch();const k=this.cardKey();if(this.on&&k&&this.lastKey&&k!==this.lastKey)this.newRound();this.lastKey=k;this.ui()},
  ui(){let chip=$('#liveChip');if(!this.on){chip?.remove();if(this.panel)closeModal();return}
   if(!chip){chip=document.createElement('button');chip.id='liveChip';chip.className='live-chip';chip.onclick=()=>this.openPanel();document.body.appendChild(chip)}
   const on=Object.values(this.players).filter(p=>p.online).length;const first=this.order[0]&&this.players[this.order[0]];
@@ -2216,8 +2219,8 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
    else if(s.revealed)body=`<div class="pl-big">👁️</div><h3>انكشفت الإجابات</h3>${s.sent?`<p>إجابتك: <b>${esc(s.sent)}</b></p>`:''}`;
    else if(!s.open)body=`<div class="pl-big">🔒</div><h3>أُقفل السؤال</h3>${s.sent?`<p>إجابتك: <b>${esc(s.sent)}</b></p>`:''}`;
    else body=`<h3>✍️ اكتب إجابتك</h3><textarea class="inp pl-ta" id="plAns" maxlength="200" placeholder="الإجابة…">${esc(this.draft||s.sent||'')}</textarea><button class="btn pl-send" id="plSend">${s.sent?'✏️ تعديل الإجابة':'📤 إرسال'}</button>${s.sent?'<p class="ok-t">✓ وصلت إجابتك</p>':''}`}
-  const tn=s&&s.team!=null?s.teams[s.team]:'';
-  $('#app').innerHTML=`<div class="pl"><div class="pl-top"><i class="dot ${dot}"></i><b>${esc(this.name)}</b>${tn?`<span class="tchip">${esc(tn)}</span>`:''}<button class="xbtn" id="plEdit" title="تغيير">⚙️</button></div><div class="card pl-card">${body}</div></div>`;
+  const tn=s&&s.team!=null?s.teams[s.team]:'';const qh=s&&s.q&&s.q.t&&s.team!=null?`<div class="card pl-q"><small>${esc(s.q.g)}</small><div>${esc(s.q.t).replace(/\n/g,'<br>')}</div></div>`:'';
+  $('#app').innerHTML=`<div class="pl"><div class="pl-top"><i class="dot ${dot}"></i><b>${esc(this.name)}</b>${tn?`<span class="tchip">${esc(tn)}</span>`:''}<button class="xbtn" id="plEdit" title="تغيير">⚙️</button></div>${qh}<div class="card pl-card">${body}</div></div>`;
   $$('[data-tm]').forEach(b=>b.onclick=()=>{this.team=+b.dataset.tm;this.keep();this.send({t:'team',team:this.team})});
   if($('#plBuzz'))$('#plBuzz').onclick=()=>{if(this.send({t:'buzz',round:s.round})){Snd.click();navigator.vibrate&&navigator.vibrate(120);$('#plBuzz').disabled=true}};
   if($('#plAns')){const ta=$('#plAns');ta.oninput=()=>this.draft=ta.value;$('#plSend').onclick=()=>{const v=ta.value.trim();if(!v)return Snd.err();if(this.send({t:'ans',round:s.round,text:v})){Snd.click();this.draft=''}}}
