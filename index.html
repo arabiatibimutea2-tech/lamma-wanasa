@@ -383,6 +383,32 @@ body.present .toolbar .ring-wrap{width:4rem;height:4rem}
 @media (max-width:700px){.toolbar{flex-wrap:nowrap;justify-content:space-between;gap:.22rem;padding:.3rem .35rem}.toolbar .mob-hide{display:none}.toolbar .mob-only{display:inline-flex}.toolbar .timer{gap:.22rem}.toolbar .ring-wrap{width:2.7rem;height:2.7rem}.toolbar .btn{min-width:1.95rem;padding:.3rem .35rem}.tinfo{flex:1 1 auto;overflow:hidden}.tinfo b,.tinfo small{overflow:hidden;text-overflow:ellipsis}.toolbar .lab{display:none}.toolbar .btn{min-width:2.1rem;justify-content:center}.toolbar .sep{display:none}.tinfo b{font-size:.8rem}.stage{min-height:calc(100vh - 13rem)}}
 
 .tile .ban{height:8.5rem}.tile .ban svg{position:absolute;inset:0;width:100%;height:100%}.tile .ban:has(svg)::after{display:none}.tile .ban .num{background:rgba(58,31,43,.55);padding:.05rem .5rem;border-radius:999px;color:#fff}
+
+/* ربط الأجهزة */
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#bbb;vertical-align:middle;margin-inline-end:.3rem}.dot.ok{background:#3aa55d}.dot.wait{background:#e0a019;animation:pulse 1s infinite}.dot.off{background:#c9c0b8}
+@keyframes pulse{50%{opacity:.35}}
+.ok-t{color:#2f8a4c;font-size:.8rem;font-weight:700}.wait-t{color:#b07d10;font-size:.8rem;font-weight:700}
+.live-chip{position:fixed;bottom:.8rem;left:.8rem;z-index:60;background:var(--wine);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:.45rem .9rem;font:inherit;font-weight:700;font-size:.9rem;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-join{display:flex;gap:.8rem;align-items:center;background:#fff8ea;border-radius:14px;padding:.6rem;margin:.5rem 0}.lp-join img{width:120px;height:120px;border-radius:8px;background:#fff}
+.lp-code{font-size:2.2rem;font-weight:900;letter-spacing:.25em;color:var(--wine);direction:ltr;text-align:right}
+.seg{display:flex;background:#f1e6d4;border-radius:999px;padding:.2rem;margin:.5rem 0}.seg button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:.5rem;border-radius:999px;cursor:pointer;color:var(--wine)}.seg button.on{background:var(--wine);color:#fff}
+.lp-sec{background:#fffdf7;border:1px dashed var(--gold);border-radius:12px;padding:.4rem .6rem;margin:.5rem 0;max-height:30vh;overflow:auto}
+.lp-res{display:flex;align-items:center;gap:.45rem;padding:.3rem 0;border-bottom:1px solid #f0e6d6}.lp-res:last-child{border:0}.lp-res .rk{background:var(--gold);color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;font-weight:800}.lp-res small{color:var(--muted)}.lp-res .ans{flex:1;font-weight:700;color:var(--wine3)}.lp-res .btn{margin-inline-start:auto}
+.lp-h{margin:.6rem 0 .3rem;color:var(--wine)}.row.wrap{flex-wrap:wrap}
+.lp-list{max-height:32vh;overflow:auto}.lp-row{display:flex;align-items:center;gap:.45rem;padding:.35rem .2rem;border-bottom:1px solid #f0e6d6}.lp-row.off b{opacity:.45}.lp-row b{flex:1}
+.tchip{background:#f1e6d4;border:0;border-radius:999px;padding:.15rem .6rem;font:inherit;font-size:.78rem;font-weight:700;color:var(--wine);cursor:pointer}
+.xbtn{border:0;background:none;font-size:1rem;cursor:pointer;color:var(--muted)}
+.sw{position:relative;width:2.6rem;height:1.4rem}.sw input{opacity:0;width:0;height:0}.sw span{position:absolute;inset:0;background:#d8cfc4;border-radius:999px;transition:.2s;cursor:pointer}.sw span::after{content:"";position:absolute;top:.15rem;right:.15rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+span{background:#3aa55d}.sw input:checked+span::after{right:1.35rem}
+.live-flash{position:fixed;inset:0;z-index:9999;background:rgba(40,10,22,.55);display:grid;place-items:center;animation:fadein .2s}
+.lf-box{background:#fffaf0;border:4px solid var(--gold);border-radius:24px;padding:1.4rem 2rem;text-align:center;min-width:min(90vw,24rem);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.lf-bell{font-size:3.5rem;animation:ring .5s 3}.lf-name{font-size:2.6rem;font-weight:900;color:var(--wine)}.lf-team{font-size:1.2rem;color:#8a6420;font-weight:700;margin-bottom:.7rem}
+@keyframes ring{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}@keyframes fadein{from{opacity:0}}
+body.player-mode .nav,body.player-mode .top .tools,body.player-mode #liveChip{display:none!important}
+.pl{max-width:30rem;margin:0 auto;padding:.6rem}.pl-top{display:flex;align-items:center;gap:.5rem;font-size:1.05rem;margin:.2rem .3rem .6rem}.pl-top b{flex:0 1 auto}.pl-top .xbtn{margin-inline-start:auto;font-size:1.3rem}
+.pl-card{text-align:center;padding:1.4rem 1rem;min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.7rem}.pl-card h3{color:var(--wine);margin:.2rem 0;font-size:1.4rem}
+.pl-big{font-size:4.5rem}.pl-teams{display:flex;flex-direction:column;gap:.6rem;width:100%}.pl-teams .btn{font-size:1.2rem;padding:.9rem}
+.pl-buzz{width:min(70vw,16rem);aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);background:radial-gradient(circle at 35% 30%,#c23a62,#7d2443 70%);color:#fff;font:inherit;font-size:4rem;box-shadow:0 12px 0 #4a1027,0 20px 30px rgba(0,0,0,.3);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}.pl-buzz span{font-size:1.6rem;font-weight:900}.pl-buzz:active{transform:translateY(8px);box-shadow:0 4px 0 #4a1027}.pl-buzz:disabled{opacity:.6}
+.pl-ta{width:100%;min-height:7rem;font-size:1.2rem}.pl-send{width:100%;font-size:1.2rem;padding:.8rem}
 </style>
 </head>
 <body>
@@ -1999,7 +2025,7 @@ async function drawTab(){const body=$('#tabBody');if(!body)return;
 
 /* ---------- الإعدادات ---------- */
 function renderSettings(){const st=S.settings;
- $('#app').innerHTML=`<div class="settings"><section class="card orn"><h2 class="ttl">🗂️ المحتوى والصور</h2><p class="note">صور «اكشط واكتشف» و«لعبة التخمين» ثابتة داخل اللعبة. تقدر تغيّر أي صورة، أو تضيف صوراً لبطاقات جديدة وللعبة الاختلافات.</p><div class="row"><button class="btn" id="toImgs">🖼️ إضافة وتغيير الصور</button><button class="btn ghost" id="toStudio">✏️ إضافة بطاقات وأسئلة</button></div></section><section class="card orn"><h2 class="ttl">⏱️ أوقات الألعاب المؤقتة (بالثواني)</h2>${GAMES.filter(g=>g.timed).map(g=>`<div class="trow"><span>${g.icon} ${g.name}</span><input class="inp" type="number" min="5" max="600" data-t="${g.id}" value="${st.times[g.id]}"></div>`).join('')}
+ $('#app').innerHTML=`<div class="settings"><section class="card orn"><h2 class="ttl">🗂️ المحتوى والصور</h2><p class="note">صور «اكشط واكتشف» و«لعبة التخمين» ثابتة داخل اللعبة. تقدر تغيّر أي صورة، أو تضيف صوراً لبطاقات جديدة وللعبة الاختلافات.</p><div class="row"><button class="btn" id="toImgs">🖼️ إضافة وتغيير الصور</button><button class="btn ghost" id="toStudio">✏️ إضافة بطاقات وأسئلة</button></div></section><section class="card orn"><h2 class="ttl">📱 ربط أجهزة اللاعبين</h2><p class="note">اللعبة تبقى على التابلت (والتلفاز)، وكل لاعب يجاوب من جواله: أسرع واحد يضغط، أو إجابة مكتوبة. تفعّل وتوقف أجهزة أي فريق بضغطة، والرمز مرة وحدة طول الجمعة. يحتاج إنترنت (واي فاي أو بيانات).</p><div class="row"><button class="btn" id="liveHost">${LIVE.on?"📱 لوحة الأجهزة":"📡 ابدأ الربط (هذا الجهاز متحكم)"}</button><button class="btn ghost" id="liveJoin">🙋 انضم من الجوال</button></div></section><section class="card orn"><h2 class="ttl">⏱️ أوقات الألعاب المؤقتة (بالثواني)</h2>${GAMES.filter(g=>g.timed).map(g=>`<div class="trow"><span>${g.icon} ${g.name}</span><input class="inp" type="number" min="5" max="600" data-t="${g.id}" value="${st.times[g.id]}"></div>`).join('')}
  <div class="trow"><span>🕊️ المؤقت الاختياري لباقي الألعاب</span><input class="inp" type="number" min="5" max="600" id="optT" value="${st.optTime}"></div>
  <div class="trow"><span>🪙 عدد الكشطات في «اكشط واكتشف»</span><input class="inp" type="number" min="1" max="30" id="strk" value="${st.scratchStrokes}"></div>
  <label class="chk"><input type="checkbox" id="autoT2" ${st.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً عند عرض البطاقة</label></section>
@@ -2019,7 +2045,7 @@ function renderSettings(){const st=S.settings;
  $$('#dig button').forEach(b=>b.onclick=()=>{st.digits=b.dataset.d;save();renderSettings()});
  $('#snd').onchange=e=>{st.sound=e.target.checked;save();updateMute()};
  $('#testS').onclick=async()=>{Snd.click();await sleep(300);Snd.tick();await sleep(300);Snd.win();await sleep(600);Snd.err();await sleep(500);Snd.end()};
- $('#inst').onclick=install;$('#toStudio').onclick=()=>{studioTab='content';go('studio')};$('#toImgs').onclick=()=>{studioTab='images';go('studio');setTimeout(()=>{const t=document.querySelector('.tabs');if(t)t.scrollIntoView({behavior:'smooth'})},80)};$('#swdl').onclick=()=>download(new Blob([SW_SRC],{type:'text/javascript'}),'sw.js');
+ $('#inst').onclick=install;$('#liveHost').onclick=async()=>{if(!LIVE.on)await LIVE.start(false);LIVE.openPanel();renderSettings()};$('#liveJoin').onclick=joinPrompt;$('#toStudio').onclick=()=>{studioTab='content';go('studio')};$('#toImgs').onclick=()=>{studioTab='images';go('studio');setTimeout(()=>{const t=document.querySelector('.tabs');if(t)t.scrollIntoView({behavior:'smooth'})},80)};$('#swdl').onclick=()=>download(new Blob([SW_SRC],{type:'text/javascript'}),'sw.js');
  $('#exp').onclick=exportBackup;$('#imp').onclick=importBackup;
  $('#rs').onclick=async()=>{if(await confirmBox('إعادة ضبط الجلسة الحالية (الفرق والنقاط والتقدم)؟ المحتوى والصور لن تُحذف.')){S.session=null;S.used={};save();toast('تمت إعادة ضبط الجلسة');go('home')}};
  $('#rall').onclick=async()=>{if(await confirmBox('سيُحذف كل شيء: الإعدادات والمحتوى المضاف والصور. لا يمكن التراجع. هل أنت متأكد؟')){await IMG.clear();localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.img');S=defaults();save();applyPresent();updateMute();updateStorage();toast('تم مسح كل البيانات');go('home')}};
@@ -2070,7 +2096,137 @@ if($('#installBtn'))$('#installBtn').onclick=install;
 window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);
 document.addEventListener('keydown',e=>{if(screen!=='play'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#modal').classList.contains('show'))return;
  if(e.code==='Space'){e.preventDefault();Timer.toggle()}else if(e.key==='n'||e.key==='ى'){$('#next')?.click()}else if(e.key==='s'||e.key==='س'){$('#swap')?.click()}});
-(async function init(){await IMG.init();applyPresent();updateMute();netStatus();setupPWA();updateStorage();go('home')})();
+(async function init(){await IMG.init();applyPresent();updateMute();netStatus();setupPWA();updateStorage();const jc=new URLSearchParams(location.search).get('join');if(jc){PL.start(jc);return}go('home');try{if(localStorage.getItem(LKEY))LIVE.start(true)}catch(e){}})();
+
+/* ======================= ربط أجهزة اللاعبين ======================= */
+const NET={test:new URLSearchParams(location.search).get('net')==='bc',
+ async loadPeer(){if(window.Peer)return;for(const u of['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js']){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});if(window.Peer)return}catch(e){}}throw new Error('noPeer')}};
+const PID_PREFIX='lammawanasa-';
+async function hostNet(code,onMsg,onStatus){
+ if(NET.test){const bc=new BroadcastChannel('lw-'+code);bc.onmessage=e=>{const d=e.data;if(d.to==='h')onMsg(d.pid,d.m)};setTimeout(()=>onStatus('ok'),50);return{send:(pid,m)=>bc.postMessage({to:pid,m}),close:()=>bc.close()}}
+ await NET.loadPeer();const conns=new Map();let peer,dead=false;
+ const start=()=>{if(dead)return;peer=new Peer(PID_PREFIX+code);
+  peer.on('open',()=>onStatus('ok'));
+  peer.on('connection',c=>{c.on('data',d=>{if(d&&d.pid){conns.set(d.pid,c);onMsg(d.pid,d.m)}});c.on('close',()=>{for(const[k,v]of conns)if(v===c){conns.delete(k);onMsg(k,{t:'bye'})}})});
+  peer.on('disconnected',()=>{onStatus('re');setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+  peer.on('error',e=>{if(e.type==='peer-unavailable')return;onStatus('re',e.type);if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){setTimeout(()=>{try{peer.destroy()}catch(_){}start()},e.type==='unavailable-id'?4000:2500)}})};
+ start();
+ return{send:(pid,m)=>{const c=conns.get(pid);if(c&&c.open)try{c.send(m)}catch(e){}},close:()=>{dead=true;try{peer.destroy()}catch(e){}}}}
+async function playerNet(code,pid,onMsg,onStatus){
+ if(NET.test){const bc=new BroadcastChannel('lw-'+code);bc.onmessage=e=>{const d=e.data;if(d.to===pid||d.to==='*')onMsg(d.m)};setTimeout(()=>onStatus('ok'),50);return{send:m=>{bc.postMessage({to:'h',pid,m});return true}}}
+ await NET.loadPeer();let peer=null,conn=null,tmr;
+ const retry=(ms=2500)=>{clearTimeout(tmr);tmr=setTimeout(connect,ms)};
+ const connect=()=>{if(conn&&(conn.open||(Date.now()-conn._t<9000)))return;
+  if(!peer||peer.destroyed){peer=new Peer();peer.on('error',e=>{onStatus('re',e.type);if(!['peer-unavailable'].includes(e.type)){try{peer.destroy()}catch(_){}}retry()});peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}})}
+  const link=()=>{conn=peer.connect(PID_PREFIX+code,{reliable:true});conn._t=Date.now();conn.on('open',()=>onStatus('ok'));conn.on('data',onMsg);conn.on('close',()=>{onStatus('re');retry(1500)});conn.on('error',()=>retry())};
+  if(peer.open)link();else peer.once('open',link)};
+ connect();setInterval(()=>{if(!conn||!conn.open)connect()},6000);
+ return{send:m=>{if(conn&&conn.open){try{conn.send({pid,m});return true}catch(e){}}return false}}}
+
+/* ---------- المتحكم (التابلت) ---------- */
+const LKEY='lammaWanasa.live';
+const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],answers:{},revealed:false,net:null,status:'',lastKey:'',panel:false,flashed:0,awarded:{},blocked:{},
+ load(){try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&d.code){Object.assign(this,{code:d.code,players:d.players||{},mode:d.mode||'buzz'});for(const p of Object.values(this.players))p.online=false;return true}}catch(e){}return false},
+ save(){try{localStorage.setItem(LKEY,JSON.stringify({code:this.code,players:this.players,mode:this.mode}))}catch(e){}},
+ teams(){return S.session?S.session.teams.map(t=>t.name):['الفريق الأول','الفريق الثاني']},
+ joinURL(){return location.origin+location.pathname+'?join='+this.code+(NET.test?'&net=bc':'')},
+ async start(resume){if(this.on)return;if(!resume||!this.load()){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';this.code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');this.players={};this.mode='buzz'}
+  this.on=true;this.status='connecting';this.newRound(false);this.save();this.ui();
+  try{this.net=await hostNet(this.code,(pid,m)=>this.msg(pid,m),(s,why)=>{this.status=s;if(s==='ok'&&this.net)this.net.send('*',{t:'who'});this.ui()})}catch(e){this.on=false;this.status='';toast('⚠️ تعذّر الربط — تأكد من اتصال الإنترنت');this.ui();return}},
+ stop(){if(this.net)this.net.close();this.net=null;this.on=false;try{localStorage.removeItem(LKEY)}catch(e){}this.ui()},
+ msg(pid,m){const p=this.players[pid];
+  if(m.t==='hello'){const tm=this.teams();this.players[pid]={name:String(m.name||'لاعب').slice(0,24),team:(m.team!=null&&m.team<tm.length)?m.team:(p?p.team:null),active:p?p.active:true,online:true};this.save();this.push(pid);this.ui();if(!p)toast('📱 انضم: '+this.players[pid].name);return}
+  if(!p)return;
+  if(m.t==='bye'){p.online=false;this.ui();return}
+  if(m.t==='team'){if(m.team<this.teams().length){p.team=m.team;this.save();this.push(pid);this.ui()}return}
+  if(m.round!==this.round||!this.open||!p.active)return this.push(pid);
+  if(m.t==='buzz'&&this.mode==='buzz'&&!this.order.includes(pid)&&!this.blocked[pid]){this.order.push(pid);if(this.order.length===1){Snd.win();this.flash()}this.pushAll();this.ui()}
+  else if(m.t==='ans'&&this.mode==='text'){const txt=String(m.text||'').trim().slice(0,200);if(!txt)return;this.answers[pid]=txt;if(!this.order.includes(pid)){this.order.push(pid);Snd.click()}this.push(pid);this.ui()}},
+ stateFor(pid){const p=this.players[pid]||{};const rank=this.order.indexOf(pid);return{t:'st',teams:this.teams(),name:p.name,team:p.team,active:!!p.active,mode:this.mode,open:this.open,round:this.round,rank:rank<0?null:rank+1,sent:this.answers[pid]||null,count:this.order.length,revealed:this.revealed,won:!!this.awarded[pid],out:!!this.blocked[pid]}},
+ push(pid){if(this.net)this.net.send(pid,this.stateFor(pid))},
+ pushAll(){for(const pid in this.players)this.push(pid)},
+ newRound(push=true){this.round=Date.now();this.order=[];this.answers={};this.revealed=false;this.open=true;this.awarded={};this.blocked={};$('#liveFlash')?.remove();if(push){this.pushAll();this.ui()}},
+ setMode(m){this.mode=m;this.save();this.newRound()},
+ setActive(fn){for(const[pid,p]of Object.entries(this.players))p.active=fn(p,pid);this.save();this.pushAll();this.ui()},
+ award(pid,d=1){const p=this.players[pid];if(!p||p.team==null)return toast('اللاعب بدون فريق');if(!S.session)return toast('ابدأ جلسة لعب أولاً لاحتساب النقاط');if(this.awarded[pid])return;this.awarded[pid]=1;addScore(p.team,d);toast(`✓ +${fmt(d)} لـ ${S.session.teams[p.team].name}`);this.push(pid);this.ui()},
+ flash(){const pid=this.order[0];const p=this.players[pid];if(!p)return;$('#liveFlash')?.remove();const tn=p.team!=null?this.teams()[p.team]:'';const d=document.createElement('div');d.id='liveFlash';d.className='live-flash';
+  d.innerHTML=`<div class="lf-box"><div class="lf-bell">🔔</div><div class="lf-name">${esc(p.name)}</div><div class="lf-team">${esc(tn)}</div><div class="row center"><button class="btn olive" data-a="ok">✓ صح +1</button><button class="btn ghost" data-a="no">✗ غلط</button><button class="btn ghost sm" data-a="x">إغلاق</button></div></div>`;
+  document.body.appendChild(d);d.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='ok'){this.award(pid);d.remove()}else if(a==='no'){d.remove();Snd.err();this.blocked[pid]=1;this.order=this.order.filter(x=>x!==pid);this.pushAll();if(this.order.length)this.flash();this.ui()}else d.remove()}},
+ cardKey(){const ss=S.session;return ss&&ss.cur?`${ss.round}|${ss.cur.game}|${ss.cur.idx}`:''},
+ afterPlay(){const k=this.cardKey();if(this.on&&k&&this.lastKey&&k!==this.lastKey)this.newRound();this.lastKey=k;this.ui()},
+ ui(){let chip=$('#liveChip');if(!this.on){chip?.remove();if(this.panel)closeModal();return}
+  if(!chip){chip=document.createElement('button');chip.id='liveChip';chip.className='live-chip';chip.onclick=()=>this.openPanel();document.body.appendChild(chip)}
+  const on=Object.values(this.players).filter(p=>p.online).length;const first=this.order[0]&&this.players[this.order[0]];
+  chip.innerHTML=`<i class="dot ${this.status==='ok'?'ok':'wait'}"></i>📱 ${fmt(on)}${first?` · 🔔 ${esc(first.name)}`:this.mode==='text'&&this.order.length?` · ✍️ ${fmt(this.order.length)}`:''}`;
+  if(this.panel&&$('#livePanel'))this.renderPanel()},
+ openPanel(){Snd.click();modal('<div id="livePanel"></div>');this.panel=true;const m=$('#modal');const oc=m.onclick;m.onclick=e=>{oc&&oc(e);if(!m.classList.contains('show'))this.panel=false};this.renderPanel()},
+ renderPanel(){const el=$('#livePanel');if(!el)return;const tm=this.teams();const P=Object.entries(this.players);
+  const stat={ok:'<span class="ok-t">● متصل</span>',connecting:'<span class="wait-t">● جاري الاتصال…</span>',re:'<span class="wait-t">● إعادة الاتصال…</span>'}[this.status]||'';
+  const rows=P.length?P.map(([pid,p])=>`<div class="lp-row ${p.active?'':'off'}"><i class="dot ${p.online?'ok':'off'}"></i><b>${esc(p.name)}</b><button class="tchip" data-team="${pid}">${p.team!=null?esc(tm[p.team]):'— بدون فريق'}</button><label class="sw"><input type="checkbox" data-act="${pid}" ${p.active?'checked':''}><span></span></label><button class="xbtn" data-kick="${pid}" title="حذف">✕</button></div>`).join(''):'<p class="note">لم ينضم أحد بعد. امسحوا الرمز بالجوال.</p>';
+  const res=this.order.map((pid,i)=>{const p=this.players[pid]||{name:'?'};const tn=p.team!=null?tm[p.team]:'';const a=this.answers[pid];return`<div class="lp-res"><span class="rk">${fmt(i+1)}</span><b>${esc(p.name)}</b><small>${esc(tn)}</small>${this.mode==='text'?`<span class="ans">${this.revealed?esc(a):'••••'}</span>`:''}${this.awarded[pid]?'<span class="ok-t">✓</span>':`<button class="btn olive sm" data-award="${pid}">+1</button>`}</div>`}).join('')||`<p class="note">${this.mode==='buzz'?'بانتظار أول ضغطة…':'بانتظار الإجابات…'}</p>`;
+  el.innerHTML=`<h3 style="color:var(--wine);margin:.2rem 0">📱 أجهزة اللاعبين ${stat}</h3>
+  <div class="lp-join"><img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(this.joinURL())}" onerror="this.style.display='none'"><div><div class="lp-code">${this.code}</div><small>امسح الرمز بكاميرا الجوال، أو افتح اللعبة واختر «انضم من الجوال» واكتب الرمز.</small></div></div>
+  <div class="seg"><button class="${this.mode==='buzz'?'on':''}" data-mode="buzz">🔔 أسرع واحد</button><button class="${this.mode==='text'?'on':''}" data-mode="text">✍️ إجابة مكتوبة</button></div>
+  <div class="row center"><button class="btn" id="lpNew">🔄 سؤال جديد</button>${this.open?'<button class="btn ghost" id="lpLock">🔒 قفل الإجابات</button>':'<button class="btn ghost" id="lpLock">🔓 فتح الإجابات</button>'}${this.mode==='text'&&this.order.length&&!this.revealed?'<button class="btn gold" id="lpReveal">👁️ كشف الإجابات</button>':''}</div>
+  <div class="lp-sec">${res}</div>
+  <h4 class="lp-h">الأجهزة (${fmt(P.length)})</h4>
+  <div class="row center wrap"><button class="btn ghost sm" data-only="all">✅ فعّل الكل</button><button class="btn ghost sm" data-only="none">⏸ أوقف الكل</button>${tm.map((n,i)=>`<button class="btn ghost sm" data-only="${i}">👥 ${esc(n)} فقط</button>`).join('')}</div>
+  <div class="lp-list">${rows}</div>
+  <div class="row center"><button class="btn ghost sm" data-close>إغلاق</button><button class="btn ghost sm" id="lpStop">⛔ إنهاء الربط</button></div>`;
+  $$('[data-mode]',el).forEach(b=>b.onclick=()=>this.setMode(b.dataset.mode));
+  $('#lpNew',el).onclick=()=>{Snd.click();this.newRound()};
+  $('#lpLock',el).onclick=()=>{this.open=!this.open;this.pushAll();this.ui()};
+  if($('#lpReveal',el))$('#lpReveal',el).onclick=()=>{this.revealed=true;this.open=false;Snd.win();this.pushAll();this.ui()};
+  $$('[data-award]',el).forEach(b=>b.onclick=()=>this.award(b.dataset.award));
+  $$('[data-only]',el).forEach(b=>b.onclick=()=>{const v=b.dataset.only;this.setActive(p=>v==='all'?true:v==='none'?false:p.team===+v)});
+  $$('[data-act]',el).forEach(c=>c.onchange=()=>{this.players[c.dataset.act].active=c.checked;this.save();this.push(c.dataset.act);this.ui()});
+  $$('[data-team]',el).forEach(b=>b.onclick=()=>{const p=this.players[b.dataset.team];p.team=p.team==null?0:(p.team+1)%tm.length;this.save();this.push(b.dataset.team);this.ui()});
+  $$('[data-kick]',el).forEach(b=>b.onclick=()=>{delete this.players[b.dataset.kick];this.order=this.order.filter(x=>x!==b.dataset.kick);this.save();this.ui()});
+  $('#lpStop',el).onclick=async()=>{this.panel=false;closeModal();if(await confirmBox('إنهاء ربط الأجهزة؟ سيحتاج اللاعبون للانضمام من جديد.'))this.stop();else this.openPanel()};
+  $$('[data-close]',el).forEach(b=>b.onclick=()=>{this.panel=false;closeModal()})}};
+{const _rp=renderPlay;renderPlay=function(){_rp.apply(this,arguments);LIVE.afterPlay()}}
+
+/* ---------- اللاعب (الجوال) ---------- */
+const PKEY='lammaWanasa.player';const PST=NET.test?sessionStorage:localStorage;
+const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
+ async start(code){this.code=code.toUpperCase();document.body.classList.add('player-mode');
+  let d={};try{d=JSON.parse(PST.getItem(PKEY)||'{}')}catch(e){}
+  this.pid=d.pid||('p'+Math.random().toString(36).slice(2,10));this.name=d.name||'';this.team=d.code===this.code?d.team:null;this.keep();
+  if(!this.name)return this.askName();this.connect()},
+ keep(){try{PST.setItem(PKEY,JSON.stringify({pid:this.pid,name:this.name,code:this.code,team:this.team}))}catch(e){}},
+ askName(){$('#app').innerHTML=`<div class="pl"><div class="card orn pl-card"><h2 class="ttl">📱 الانضمام للمسابقة</h2><p class="note">الرمز: <b>${esc(this.code)}</b></p><label class="lbl">اسمك</label><input class="inp" id="plName" maxlength="24" value="${esc(this.name)}" placeholder="مثلاً: أحمد"><div class="row center"><button class="btn" id="plGo">دخول ▶</button></div></div></div>`;
+  const go=()=>{const v=$('#plName').value.trim();if(!v)return Snd.err();this.name=v;this.keep();this.connect();this.hello()};$('#plGo').onclick=go;$('#plName').onkeydown=e=>{if(e.key==='Enter')go()};$('#plName').focus()},
+ hello(){this.net&&this.net.send({t:'hello',name:this.name,team:this.team})},
+ async connect(){this.render();if(this.net)return;try{this.net=await playerNet(this.code,this.pid,m=>{if(m.t==='who'){this.hello();return}if(m.t==='st'){const prev=this.st;this.st=m;if(m.team!=null&&m.team!==this.team){this.team=m.team;this.keep()}if(prev&&prev.round!==m.round){this.draft='';navigator.vibrate&&navigator.vibrate(60)}this.render()}},s=>{this.status=s;if(s==='ok')this.hello();this.render()})}catch(e){this.status='fail';this.render()}},
+ send(m){if(!this.net||!this.net.send(m)){toast('⚠️ غير متصل… جاري إعادة الاتصال');return false}return true},
+ render(){const s=this.st;const dot=this.status==='ok'?'ok':'wait';
+  if(this.status==='fail')return $('#app').innerHTML=`<div class="pl"><div class="card pl-card"><h2>⚠️ تعذّر الاتصال</h2><p class="note">تأكد من اتصال الإنترنت ثم أعد المحاولة.</p><button class="btn" onclick="location.reload()">🔄 إعادة المحاولة</button></div></div>`;
+  let body;
+  if(!s)body=`<div class="pl-big">⏳</div><p>جاري الاتصال بالمتحكم…</p><small class="note">تأكد أن جهاز المتحكم مفتوح على اللعبة.</small>`;
+  else if(s.team==null)body=`<h3>اختر فريقك</h3><div class="pl-teams">${s.teams.map((n,i)=>`<button class="btn" data-tm="${i}">👥 ${esc(n)}</button>`).join('')}</div>`;
+  else if(!s.active)body=`<div class="pl-big">⏸️</div><h3>جهازك متوقف الآن</h3><p class="note">انتظر دورك، المتحكم يفعّل جهازك.</p>`;
+  else if(s.mode==='buzz'){
+   if(s.won)body=`<div class="pl-big">🎉</div><h3>صح! نقطة لفريقك</h3>`;
+   else if(s.out)body=`<div class="pl-big">❌</div><h3>إجابة غلط</h3><p class="note">انتظر السؤال التالي.</p>`;
+   else if(s.rank)body=`<div class="pl-big">${s.rank===1?'🥇':'✋'}</div><h3>${s.rank===1?'أنت الأول! جاوب الآن':'ترتيبك: '+fmt(s.rank)}</h3>`;
+   else if(!s.open)body=`<div class="pl-big">🔒</div><h3>أُقفل السؤال</h3>`;
+   else body=`<button class="pl-buzz" id="plBuzz">🔔<span>اضغط!</span></button>`}
+  else{
+   if(s.won)body=`<div class="pl-big">🎉</div><h3>إجابتك صحيحة! نقطة لفريقك</h3>`;
+   else if(s.revealed)body=`<div class="pl-big">👁️</div><h3>انكشفت الإجابات</h3>${s.sent?`<p>إجابتك: <b>${esc(s.sent)}</b></p>`:''}`;
+   else if(!s.open)body=`<div class="pl-big">🔒</div><h3>أُقفل السؤال</h3>${s.sent?`<p>إجابتك: <b>${esc(s.sent)}</b></p>`:''}`;
+   else body=`<h3>✍️ اكتب إجابتك</h3><textarea class="inp pl-ta" id="plAns" maxlength="200" placeholder="الإجابة…">${esc(this.draft||s.sent||'')}</textarea><button class="btn pl-send" id="plSend">${s.sent?'✏️ تعديل الإجابة':'📤 إرسال'}</button>${s.sent?'<p class="ok-t">✓ وصلت إجابتك</p>':''}`}
+  const tn=s&&s.team!=null?s.teams[s.team]:'';
+  $('#app').innerHTML=`<div class="pl"><div class="pl-top"><i class="dot ${dot}"></i><b>${esc(this.name)}</b>${tn?`<span class="tchip">${esc(tn)}</span>`:''}<button class="xbtn" id="plEdit" title="تغيير">⚙️</button></div><div class="card pl-card">${body}</div></div>`;
+  $$('[data-tm]').forEach(b=>b.onclick=()=>{this.team=+b.dataset.tm;this.keep();this.send({t:'team',team:this.team})});
+  if($('#plBuzz'))$('#plBuzz').onclick=()=>{if(this.send({t:'buzz',round:s.round})){Snd.click();navigator.vibrate&&navigator.vibrate(120);$('#plBuzz').disabled=true}};
+  if($('#plAns')){const ta=$('#plAns');ta.oninput=()=>this.draft=ta.value;$('#plSend').onclick=()=>{const v=ta.value.trim();if(!v)return Snd.err();if(this.send({t:'ans',round:s.round,text:v})){Snd.click();this.draft=''}}}
+  $('#plEdit').onclick=()=>{const m=modal(`<h3 style="color:var(--wine)">⚙️ إعدادات اللاعب</h3><label class="lbl">اسمك</label><input class="inp" id="peName" value="${esc(this.name)}" maxlength="24">${s?`<label class="lbl">الفريق</label><div class="pl-teams">${s.teams.map((n,i)=>`<button class="btn ${i===s.team?'':'ghost'}" data-pt="${i}">${esc(n)}</button>`).join('')}</div>`:''}<div class="row center"><button class="btn" id="peSave">حفظ</button><button class="btn ghost" id="peLeave">🚪 خروج</button></div>`);
+   $$('[data-pt]',m).forEach(b=>b.onclick=()=>{this.team=+b.dataset.pt;this.keep();this.send({t:'team',team:this.team});closeModal()});
+   $('#peSave',m).onclick=()=>{const v=$('#peName',m).value.trim();if(v){this.name=v;this.keep();this.hello()}closeModal()};
+   $('#peLeave',m).onclick=()=>{try{const d=JSON.parse(PST.getItem(PKEY)||'{}');d.code='';PST.setItem(PKEY,JSON.stringify(d))}catch(e){}location.href=location.pathname}}}};
+function joinPrompt(){const m=modal(`<h3 style="color:var(--wine)">📱 انضم من الجوال</h3><p class="note">اكتب الرمز الظاهر على شاشة المتحكم.</p><input class="inp" id="jCode" maxlength="5" style="text-align:center;font-size:1.6rem;letter-spacing:.3em;text-transform:uppercase" placeholder="ABCDE"><div class="row center"><button class="btn" id="jGo">انضمام ▶</button><button class="btn ghost" data-close>إلغاء</button></div>`);
+ const go=()=>{const c=$('#jCode',m).value.trim().toUpperCase();if(c.length<4)return Snd.err();location.href=location.pathname+'?join='+c+(NET.test?'&net=bc':'')};$('#jGo',m).onclick=go;$('#jCode',m).onkeydown=e=>{if(e.key==='Enter')go()}}
 </script>
 </body>
 </html>
