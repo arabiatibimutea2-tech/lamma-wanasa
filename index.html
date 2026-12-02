@@ -2208,7 +2208,7 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
  watch(){if(this.obs)this.obs.disconnect();const a=$('#area');if(!a||!this.on)return;let tm;this.obs=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>this.sync(),200)});this.obs.observe(a,{subtree:true,childList:true,characterData:true,attributes:true});a.addEventListener('pointerup',()=>setTimeout(()=>this.sync(true),60));a.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>this.sync(),200)});
   const tt=$('#tText');if(tt){const to=new MutationObserver(()=>{if(this.net)for(const pid in this.players)this.net.send(pid,{t:'tm',v:tt.textContent})});to.observe(tt,{childList:true,characterData:true,subtree:true});this.obs2&&this.obs2.disconnect();this.obs2=to}
   setTimeout(()=>this.sync(true),250)},
- remote(pid,m){const p=this.players[pid];if(!p||!p.active||screen!=='play')return;const a=$('#area');if(!a)return;const el=(m.path||[]).reduce((e,i)=>e&&e.children[i],a);if(!el||el===a)return;
+ remote(pid,m){const p=this.players[pid];if(!p||!p.active||screen!=='play')return;this.noFocus=Date.now()+700;const ae=document.activeElement;setTimeout(()=>{const a2=$('#area'),f=document.activeElement;if(a2&&f&&f!==ae&&a2.contains(f))f.blur()},30);const a=$('#area');if(!a)return;const el=(m.path||[]).reduce((e,i)=>e&&e.children[i],a);if(!el||el===a)return;
   const btn=el.closest('button');if(btn&&HOST_ONLY.test(btn.innerText||''))return;if(btn&&btn.disabled)return;
   const r=el.getBoundingClientRect();const x=r.left+r.width*(m.fx??.5),y=r.top+r.height*(m.fy??.5);const o={bubbles:true,cancelable:true,clientX:x,clientY:y,view:window,pointerId:77,isPrimary:true,pointerType:'touch'};
   if(m.t==='tap'){(btn||el).dispatchEvent(new MouseEvent('click',o))}
@@ -2246,6 +2246,7 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   $$('[data-kick]',el).forEach(b=>b.onclick=()=>{delete this.players[b.dataset.kick];this.order=this.order.filter(x=>x!==b.dataset.kick);this.save();this.ui()});
   $('#lpStop',el).onclick=async()=>{this.panel=false;closeModal();if(await confirmBox('إنهاء ربط الأجهزة؟ سيحتاج اللاعبون للانضمام من جديد.'))this.stop();else this.openPanel()};
   $$('[data-close]',el).forEach(b=>b.onclick=()=>{this.panel=false;closeModal()})}};
+{const _f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(){if(LIVE.noFocus&&Date.now()<LIVE.noFocus&&this.closest&&this.closest('#area'))return;return _f.apply(this,arguments)}}
 {const _t=toast;toast=function(m){_t(m);if(LIVE.on&&LIVE.net&&screen==='play')for(const pid in LIVE.players)LIVE.net.send(pid,{t:'toast',v:String(m)})}}
 {const _rt=renderTeams;renderTeams=function(){_rt.apply(this,arguments);const el=$('#teams');if(!el)return;const oc=el.onclick;el.onclick=e=>{const t=e.target.closest('[data-turn]');if(t&&LIVE.on){const i=+t.dataset.turn;if(LIVE.follow&&S.session.turn===i){LIVE.onlyTeam(null);toast('📱 تفعيل كل الأجهزة');return}S.session.turn=i;save();LIVE.onlyTeam(i);toast('📱 أجهزة '+S.session.teams[i].name+' فقط');Snd.click();renderPlay();return}oc&&oc(e)};if(LIVE.on)LIVE.strip()}}
 {const _rp=renderPlay;renderPlay=function(){_rp.apply(this,arguments);LIVE.afterPlay()}}
