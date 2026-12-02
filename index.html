@@ -1841,7 +1841,7 @@ function rCross(el,it){const cw=genCross(it.seed);const{W,H,placed}=cw;const gri
  const li=p=>`<li><b>${fmt(p.n)}.</b> ${esc(p.c)} <small class="muted">(${fmt(p.chars.length)} حروف)</small></li>`;
  el.innerHTML=`<div class="cw-layout"><div class="cw-wrap"><table class="cw">${grid.map((row,y)=>`<tr>${row.map((c,x)=>c?`<td data-y="${y}" data-x="${x}">${num[y+','+x]?`<sup>${fmt(num[y+','+x])}</sup>`:''}<input maxlength="2" autocomplete="off" aria-label="خانة"></td>`:'<td class="blk"></td>').join('')}</tr>`).join('')}</table></div>
  <div class="clues"><h4>⬅️ أفقي (من اليمين إلى اليسار)</h4><ol>${across.map(li).join('')}</ol><h4>⬇️ رأسي (من الأعلى إلى الأسفل)</h4><ol>${down.map(li).join('')}</ol></div></div>
- <div class="row center"><button class="btn" id="cc">✔ تحقق</button><button class="btn gold" id="ch">💡 كشف حرف</button><button class="btn olive" id="cs">🧩 إظهار الحل</button><button class="btn ghost" id="cr">↺ مسح</button></div>`;
+ <div class="row center"><button class="btn" id="cc">✔ تحقق</button><button class="btn gold" id="ch"><span>💡 كشف حرف (<b id="chn">${fmt(5)}</b>)</span></button><button class="btn olive" id="cs">🧩 إظهار الحل</button><button class="btn ghost" id="cr">↺ مسح</button></div>`;
  const td=(y,x)=>el.querySelector(`td[data-y="${y}"][data-x="${x}"]`);let dir=0;
  $$('td[data-y]',el).forEach(c=>{const y=+c.dataset.y,x=+c.dataset.x,inp=$('input',c);
   inp.onfocus=()=>{const h=td(y,x+1)||td(y,x-1),v=td(y+1,x)||td(y-1,x);if(h&&!v)dir=0;else if(v&&!h)dir=1};
@@ -1849,7 +1849,7 @@ function rCross(el,it){const cw=genCross(it.seed);const{W,H,placed}=cw;const gri
   inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value){const pv=dir?td(y-1,x):td(y,x-1);pv&&$('input',pv).focus()}}});
  const cellsOf=()=>$$('td[data-y]',el).map(c=>({c,inp:$('input',c),ch:grid[+c.dataset.y][+c.dataset.x].ch}));
  $('#cc',el).onclick=()=>{let all=true;cellsOf().forEach(({c,inp,ch})=>{c.classList.remove('ok','bad');if(!inp.value){all=false;return}const ok=norm(inp.value)===norm(ch);c.classList.add(ok?'ok':'bad');if(!ok)all=false});all?(Snd.win(),toast('🎉 أحسنتم! حللتم الشبكة كاملة')):Snd.click()};
- $('#ch',el).onclick=()=>{const e=cellsOf().filter(({inp,ch})=>norm(inp.value)!==norm(ch));if(!e.length)return toast('الشبكة مكتملة ✓');const z=e[Math.floor(Math.random()*e.length)];z.inp.value=z.ch;z.c.classList.add('ok');Snd.click()};
+ let hintsLeft=5;$('#ch',el).onclick=()=>{if(hintsLeft<=0){Snd.err();return toast('انتهت فرص كشف الحروف (٥ فرص)')}const e=cellsOf().filter(({inp,ch})=>norm(inp.value)!==norm(ch));if(!e.length)return toast('الشبكة مكتملة ✓');const z=e[Math.floor(Math.random()*e.length)];z.inp.value=z.ch;z.c.classList.add('ok');Snd.click();hintsLeft--;$('#chn',el).textContent=fmt(hintsLeft);if(hintsLeft<=0)$('#ch',el).disabled=true};
  $('#cs',el).onclick=()=>{cellsOf().forEach(({c,inp,ch})=>{inp.value=ch;c.classList.add('ok')});Snd.click()};
  $('#cr',el).onclick=()=>{cellsOf().forEach(({c,inp})=>{inp.value='';c.classList.remove('ok','bad')})}}
 function rEmoji(el,it){el.innerHTML=`<p class="note center">ما المثل العربي الذي تعبّر عنه هذه الرموز؟</p><div class="emoji-big">${esc(it.e)}</div>${revealBtn('💡 إظهار المثل',`<div class="answer">${esc(it.a)}</div>`)}`}
