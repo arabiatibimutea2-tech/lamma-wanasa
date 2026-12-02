@@ -1883,7 +1883,7 @@ async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has
  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
  let extra=2;$('#more',el).onclick=()=>{if(extra<=0){Snd.err();return toast('انتهت الكشطات الإضافية (٢ فقط)')}extra--;left++;max++;upd();$('#mrn',el).textContent=fmt(extra);if(extra<=0)$('#more',el).disabled=true;Snd.click()};
  $('[data-reveal]',el).addEventListener('click',()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();Snd.win()});
- upd();requestAnimationFrame(cover)}
+ upd();requestAnimationFrame(cover);ansBox(el,[it.n,String(it.n).replace(/^ال/,'')],'✍️ اكتبوا اسم الصورة…')}
 async function rDiff(el,it,idx){const ka='diff:'+it.key+':a',kb='diff:'+it.key+':b';const ha=IMG.has(ka),hb=IMG.has(kb);const lab=`الاختلافات بين الصور — البطاقة رقم ${fmt(idx+1)}${it.t?' ('+it.t+')':''}`;
  if(!ha||!hb)imgAlert(lab,[!ha&&{key:ka,label:'الصورة الأولى',btn:'📤 رفع الصورة الأولى'},!hb&&{key:kb,label:'الصورة الثانية',btn:'📤 رفع الصورة الثانية'}].filter(Boolean),()=>renderPlay(),'اللعبة تعمل الآن بمشهد مرسوم تلقائياً فيه 5 اختلافات.');
  if(ha&&hb){const[a,b]=await Promise.all([IMG.get(ka),IMG.get(kb)]);let n=0;
@@ -2328,7 +2328,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
   if($('#plAns')){const ta=$('#plAns');if(had){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}ta.oninput=()=>this.draft=ta.value;const go=()=>{const v=ta.value.trim();if(!v)return Snd.err();if(this.send({t:'ans',round:s.round,text:v})){Snd.click();this.draft=''}};$('#plSend').onclick=go;ta.onkeydown=e=>{if(e.key==='Enter')go()}}},
  skeleton(){this.sk=true;this.gv=null;
   $('#app').innerHTML=`<div class="pl pl-live"><div class="pl-top"><div id="plTop" class="pl-topi"></div><button class="xbtn" id="plEdit" title="الإعدادات">⚙️</button></div><section class="card stage pl-game" id="plGame"><div class="pl-gt" id="plGt"></div><div id="area" class="area pl-mirror"><p class="note" style="text-align:center">⏳ بانتظار اللعبة على جهاز المتحكم…</p></div></section><div class="pl-act" id="plAct"></div></div>`;
-  const mr=$('#area');const path=el=>{const p=[];while(el&&el!==mr){p.unshift([...el.parentNode.children].indexOf(el));el=el.parentNode}return el===mr?p:null};
+  const mr=$('#area');const path=el=>{const p=[];while(el&&el!==mr&&el.parentNode){p.unshift([...el.parentNode.children].indexOf(el));el=el.parentNode}return el===mr?p:null};
   const ok=()=>{if(!this.st||!this.st.active){toast('⏸️ جهازك متوقف الآن');return false}return true};
   const rel=(el,e)=>{const r=el.getBoundingClientRect();return{fx:r.width?(e.clientX-r.left)/r.width:.5,fy:r.height?(e.clientY-r.top)/r.height:.5}};
   mr.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-ho]')||t.closest('img[data-cv]'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();if(!ok())return;const p=path(t);if(!p)return;this.send({t:'tap',path:p,...rel(t,e)});Snd.click()},true);
@@ -2336,7 +2336,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
   mr.addEventListener('pointerdown',e=>{const im=e.target.closest('img[data-cv]');if(!im)return;e.preventDefault();if(!ok())return;cvPath=path(im);try{im.setPointerCapture(e.pointerId)}catch(_){}this.send({t:'ptr',k:'d',path:cvPath,...rel(im,e)})});
   mr.addEventListener('pointermove',e=>{if(!cvPath)return;const im=e.target.closest('img[data-cv]');if(!im)return;e.preventDefault();const n=Date.now();if(n-lastMove<45)return;lastMove=n;this.send({t:'ptr',k:'m',path:cvPath,...rel(im,e)})});
   const up=e=>{if(!cvPath)return;const im=e.target.closest&&e.target.closest('img[data-cv]');this.send({t:'ptr',k:'u',path:cvPath,...(im?rel(im,e):{})});cvPath=null};mr.addEventListener('pointerup',up);mr.addEventListener('pointercancel',up);
-  let vt;mr.addEventListener('input',e=>{const t=e.target;if(!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;if(!ok())return;clearTimeout(vt);vt=setTimeout(()=>this.send({t:'val',path:path(t),v:t.value}),120)});
+  let vt;mr.addEventListener('input',e=>{const t=e.target;if(!/^(INPUT|TEXTAREA)$/.test(t.tagName))return;if(!ok())return;clearTimeout(vt);vt=setTimeout(()=>{const pp=path(t);if(pp)this.send({t:'val',path:pp,v:t.value})},120)});
   mr.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();if(!ok())return;this.send({t:'val',path:path(e.target),v:e.target.value});setTimeout(()=>this.send({t:'key',path:path(e.target),k:'Enter'}),80)}});
   this.pathOf=path;
   $('#plEdit').onclick=()=>this.settings();this.renderGame()},
