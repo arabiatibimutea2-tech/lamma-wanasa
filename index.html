@@ -425,6 +425,7 @@ body.player-mode .nav,body.player-mode .top .tools,body.player-mode #liveChip{di
 .ls-ans:empty{display:none}.ls-ans{display:flex;flex-wrap:wrap;gap:.35rem;width:100%}.ans-chip{border:2px solid var(--tc);background:#fff;border-radius:12px;padding:.3rem .7rem;font:inherit;font-weight:800;color:var(--wine);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3;animation:fadein .3s}.ans-chip small{font-size:.7rem;color:var(--tc)}.ans-chip.good{background:#e3f5e8}.ans-chip.bad{background:#fde8ea;opacity:.75}.ans-chip.won{background:#3aa55d;color:#fff}.ans-chip.won small{color:#fff}
 .see-ans{text-align:center}.see-ans h3{color:var(--wine);font-size:1.6rem;margin:.2rem 0}.see-ans small{color:var(--muted);font-weight:800}.see-a{font-size:2rem;font-weight:900;color:var(--wine3);background:#fff8ea;border-radius:16px;padding:1rem;margin:.6rem 0;word-break:break-word}.bad-t{color:#c8323f;font-weight:800}
 .math-ans{display:flex;gap:.5rem;max-width:26rem;margin:.8rem auto .3rem}.math-ans .inp{flex:1;font-size:1.3rem;text-align:center;font-weight:800}.math-ans .inp.good{border-color:#3aa55d;background:#e3f5e8}
+.xo-q{margin:.8rem auto;max-width:34rem;text-align:center;padding:.8rem}.xo-q h3{margin:.1rem 0 .4rem;color:var(--wine);font-size:1.05rem}.xo-q .X{color:#c8323f}.xo-q .O{color:#3b6bd1}.xo .pend{background:#fff3c4!important;color:#b07d10;font-size:2rem}.xo.busy button:not(.pend){opacity:.75}.xo-res{font-size:1.3rem;font-weight:900;margin:.5rem 0}.xo-res.ok{color:#2f8a4c}.xo-res.no{color:#c8323f}
 </style>
 </head>
 <body>
@@ -1809,7 +1810,12 @@ function rNoDots(el,it){
  $('#hold',el).onclick=()=>addScore(S.session.turn,2);
  $('#chk',el).oninput=e=>{$('#chkOut',el).innerHTML=[...e.target.value].map(c=>DSET.has(c)?`<b class="dot">${esc(c)}</b>`:esc(c)).join('')}}
 function rDiplo(el,it){el.innerHTML=`<div class="cat-chip">🎭 الموقف</div><div class="big-q">${esc(it.q)}</div><p class="note center">ردّوا بالفصحى وبلباقة دبلوماسية دون جرح المشاعر ودون كذب.</p><p class="note center">عبارات مساعدة:</p><div class="phr">${DIPLO_PHR.map(p=>`<span>${p}</span>`).join('')}</div>`}
-function rProverb(el,it){el.innerHTML=`<div class="big-q">${esc(it.a)} <span class="blank">…؟</span></div>${revealBtn('📜 إظهار تكملة المثل',`<div class="answer">${esc(it.a)} <span style="color:var(--wine)">${esc(it.b)}</span></div>`)}`}
+function ansBox(el,answers,ph='✍️ اكتبوا الإجابة هنا…'){const W=document.createElement('div');W.innerHTML=`<div class="math-ans"><input class="inp" id="aIn" placeholder="${ph}" autocomplete="off"><button class="btn" id="aChk">✔ تحقق</button></div><div id="aRes" class="note" style="text-align:center;min-height:1.4em"></div>`;el.insertBefore(W,el.querySelector(':scope > .reveal')||null);
+ const N=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-ي0-9a-z]+/gi,'').toLowerCase();
+ const lev=(x,y)=>{const d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]};
+ const chk=()=>{const v=N($('#aIn',el).value);if(!v)return Snd.err();const ok=answers.some(a=>{const t=N(a);return t&&(v===t||lev(v,t)<=Math.max(1,Math.floor(t.length*.2)))});$('#aRes',el).innerHTML=ok?'<b class="ok-t" style="font-size:1.2rem">✅ إجابة صحيحة!</b>':'<b class="bad-t" style="font-size:1.2rem">❌ إجابة غلط، حاولوا مرة ثانية</b>';ok?Snd.win():Snd.err();$('#aIn',el).classList.toggle('good',ok)};
+ $('#aChk',el).onclick=chk;$('#aIn',el).onkeydown=e=>{if(e.key==='Enter')chk()}}
+function rProverb(el,it){el.innerHTML=`<div class="big-q">${esc(it.a)} <span class="blank">…؟</span></div>${revealBtn('📜 إظهار تكملة المثل',`<div class="answer">${esc(it.a)} <span style="color:var(--wine)">${esc(it.b)}</span></div>`)}`;ansBox(el,[it.b],'✍️ اكتبوا تكملة المثل…')}
 function rStory(el,it){el.innerHTML=`<p class="note center">ألّفوا حكاية قصيرة تجمع الكلمات الثلاث:</p><div class="chips">${it.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`}
 function rSecret(el,it){el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it.c)}</div><div class="secret hide" id="sw">${esc(it.w)}</div><div class="row center"><button class="btn gold xl" id="tg">👁️ إظهار الكلمة</button></div><p class="note center">يرى الكلمة لاعب واحد فقط، ثم يخفيها ويوصلها لفريقه بالشرح أو التمثيل دون أن ينطقها.</p><div class="row center"><button class="btn olive" id="got">✓ وصلت الرسالة (+${fmt(1)})</button></div>`;
  $('#tg',el).onclick=()=>{const sw=$('#sw',el);sw.classList.toggle('hide');$('#tg',el).textContent=sw.classList.contains('hide')?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة';Snd.click()};
@@ -1859,10 +1865,10 @@ function imgAlert(label,btns,onDone,note=''){const box=$('#imgAlert');if(!box)re
  $$('[data-ui]',box).forEach(b=>b.onclick=async()=>{const t=btns[+b.dataset.ui];if(await uploadImage(t.key,t.label))onDone()});$('[data-hide]',box).onclick=()=>box.innerHTML=''}
 async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has(key)?await IMG.get(key):null;
  if(!src)imgAlert(`اكشط واكتشف — البطاقة رقم ${fmt(idx+1)}`,[{key,label:`اكشط واكتشف — البطاقة ${idx+1}`}],()=>renderPlay(),'اللعبة تعمل الآن ببطاقة بصرية بديلة مولّدة تلقائياً.');
- const max=S.settings.scratchStrokes;let left=max;
+ let max=S.settings.scratchStrokes;let left=max;
  el.innerHTML=`<p class="note center">اكشطوا بالإصبع أو بالفأرة — لديكم عدد محدود من الكشطات، ثم خمّنوا ما في الصورة!</p>
  <div class="scratch-wrap"><div class="scratch-under">${src?`<img src="${src}" alt="">`:`<div class="fallback-art" style="background:${artBg(idx)}"><span>${esc(it.e||'❓')}</span></div>`}</div><canvas id="sc"></canvas></div>
- <div class="row center"><span class="pill big" id="sl"></span><button class="btn ghost sm" id="more">➕ كشطة إضافية</button></div>
+ <div class="row center"><span class="pill big" id="sl"></span><button class="btn ghost sm" id="more"><span>➕ كشطة إضافية (<b id="mrn">${fmt(2)}</b>)</span></button></div>
  ${revealBtn('🎉 إظهار الإجابة',`<div class="answer">${esc(it.e||'')} ${esc(it.n)}</div>`)}`;
  const cv=$('#sc',el),wrap=cv.parentElement,ctx=cv.getContext('2d');let W=0,Hh=0;
  const cover=()=>{const r=wrap.getBoundingClientRect();W=r.width;Hh=r.height;const d=window.devicePixelRatio||1;cv.width=Math.max(1,W*d);cv.height=Math.max(1,Hh*d);ctx.setTransform(d,0,0,d,0,0);ctx.globalCompositeOperation='source-over';
@@ -1875,7 +1881,7 @@ async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has
  cv.onpointerdown=e=>{if(left<=0){Snd.err();toast('انتهت الكشطات! خمّنوا الآن 🤔');return}drawing=true;len=0;last=pos(e);left--;upd();try{cv.setPointerCapture(e.pointerId)}catch(_){}scr(last,last);Snd.click()};
  cv.onpointermove=e=>{if(!drawing)return;const p=pos(e),d=Math.hypot(p.x-last.x,p.y-last.y);if(len+d>W*.35){drawing=false;return}len+=d;scr(last,p);last=p};
  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
- $('#more',el).onclick=()=>{left++;upd()};
+ let extra=2;$('#more',el).onclick=()=>{if(extra<=0){Snd.err();return toast('انتهت الكشطات الإضافية (٢ فقط)')}extra--;left++;max++;upd();$('#mrn',el).textContent=fmt(extra);if(extra<=0)$('#more',el).disabled=true;Snd.click()};
  $('[data-reveal]',el).addEventListener('click',()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();Snd.win()});
  upd();requestAnimationFrame(cover)}
 async function rDiff(el,it,idx){const ka='diff:'+it.key+':a',kb='diff:'+it.key+':b';const ha=IMG.has(ka),hb=IMG.has(kb);const lab=`الاختلافات بين الصور — البطاقة رقم ${fmt(idx+1)}${it.t?' ('+it.t+')':''}`;
@@ -1908,15 +1914,29 @@ function xoOptions(q,all,seed){const r=rng(seed*53+7);const ans=xoClean(q.a);con
  else{const key=q.q.split(' ').slice(0,2).join(' ');const same=shuf(all.filter(x=>x!==q&&x.q.startsWith(key)).map(x=>xoClean(x.a)).filter(x=>!/^\d+$/.test(x)),r);for(const v of same){if(set.size>=4)break;set.add(v)}
   const rest=shuf(all.map(x=>xoClean(x.a)).filter(x=>!/^\d+$/.test(x)),r);for(const v of rest){if(set.size>=4)break;set.add(v)}}
  return shuf([...set],r)}
-function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;const T=[ss.turn,(ss.turn+1)%ss.teams.length];let b=Array(9).fill(null),cur=0,over=false,winLine=null;
+function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;const T=[ss.turn,(ss.turn+1)%ss.teams.length];let b=Array(9).fill(null),cur=0,over=false,winLine=null,Q=null;
  const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const M=['X','O'];
- const draw=()=>{el.innerHTML=`<div class="xo-legend"><span class="X">✕ ${esc(ss.teams[T[0]].name)}</span><span class="O">◯ ${esc(ss.teams[T[1]].name)}</span></div><div class="turnline">${over?'انتهت اللعبة':`الدور على: <b class="${M[cur]}">${esc(ss.teams[T[cur]].name)} (${cur?'◯':'✕'})</b>`}</div><div class="xo">${b.map((v,i)=>`<button data-c="${i}" class="${v||''} ${winLine&&winLine.includes(i)?'win':''}">${v==='X'?'✕':v==='O'?'◯':''}</button>`).join('')}</div><div class="row center"><button class="btn ghost" id="xr">🔄 لوحة جديدة</button></div>`;
-  $$('.xo button',el).forEach(btn=>btn.onclick=()=>ask(+btn.dataset.c));$('#xr',el).onclick=()=>{b=Array(9).fill(null);cur=0;over=false;winLine=null;draw()}};
- const ask=i=>{if(over||b[i])return;Snd.click();const q=all[qi%all.length];qi++;const m=modal(`<h3 style="color:var(--wine);text-align:center">سؤال سريع لـ ${esc(ss.teams[T[cur]].name)}</h3><div class="big-q sm">${esc(q.q)}</div><div class="row center"><button class="btn ghost" id="optB">🔢 خيارات (للأسئلة الصعبة)</button></div><div class="xo-opts hidden" id="optG">${xoOptions(q,all,qi).map(o=>`<button data-o="${esc(o)}">${esc(fmt(o))}</button>`).join('')}</div>${revealBtn('إظهار الإجابة',`<div class="answer">${esc(fmt(q.a))}</div>`)}<div class="row center"><button class="btn olive" id="ok">✓ إجابة صحيحة — ضع ${cur?'◯':'✕'}</button><button class="btn red" id="no">✗ خطأ — ينتقل الدور</button></div>`);
-  $('#optB',m).onclick=()=>{$('#optG',m).classList.toggle('hidden');Snd.click()};
-  $$('#optG button',m).forEach(ob=>ob.onclick=()=>{if($('#optG',m).dataset.done)return;$('#optG',m).dataset.done=1;const good=ob.dataset.o===xoClean(q.a);ob.classList.add(good?'ok':'no');if(!good)$$('#optG button',m).find(x=>x.dataset.o===xoClean(q.a))?.classList.add('ok');good?Snd.win():Snd.err();setTimeout(()=>$(good?'#ok':'#no',m)?.click(),1100)});
-  $('#ok',m).onclick=()=>{b[i]=M[cur];closeModal();const w=LINES.find(l=>l.every(k=>b[k]===M[cur]));if(w){winLine=w;over=true;draw();addScore(T[cur],1);toast('🏆 فاز '+ss.teams[T[cur]].name+' بالجولة!');confetti(1500);return}if(b.every(Boolean)){over=true;toast('🤝 تعادل!');draw();return}Snd.click();cur=1-cur;draw()};
-  $('#no',m).onclick=()=>{Snd.err();closeModal();cur=1-cur;draw()}};draw()}
+ const NZ=s=>String(s).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/[\s.،,:؟?!ـ]+/g,'').toLowerCase();
+ const follow=()=>{if(typeof LIVE!=='undefined'&&LIVE.on){LIVE.follow=false;LIVE.setActive(p=>p.team===T[cur])}};
+ const qhtml=()=>{if(!Q)return'';const ans=xoClean(Q.q.a);return`<div class="xo-q card"><h3>سؤال لـ <b class="${M[cur]}">${esc(ss.teams[T[cur]].name)} (${cur?'◯':'✕'})</b></h3><div class="big-q sm">${esc(Q.q.q)}</div>
+  ${Q.res?`<div class="xo-res ${Q.res}">${Q.res==='ok'?'✅ إجابة صحيحة!':'❌ إجابة غلط'}${Q.res==='no'||Q.show?` — الإجابة: <b>${esc(fmt(Q.q.a))}</b>`:''}</div>`:''}
+  ${Q.res?'':`<div class="math-ans"><input class="inp" id="xIn" placeholder="✍️ اكتبوا الإجابة…" autocomplete="off" value="${esc(Q.typed||'')}"><button class="btn" id="xChk">✔ تحقق</button></div>
+  <div class="row center"><button class="btn ghost sm" id="optB">🔢 ${Q.opts?'إخفاء الخيارات':'عرض الخيارات'}</button><button class="btn ghost sm" id="xShow">👁️ إظهار الإجابة</button></div>
+  ${Q.opts?`<div class="xo-opts">${Q.opts.map(o=>`<button data-o="${esc(o)}">${esc(fmt(o))}</button>`).join('')}</div>`:''}
+  ${Q.show?`<div class="answer">${esc(fmt(Q.q.a))}</div>`:''}
+  <div class="row center"><button class="btn olive" id="ok">✓ صح — ضع ${cur?'◯':'✕'}</button><button class="btn red" id="no">✗ غلط — ينتقل الدور</button></div>`}</div>`};
+ const draw=()=>{el.innerHTML=`<div class="xo-legend"><span class="X">✕ ${esc(ss.teams[T[0]].name)}</span><span class="O">◯ ${esc(ss.teams[T[1]].name)}</span></div><div class="turnline">${over?'انتهت اللعبة':`الدور على: <b class="${M[cur]}">${esc(ss.teams[T[cur]].name)} (${cur?'◯':'✕'})</b>${Q?'':' — اختاروا خانة'}`}</div><div class="xo ${Q?'busy':''}">${b.map((v,i)=>`<button data-c="${i}" class="${v||''} ${winLine&&winLine.includes(i)?'win':''} ${Q&&Q.cell===i?'pend':''}">${v==='X'?'✕':v==='O'?'◯':Q&&Q.cell===i?'؟':''}</button>`).join('')}</div>${qhtml()}<div class="row center"><button class="btn ghost" id="xr">🔄 لوحة جديدة</button></div>`;
+  $$('.xo button',el).forEach(btn=>btn.onclick=()=>ask(+btn.dataset.c));$('#xr',el).onclick=()=>{b=Array(9).fill(null);cur=0;over=false;winLine=null;Q=null;draw();follow()};
+  if(!Q||Q.res)return;const inp=$('#xIn',el);inp.oninput=()=>Q.typed=inp.value;
+  const chk=()=>{const v=NZ(inp.value);if(!v)return Snd.err();judge(v===NZ(xoClean(Q.q.a))||v===NZ(Q.q.a))};$('#xChk',el).onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()};
+  $('#optB',el).onclick=()=>{Snd.click();Q.opts=Q.opts?null:xoOptions(Q.q,all,qi);draw()};
+  $('#xShow',el).onclick=()=>{Snd.click();Q.show=!Q.show;draw()};
+  $$('[data-o]',el).forEach(ob=>ob.onclick=()=>judge(ob.dataset.o===xoClean(Q.q.a)));
+  $('#ok',el).onclick=()=>place();$('#no',el).onclick=()=>pass()};
+ const judge=good=>{if(!Q||Q.res)return;Q.res=good?'ok':'no';good?Snd.win():Snd.err();draw();setTimeout(()=>good?place():pass(),1600)};
+ const place=()=>{if(!Q)return;const i=Q.cell;Q=null;b[i]=M[cur];const w=LINES.find(l=>l.every(k=>b[k]===M[cur]));if(w){winLine=w;over=true;draw();addScore(T[cur],1);toast('🏆 فاز '+ss.teams[T[cur]].name+' بالجولة!');confetti(1500);return}if(b.every(Boolean)){over=true;toast('🤝 تعادل!');draw();return}Snd.click();cur=1-cur;draw();follow()};
+ const pass=()=>{if(!Q)return;Q=null;Snd.err();cur=1-cur;draw();follow()};
+ const ask=i=>{if(over||b[i]||Q)return;Snd.click();Q={q:all[qi%all.length],cell:i};qi++;draw()};draw();setTimeout(follow,50)}
 function rWrong(el,it){el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة بسرعة.</p><div class="row center"><button class="btn red" id="oops">😅 قال الإجابة الصحيحة! (−${fmt(1)})</button><button class="btn olive" id="nice">😂 إجابة خاطئة ذكية (+${fmt(1)})</button></div>${revealBtn('🔒 إظهار الإجابة الصحيحة (الممنوعة)',`<div class="answer">${esc(fmt(it.a))}</div>`)}`;
  $('#oops',el).onclick=()=>{addScore(S.session.turn,-1);shakeEl(el)};$('#nice',el).onclick=()=>addScore(S.session.turn,1)}
 function rScramble(el,it){const chars=[...it.w];let order=chars.map((_,i)=>i);let g=0;do{order=shuf(order);g++}while(chars.length>1&&g<20&&order.map(i=>chars[i]).join('')===it.w);let picked=[];
@@ -2145,7 +2165,7 @@ async function playerNet(code,pid,onMsg,onStatus){
  return{send:m=>{if(conn&&conn.open){try{conn.send({pid,m});return true}catch(e){}}return false}}}
 
 /* ---------- المتحكم (التابلت) ---------- */
-const LKEY='lammaWanasa.live';const HOST_ONLY=/إظهار|كشف|تحقق|افتح الخزانة|تلميح|\(\+|\(−|\+1|خمّنوا|وصلت|صمد|زلّة|جديدة|إضافية|التالي|قال الإجابة|خاطئة ذكية|👁️/;
+const LKEY='lammaWanasa.live';const HOST_ONLY=/إظهار|كشف|تحقق|الخيارات|ضع ✕|ضع ◯|ينتقل الدور|افتح الخزانة|تلميح|\(\+|\(−|\+1|خمّنوا|وصلت|صمد|زلّة|جديدة|إضافية|التالي|قال الإجابة|خاطئة ذكية|👁️/;
 const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],answers:{},revealed:false,net:null,status:'',lastKey:'',panel:false,flashed:0,awarded:{},blocked:{},q:null,obs:null,follow:false,ch:null,
  load(){try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&d.code){Object.assign(this,{code:d.code,players:d.players||{},mode:d.mode||'buzz'});for(const p of Object.values(this.players))p.online=false;return true}}catch(e){}return false},
  save(){try{localStorage.setItem(LKEY,JSON.stringify({code:this.code,players:this.players,mode:this.mode}))}catch(e){}},
