@@ -424,6 +424,7 @@ body.player-mode .nav,body.player-mode .top .tools,body.player-mode #liveChip{di
 @media (max-width:700px){.live-strip .lab{display:none}}
 .ls-ans:empty{display:none}.ls-ans{display:flex;flex-wrap:wrap;gap:.35rem;width:100%}.ans-chip{border:2px solid var(--tc);background:#fff;border-radius:12px;padding:.3rem .7rem;font:inherit;font-weight:800;color:var(--wine);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3;animation:fadein .3s}.ans-chip small{font-size:.7rem;color:var(--tc)}.ans-chip.good{background:#e3f5e8}.ans-chip.bad{background:#fde8ea;opacity:.75}.ans-chip.won{background:#3aa55d;color:#fff}.ans-chip.won small{color:#fff}
 .see-ans{text-align:center}.see-ans h3{color:var(--wine);font-size:1.6rem;margin:.2rem 0}.see-ans small{color:var(--muted);font-weight:800}.see-a{font-size:2rem;font-weight:900;color:var(--wine3);background:#fff8ea;border-radius:16px;padding:1rem;margin:.6rem 0;word-break:break-word}.bad-t{color:#c8323f;font-weight:800}
+.math-ans{display:flex;gap:.5rem;max-width:26rem;margin:.8rem auto .3rem}.math-ans .inp{flex:1;font-size:1.3rem;text-align:center;font-weight:800}.math-ans .inp.good{border-color:#3aa55d;background:#e3f5e8}
 </style>
 </head>
 <body>
@@ -1932,8 +1933,13 @@ function rExtract(el,it){const cols=it.l.length>12?4:3;const found=[];const gs=n
   if(![...lnorm(w.replace(/\s/g,''))].every(c=>gs.has(c))){Snd.err();toast('❌ في الكلمة حرف غير موجود في الشبكة');return}
   if(found.some(f=>normW(f.w)===normW(w))){toast('هذه الكلمة مضافة مسبقاً');return}
   const ok=it.a.some(a=>normW(a)===normW(w));found.push({w,ok});ok?Snd.win():Snd.click();if(!ok)toast('كلمة غير موجودة في القائمة — يمكنكم قبولها يدوياً');inp.value='';draw()};draw()}
-function rMath(el,it){if(it.html)el.innerHTML=`<div class="math">${it.html()}</div>${revealBtn('🧮 إظهار الحل والشرح',`<div class="answer">${it.ans()}</div><p class="ex">${esc(it.ex())}</p>`)}`;
- else el.innerHTML=`<div class="math"><div class="wp">${esc(fmt(it.q))}</div></div>${revealBtn('🧮 إظهار الحل والشرح',`<div class="answer">${esc(fmt(it.a))}</div>${it.ex?`<p class="ex">${esc(fmt(it.ex))}</p>`:''}`)}`}
+function rMath(el,it){const box=`<div class="math-ans"><input class="inp" id="mIn" inputmode="decimal" placeholder="✍️ اكتبوا الإجابة هنا…" autocomplete="off"><button class="btn" id="mChk">✔ تحقق</button></div><div id="mRes" class="note" style="text-align:center;min-height:1.4em"></div>`;
+ if(it.html)el.innerHTML=`<div class="math">${it.html()}</div>${box}${revealBtn('🧮 إظهار الحل والشرح',`<div class="answer">${it.ans()}</div><p class="ex">${esc(it.ex())}</p>`)}`;
+ else el.innerHTML=`<div class="math"><div class="wp">${esc(fmt(it.q))}</div></div>${box}${revealBtn('🧮 إظهار الحل والشرح',`<div class="answer">${esc(fmt(it.a))}</div>${it.ex?`<p class="ex">${esc(fmt(it.ex))}</p>`:''}`)}`;
+ const N=s=>{const d=document.createElement('div');d.innerHTML=String(s);return(d.textContent||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/[\s.،,:=؟?!]+/g,' ').trim()};
+ const ans=N(it.html?it.ans():it.a);const nums=s=>(s.match(/-?\d+(?:\.\d+)?/g)||[]);
+ const chk=()=>{const v=N($('#mIn',el).value);if(!v){Snd.err();return}const an=nums(ans),vn=nums(v);const ok=an.length?an[an.length-1]===vn[vn.length-1]:v===ans||ans.includes(v);const r=$('#mRes',el);r.innerHTML=ok?'<b class="ok-t" style="font-size:1.2rem">✅ إجابة صحيحة!</b>':'<b class="bad-t" style="font-size:1.2rem">❌ إجابة غلط، حاولوا مرة ثانية</b>';ok?Snd.win():Snd.err();$('#mIn',el).classList.toggle('good',ok)};
+ $('#mChk',el).onclick=chk;$('#mIn',el).onkeydown=e=>{if(e.key==='Enter')chk()}}
 
 /* ======================= الجلسة والنقاط ======================= */
 function nextIdx(id){const n=items(id).length;if(!n)return 0;const used=S.used[id]||(S.used[id]=[]);if(used.length>=n)used.length=0;const free=[];for(let i=0;i<n;i++)if(!used.includes(i))free.push(i);const idx=free[Math.floor(Math.random()*free.length)];used.push(idx);save();return idx}
