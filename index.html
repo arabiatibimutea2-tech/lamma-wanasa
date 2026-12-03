@@ -2231,7 +2231,7 @@ async function playerNet(code,pid,onMsg,onStatus){
  if(NET.test){const bc=new BroadcastChannel('lw-'+code);bc.onmessage=e=>{const d=e.data;if(d.to===pid||d.to==='*')onMsg(d.m)};setTimeout(()=>onStatus('ok'),50);return{send:m=>{bc.postMessage({to:'h',pid,m});return true}}}
  onStatus('lib');try{await NET.loadPeer()}catch(e){onStatus('fail','lib');throw e}let peer=null,conn=null,tmr;
  const retry=(ms=2500)=>{clearTimeout(tmr);tmr=setTimeout(connect,ms)};
- const connect=()=>{if(conn&&(conn.open||(Date.now()-conn._t<9000)))return;
+ const connect=()=>{if(window.__plEnd)return;if(conn&&(conn.open||(Date.now()-conn._t<9000)))return;
   if(!peer||peer.destroyed){peer=new Peer(undefined,PEER_CFG);onStatus('srv');peer.on('error',e=>{onStatus('re',e.type);if(!['peer-unavailable'].includes(e.type)){try{peer.destroy()}catch(_){}}retry()});peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}})}
   const link=()=>{onStatus('link');conn=peer.connect(PID_PREFIX+code,{reliable:true});conn._t=Date.now();conn.on('open',()=>onStatus('ok'));conn.on('data',onMsg);conn.on('close',()=>{onStatus('re');retry(1500)});conn.on('error',()=>retry())};
   if(peer.open)link();else peer.once('open',link)};
@@ -2248,7 +2248,7 @@ const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],a
  async start(resume){if(this.on)return;setTimeout(()=>this.watch(),500);if(!resume||!this.load()){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';this.code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');this.players={};this.mode='fast'}
   this.on=true;this.status='connecting';this.newRound(false);this.save();this.ui();
   try{this.net=await hostNet(this.code,(pid,m)=>this.msg(pid,m),(s,why)=>{this.status=s;if(s==='ok'&&this.net)this.net.send('*',{t:'who'});this.ui()})}catch(e){this.on=false;this.status='';toast('⚠️ تعذّر الربط — تأكد من اتصال الإنترنت');this.ui();return}},
- stop(){if(this.net)this.net.close();this.net=null;this.on=false;try{localStorage.removeItem(LKEY)}catch(e){}this.ui()},
+ stop(){if(this.net){const n=this.net;try{n.send('*',{t:'end'})}catch(e){}setTimeout(()=>{try{n.close()}catch(e){}},700)}this.net=null;this.on=false;try{localStorage.removeItem(LKEY)}catch(e){}this.ui()},
  msg(pid,m){const p=this.players[pid];
   if(m.t==='hello'){const tm=this.teams();this.players[pid]={name:String(m.name||'لاعب').slice(0,24),team:(m.team!=null&&m.team<tm.length)?m.team:(p?p.team:null),active:p?p.active:true,online:true};this.save();this.push(pid);this.sendGame(pid);this.ui();if(!p)toast('📱 انضم: '+this.players[pid].name);return}
   if(!p)return;
@@ -2340,7 +2340,7 @@ const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],a
   $$('[data-only]',el).forEach(b=>b.onclick=()=>{const v=b.dataset.only;if(v==='none'){this.follow=false;this.setActive(()=>false)}else this.onlyTeam(v==='all'?null:+v)});
   $$('[data-act]',el).forEach(c=>c.onchange=()=>{this.players[c.dataset.act].active=c.checked;this.save();this.push(c.dataset.act);this.ui()});
   $$('[data-team]',el).forEach(b=>b.onclick=()=>{const p=this.players[b.dataset.team];p.team=p.team==null?0:(p.team+1)%tm.length;this.save();this.push(b.dataset.team);this.ui()});
-  $$('[data-kick]',el).forEach(b=>b.onclick=()=>{delete this.players[b.dataset.kick];this.order=this.order.filter(x=>x!==b.dataset.kick);this.save();this.ui()});
+  $$('[data-kick]',el).forEach(b=>b.onclick=()=>{try{this.net&&this.net.send(b.dataset.kick,{t:'end'})}catch(e){}delete this.players[b.dataset.kick];this.order=this.order.filter(x=>x!==b.dataset.kick);this.save();this.ui()});
   $('#lpStop',el).onclick=async()=>{this.panel=false;closeModal();if(await confirmBox('إنهاء ربط الأجهزة؟ سيحتاج اللاعبون للانضمام من جديد.'))this.stop();else this.openPanel()};
   $$('[data-close]',el).forEach(b=>b.onclick=()=>{this.panel=false;closeModal()})}};
 {const _f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(){if(LIVE.noFocus&&Date.now()<LIVE.noFocus&&this.closest&&this.closest('#area'))return;return _f.apply(this,arguments)}}
@@ -2361,14 +2361,15 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  hello(){this.net&&this.net.send({t:'hello',name:this.name,team:this.team})},
  async connect(){this.render();if(this.net)return;try{this.net=await playerNet(this.code,this.pid,m=>this.onMsg(m),(s,d)=>{this.status=s;this.detail=d||'';if(s==='ok')this.hello();this.render()})}catch(e){this.status='fail';this.render()}
   clearInterval(this.hv);this.hv=setInterval(()=>{if(!this.st&&this.status==='ok')this.hello()},3000)},
- onMsg(m){if(m.t==='who')return this.hello();
+ endNow(){window.__plEnd=true;this.ended=true;clearInterval(this.hv);try{const d=JSON.parse(PST.getItem(PKEY)||'{}');d.code='';d.team=null;PST.setItem(PKEY,JSON.stringify(d))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}$('#app').innerHTML='<div class="pl"><div class="card orn pl-card" style="text-align:center"><h2 class="ttl">انتهت الجلسة 👋</h2><p class="note">أُنهي الربط من جهاز المتحكم. شكراً للمشاركة!</p></div></div>'},
+ onMsg(m){if(this.ended)return;if(m.t==='end')return this.endNow();if(m.t==='who')return this.hello();
   if(m.t==='toast'){toast(m.v);return}
   if(m.t==='tm'){const t=$('#plTimer');if(t)t.textContent=m.v;return}
   if(m.t==='gm'){this.q=m.q;return this.renderGame()}
   if(m.t==='st'){const prev=this.st;this.st=m;if(m.team!=null&&m.team!==this.team){this.team=m.team;this.keep()}if(prev&&prev.round!==m.round){this.draft='';navigator.vibrate&&navigator.vibrate(60)}this.render()}},
  send(m){if(!this.net||!this.net.send(m)){toast('⚠️ غير متصل… جاري إعادة الاتصال');return false}return true},
  full(html){this.sk=false;$('#app').innerHTML=`<div class="pl"><div class="card pl-card">${html}</div></div>`},
- render(){const s=this.st;
+ render(){if(this.ended)return;const s=this.st;
   if(this.status==='fail')return this.full(`<h2>⚠️ تعذّر الاتصال</h2><p class="note">تأكد من اتصال الإنترنت ثم أعد المحاولة.</p><button class="btn" onclick="location.reload()">🔄 إعادة المحاولة</button>`);
   if(!s){const D={lib:'جاري تحميل مكتبة الاتصال…',srv:'جاري الاتصال بخادم الربط…',link:'جاري الوصول لجهاز المتحكم…',ok:'تم الوصول، بانتظار رد المتحكم…',re:'إعادة المحاولة…'}[this.status]||'';
    const E={'peer-unavailable':'لم يُعثر على المتحكم بهذا الرمز. تأكد أن شاشة المتحكم مفتوحة على اللعبة وأن الربط شغّال هناك.','network':'تعذّر الوصول لخادم الربط. تأكد من اتصال الإنترنت.','server-error':'خادم الربط لا يستجيب الآن.','socket-error':'انقطع الاتصال بخادم الربط.','socket-closed':'انقطع الاتصال بخادم الربط.','webrtc':'الشبكة تمنع الاتصال المباشر بين الجهازين.','browser-incompatible':'المتصفح لا يدعم هذا النوع من الاتصال.','lib':'تعذّر تحميل مكتبة الاتصال. تأكد من الإنترنت.'}[this.detail]||(this.detail?'خطأ: '+esc(this.detail):'');
