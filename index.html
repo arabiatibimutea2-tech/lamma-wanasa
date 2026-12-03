@@ -426,6 +426,10 @@ body.player-mode .nav,body.player-mode .top .tools,body.player-mode #liveChip{di
 .see-ans{text-align:center}.see-ans h3{color:var(--wine);font-size:1.6rem;margin:.2rem 0}.see-ans small{color:var(--muted);font-weight:800}.see-a{font-size:2rem;font-weight:900;color:var(--wine3);background:#fff8ea;border-radius:16px;padding:1rem;margin:.6rem 0;word-break:break-word}.bad-t{color:#c8323f;font-weight:800}
 .math-ans{display:flex;gap:.5rem;max-width:26rem;margin:.8rem auto .3rem}.math-ans .inp{flex:1;font-size:1.3rem;text-align:center;font-weight:800}.math-ans .inp.good{border-color:#3aa55d;background:#e3f5e8}
 .xo-q{margin:.8rem auto;max-width:34rem;text-align:center;padding:.8rem}.xo-q h3{margin:.1rem 0 .4rem;color:var(--wine);font-size:1.05rem}.xo-q .X{color:#c8323f}.xo-q .O{color:#3b6bd1}.xo .pend{background:#fff3c4!important;color:#b07d10;font-size:2rem}.xo.busy button:not(.pend){opacity:.75}.xo-res{font-size:1.3rem;font-weight:900;margin:.5rem 0}.xo-res.ok{color:#2f8a4c}.xo-res.no{color:#c8323f}
+.gtitle{display:flex;gap:.8rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:.5rem;font-weight:800;color:var(--wine);font-size:1.15rem}.gtitle small{font-weight:600;opacity:.8;font-size:.9rem}.gtitle .gturn{color:#7a5a12;opacity:1}.live-tb{display:inline-flex;align-items:center;gap:.35rem}.live-tb .seg button{padding:.35rem .6rem;font-size:1.1rem}
+body:not(.player-mode) #tgp{display:none!important}body.player-mode #tg{display:none!important}
+body.live-host:not(.player-mode) #tg{display:none!important}
+body.live-host:not(.player-mode) #area .secret{font-size:0;filter:none;user-select:none}body.live-host:not(.player-mode) #area .secret::after{content:"🔒 الكلمة تظهر على هاتف اللاعب فقط";font-size:1.5rem}
 </style>
 </head>
 <body>
@@ -1653,7 +1657,7 @@ const Timer={total:60,left:60,iv:null,running:false,
  toggle(){this.running?this.stop():this.start()},
  reset(){this.stop();this.left=this.total;$('#timerBox')?.classList.remove('done');this.draw()},
  add(s){this.left+=s;this.total=Math.max(this.total,this.left);this.draw()},
- draw(){const b=$('#timerBox');if(!b)return;const m=Math.floor(this.left/60),s=this.left%60;$('#tText').textContent=fmt(m)+':'+fmt(String(s).padStart(2,'0'));const c=2*Math.PI*54;const p=this.total?this.left/this.total:0;const ring=$('#tRing');ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-p);b.classList.toggle('warn',this.left<=5&&this.left>0);$('#tPlay').innerHTML=this.running?'⏸<span class="lab"> إيقاف</span>':'▶<span class="lab"> تشغيل</span>'}};
+ draw(){const b=$('#timerBox');if(!b)return;const m=Math.floor(this.left/60),s=this.left%60;$('#tText').textContent=fmt(m)+':'+fmt(String(s).padStart(2,'0'));const c=2*Math.PI*54;const p=this.total?this.left/this.total:0;const ring=$('#tRing');ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c*(1-p);b.classList.toggle('warn',this.left<=5&&this.left>0);$('#tPlay').innerHTML=this.running?'⏸':'▶'}};
 
 /* ======================= المولّدات ======================= */
 function genStory(){const A=SPL(D.storyA),B=SPL(D.storyB),C=SPL(D.storyC);const r=rng(333);const seen=new Set(),out=[];while(out.length<100){const t=[pick(r,A),pick(r,B),pick(r,C)];const k=t.join('|');if(!seen.has(k)){seen.add(k);out.push({w:t})}}return out}
@@ -1829,7 +1833,7 @@ function ansBox(el,answers,ph='✍️ اكتبوا الإجابة هنا…',onO
  $('#aChk',el).onclick=()=>chk();$('#aIn',el).onkeydown=e=>{if(e.key==='Enter')chk()};if(onOk)$('#aIn',el).addEventListener('input',()=>chk(true))}
 function rProverb(el,it){el.innerHTML=`<div class="big-q">${esc(it.a)} <span class="blank">…؟</span></div>${revealBtn('📜 إظهار تكملة المثل',`<div class="answer">${esc(it.a)} <span style="color:var(--wine)">${esc(it.b)}</span></div>`)}`;ansBox(el,[it.b],'✍️ اكتبوا تكملة المثل…',()=>{const ss=S.session;if(ss){addScore(ss.turn,1);toast('🎉 صح! +'+fmt(1)+' لـ '+ss.teams[ss.turn].name)}})}
 function rStory(el,it){el.innerHTML=`<p class="note center">ألّفوا حكاية قصيرة تجمع الكلمات الثلاث:</p><div class="chips">${it.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`}
-function rSecret(el,it){el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it.c)}</div><div class="secret hide" id="sw">${esc(it.w)}</div><div class="row center"><button class="btn gold xl" id="tg">👁️ إظهار الكلمة</button></div><p class="note center">يرى الكلمة لاعب واحد فقط، ثم يخفيها ويوصلها لفريقه بالشرح أو التمثيل دون أن ينطقها.</p><div class="row center"><button class="btn olive" id="got">✓ وصلت الرسالة (+${fmt(1)})</button></div>`;
+function rSecret(el,it){el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it.c)}</div><div class="secret hide" id="sw">${esc(it.w)}</div><div class="row center"><button class="btn gold xl" id="tg">👁️ إظهار الكلمة</button><button class="btn gold xl" id="tgp" data-ph data-local type="button">👁️ إظهار الكلمة</button></div><p class="note center">يرى الكلمة لاعب واحد فقط، ثم يخفيها ويوصلها لفريقه بالشرح أو التمثيل دون أن ينطقها. عند ربط الأجهزة تظهر الكلمة على هاتف اللاعب فقط وليس على الشاشة الكبيرة.</p><div class="row center"><button class="btn olive" id="got">✓ وصلت الرسالة (+${fmt(1)})</button></div>`;
  $('#tg',el).onclick=()=>{const sw=$('#sw',el);sw.classList.toggle('hide');$('#tg',el).textContent=sw.classList.contains('hide')?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة';Snd.click()};
  $('#got',el).onclick=()=>addScore(S.session.turn,1)}
 function rSyn(el,it){const ss=S.session;const team=ss?ss.turn:null;const syn=String(it.s).split(/[،,]/).map(x=>x.trim()).filter(Boolean);const found=new Set();let ended=false;
@@ -2067,10 +2071,9 @@ function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mi
 function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أولاً من الصفحة الرئيسية');return go('home')}
  if(!ss.cur||!G[ss.cur.game])newRound(false);const g=G[ss.cur.game];const its=items(g.id);if(ss.cur.idx>=its.length)ss.cur.idx=0;const it=its[ss.cur.idx];const tok=++renderToken;
  $('#app').innerHTML=`<div class="teams" id="teams"></div>
- <div class="card toolbar"><div class="timer" id="timerBox"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tRing"/></svg><div class="ttext" id="tText"></div></div><button class="btn sm" id="tPlay">▶<span class="lab"> تشغيل</span></button><button class="btn ghost sm" id="tReset" title="إعادة المؤقت">↺</button><button class="btn ghost sm mob-hide" id="tAdd" title="إضافة ١٥ ثانية">+${fmt(15)}</button></div>
- <i class="sep"></i><div class="tinfo"><b>${g.icon} ${g.name}</b><small>ج${fmt(ss.round)} · ب${fmt(ss.cur.idx+1)}/${fmt(its.length)}${it&&it.custom?' · مضاف':''}</small><small class="turn">الدور: ${esc(ss.teams[ss.turn].name)}</small></div>
+ <div class="card toolbar"><div class="timer" id="timerBox"><div class="ring-wrap"><svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tRing"/></svg><div class="ttext" id="tText"></div></div><button class="btn sm" id="tPlay" title="تشغيل / إيقاف">▶</button><button class="btn ghost sm" id="tReset" title="إعادة المؤقت">↺</button><button class="btn ghost sm mob-hide" id="tAdd" title="إضافة ١٥ ثانية">+${fmt(15)}</button></div>
  <button class="btn ghost sm mob-only" id="moreB" title="المزيد">⋯</button><i class="sep"></i><button class="btn ghost sm mob-hide" id="rulesB" title="طريقة اللعب">📘<span class="lab"> طريقة اللعب</span></button><button class="btn gold sm" id="swap" title="تبديل البطاقة">🔀<span class="lab"> تبديل</span></button><button class="btn sm" id="next" title="الجولة التالية">⏭️<span class="lab"> التالية</span></button><button class="btn ghost sm mob-hide" id="jumpB" title="لعبة أخرى">🎯<span class="lab"> لعبة أخرى</span></button><button class="btn ghost sm mob-hide" id="finish" title="تتويج">🏆<span class="lab"> تتويج</span></button></div>
- <section class="card stage"><div id="imgAlert"></div><div id="area" class="area"></div></section>`;
+ <section class="card stage"><div class="gtitle"><b>${g.icon} ${g.name}</b><small>ج${fmt(ss.round)} · ب${fmt(ss.cur.idx+1)}/${fmt(its.length)}${it&&it.custom?' · مضاف':''}</small><small class="gturn">الدور: ${esc(ss.teams[ss.turn].name)}</small></div><div id="imgAlert"></div><div id="area" class="area"></div></section>`;
  renderTeams();Timer.set(g.timed?(S.settings.times[g.id]||60):S.settings.optTime);
  $('#tPlay').onclick=()=>{Snd.click();Timer.toggle()};$('#tReset').onclick=()=>{Snd.click();Timer.reset()};$('#tAdd').onclick=()=>{Snd.click();Timer.add(15)};
  $('#swap').onclick=()=>{Snd.click();ss.cur.idx=nextIdx(ss.cur.game);save();renderPlay()};
@@ -2230,12 +2233,12 @@ async function playerNet(code,pid,onMsg,onStatus){
 
 /* ---------- المتحكم (التابلت) ---------- */
 const LKEY='lammaWanasa.live';const HOST_ONLY=/إظهار|كشف|تحقق|الخيارات|ضع ✕|ضع ◯|ينتقل الدور|افتح الخزانة|تلميح|\(\+|\(−|\+1|خمّنوا|وصلت|صمد|زلّة|جديدة|إضافية|التالي|قال الإجابة|خاطئة ذكية|👁️/;
-const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],answers:{},revealed:false,net:null,status:'',lastKey:'',panel:false,flashed:0,awarded:{},blocked:{},q:null,obs:null,follow:false,ch:null,
- load(){try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&d.code){Object.assign(this,{code:d.code,players:d.players||{},mode:d.mode||'buzz'});for(const p of Object.values(this.players))p.online=false;return true}}catch(e){}return false},
+const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],answers:{},revealed:false,net:null,status:'',lastKey:'',panel:false,flashed:0,awarded:{},blocked:{},q:null,obs:null,follow:false,ch:null,
+ load(){try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&d.code){Object.assign(this,{code:d.code,players:d.players||{},mode:d.mode==='play'?'play':'fast'});for(const p of Object.values(this.players))p.online=false;return true}}catch(e){}return false},
  save(){try{localStorage.setItem(LKEY,JSON.stringify({code:this.code,players:this.players,mode:this.mode}))}catch(e){}},
  teams(){return S.session?S.session.teams.map(t=>t.name):['الفريق الأول','الفريق الثاني']},
  joinURL(){return location.origin+location.pathname+'?join='+this.code+(NET.test?'&net=bc':'')},
- async start(resume){if(this.on)return;setTimeout(()=>this.watch(),500);if(!resume||!this.load()){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';this.code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');this.players={};this.mode='buzz'}
+ async start(resume){if(this.on)return;setTimeout(()=>this.watch(),500);if(!resume||!this.load()){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';this.code=Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join('');this.players={};this.mode='fast'}
   this.on=true;this.status='connecting';this.newRound(false);this.save();this.ui();
   try{this.net=await hostNet(this.code,(pid,m)=>this.msg(pid,m),(s,why)=>{this.status=s;if(s==='ok'&&this.net)this.net.send('*',{t:'who'});this.ui()})}catch(e){this.on=false;this.status='';toast('⚠️ تعذّر الربط — تأكد من اتصال الإنترنت');this.ui();return}},
  stop(){if(this.net)this.net.close();this.net=null;this.on=false;try{localStorage.removeItem(LKEY)}catch(e){}this.ui()},
@@ -2257,26 +2260,20 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   const m=modal(`<div class="see-ans"><small>${esc(tn)}</small><h3>📨 ${esc(p.name)}</h3><div class="see-a">${esc(a)}</div>${ok===null?'':`<div class="${ok?'ok-t':'bad-t'}" style="font-size:1.2rem">${ok?'✅ إجابة صحيحة':'❌ إجابة غلط — الصحيحة: '+esc(this.ch.ans)}</div>`}<div class="row center">${this.awarded[pid]?'<span class="ok-t">✓ أخذ النقطة</span>':`<button class="btn olive" id="saOk">✓ صح +1</button>`}<button class="btn ghost" id="saNo">✗ غلط</button><button class="btn ghost sm" data-close>إغلاق</button></div></div>`);
   if($('#saOk',m))$('#saOk',m).onclick=()=>{closeModal();this.award(pid)};$('#saNo',m).onclick=()=>{closeModal();Snd.err();this.blocked[pid]=1;this.push(pid);this.ui()}},
  reveal(){this.revealed=true;this.open=false;if(this.mode==='choice'&&this.ch&&this.ch.ans){const w=this.order.find(pid=>this.answers[pid]===this.ch.ans);if(w)this.award(w);else Snd.err()}else Snd.win();this.pushAll();this.ui()},
- setMode(m){this.mode=m;this.save();this.newRound();this.sync(true)},
+ setMode(m){this.mode=m==='play'?'play':'fast';this.save();if(this.mode==='play'&&S.session)this.onlyTeam(S.session.turn);else this.onlyTeam(null);this.newRound();this.sync(true)},
  onlyTeam(i){this.follow=i!=null;this.setActive(p=>i==null?true:p.team===i)},
  setActive(fn){for(const[pid,p]of Object.entries(this.players))p.active=fn(p,pid);this.save();this.pushAll();this.ui()},
  award(pid,d=1){const p=this.players[pid];if(!p||p.team==null)return toast('اللاعب بدون فريق');if(!S.session)return toast('ابدأ جلسة لعب أولاً لاحتساب النقاط');if(this.awarded[pid])return;this.awarded[pid]=1;addScore(p.team,d);toast(`✓ +${fmt(d)} لـ ${S.session.teams[p.team].name}`);this.push(pid);this.ui()},
  flash(){const pid=this.order[0];const p=this.players[pid];if(!p)return;$('#liveFlash')?.remove();const tn=p.team!=null?this.teams()[p.team]:'';const d=document.createElement('div');d.id='liveFlash';d.className='live-flash';
   d.innerHTML=`<div class="lf-box"><div class="lf-bell">🔔</div><div class="lf-name">${esc(p.name)}</div><div class="lf-team">${esc(tn)}</div><div class="row center"><button class="btn olive" data-a="ok">✓ صح +1</button><button class="btn ghost" data-a="no">✗ غلط</button><button class="btn ghost sm" data-a="x">إغلاق</button></div></div>`;
   document.body.appendChild(d);d.onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='ok'){this.award(pid);d.remove()}else if(a==='no'){d.remove();Snd.err();this.blocked[pid]=1;this.order=this.order.filter(x=>x!==pid);this.pushAll();if(this.order.length)this.flash();this.ui()}else d.remove()}},
- strip(){const st=$('.stage');let el=$('#liveStrip');if(!this.on||screen!=='play'||!st){el?.remove();return}
-  if(!el){el=document.createElement('div');el.id='liveStrip';el.className='card live-strip';st.parentNode.insertBefore(el,st)}
-  const on=Object.values(this.players).filter(p=>p.online).length;const tm=this.teams();const act=Object.values(this.players).filter(p=>p.active).length;
-  const who=this.follow&&S.session?`👥 ${esc(tm[S.session.turn])} فقط`:act===Object.keys(this.players).length?'✅ الكل':`${fmt(act)} مفعّل`;
-  const noCh=this.mode==='choice'&&this.ch&&!this.ch.opts;
-  let res='';if(this.order.length&&this.mode==='buzz'){const f=this.players[this.order[0]];res=`🔔 ${esc(f?f.name:'')}${this.order.length>1?` +${fmt(this.order.length-1)}`:''}`}
-  const chips=(this.mode==='text'||this.mode==='choice')&&this.order.length?`<div class="ls-ans">${this.order.map(pid=>{const p=this.players[pid]||{name:'?'};const a=this.answers[pid];const ok=this.mode==='choice'&&this.ch&&this.ch.ans?a===this.ch.ans:null;return`<button class="ans-chip ${this.awarded[pid]?'won':''} ${this.revealed&&ok!==null?(ok?'good':'bad'):''}" data-see="${pid}" style="--tc:${TEAM_COLORS[p.team]||'#999'}">📨 ${esc(p.name)}<small>${esc(p.team!=null?tm[p.team]:'')}</small></button>`}).join('')}</div>`:'';
-  el.innerHTML=`<span class="ls-n">📱 ${fmt(on)}</span><div class="seg sm">${[['buzz','🔔','أسرع واحد'],['choice','🅰️','اختيارات'],['text','✍️','مكتوبة'],['play','🎮','لعب فقط']].map(([k,i,t])=>`<button class="${this.mode===k?'on':''}" data-lm="${k}" title="${t}">${i}<span class="lab"> ${t}</span></button>`).join('')}</div><button class="btn ghost sm" id="lsAll" title="تفعيل كل الأجهزة">${who}</button>${res?`<span class="ls-res">${res}</span>`:''}${(this.mode==='text'||this.mode==='choice')&&this.order.length&&!this.revealed?'<button class="btn gold sm" id="lsRev">👁️ كشف</button>':''}<button class="btn ghost sm" id="lsNew" title="سؤال جديد للجوالات">🔄</button><button class="btn ghost sm" id="lsPanel" title="لوحة الأجهزة">⚙️</button>${chips}${noCh?'<small class="note">لا توجد اختيارات لهذه اللعبة — الجوالات تعرض الجرس</small>':''}`;
-  $$('[data-lm]',el).forEach(b=>b.onclick=()=>{Snd.click();this.setMode(b.dataset.lm)});
-  $('#lsAll',el).onclick=()=>{Snd.click();this.onlyTeam(null)};$('#lsNew',el).onclick=()=>{Snd.click();this.newRound()};$('#lsPanel',el).onclick=()=>this.openPanel();
-  if($('#lsRev',el))$('#lsRev',el).onclick=()=>this.reveal();
-  $$('[data-see]',el).forEach(b=>b.onclick=()=>this.seeAns(b.dataset.see));
-  $$('#teams .team').forEach((t,i)=>{t.classList.toggle('live-on',this.follow&&S.session&&S.session.turn===i);let bd=$('.live-bd',t);if(!bd){bd=document.createElement('span');bd.className='live-bd';t.appendChild(bd)}const n=Object.values(this.players).filter(p=>p.team===i);bd.textContent=n.length?`📱 ${fmt(n.filter(p=>p.active).length)}/${fmt(n.length)}`:''})},
+ strip(){const tb=$('.toolbar');$('#liveStrip')?.remove();let el=$('#liveTb');if(screen!=='play'||!tb){el?.remove();return}
+  if(!el){el=document.createElement('span');el.id='liveTb';el.className='live-tb';tb.appendChild(el)}
+  const badges=()=>{$$('#teams .team').forEach((t,i)=>{t.classList.toggle('live-on',this.follow&&S.session&&S.session.turn===i);let bd=$('.live-bd',t);if(!bd){bd=document.createElement('span');bd.className='live-bd';t.appendChild(bd)}const n=Object.values(this.players).filter(p=>p.team===i);bd.textContent=n.length?`📱 ${fmt(n.filter(p=>p.active).length)}/${fmt(n.length)}`:''})};
+  if(!this.on){el.innerHTML='<button class="btn ghost sm" id="lsPanel" title="إضافة أجهزة اللاعبين">📱</button>';$('#lsPanel',el).onclick=async()=>{Snd.click();await this.start(true);if(this.on)this.openPanel()};return}
+  const on=Object.values(this.players).filter(p=>p.online).length;
+  el.innerHTML=`<button class="btn ghost sm" id="lsPanel" title="أجهزة اللاعبين">📱 ${fmt(on)}</button><div class="seg sm">${[['play','🎮','لعب فقط: أجهزة الفريق المحدد فقط'],['fast','⚡','أسرع واحد: كل الأجهزة مفتوحة']].map(([k,i,t])=>`<button class="${this.mode===k?'on':''}" data-lm="${k}" title="${t}">${i}</button>`).join('')}</div>`;
+  $$('[data-lm]',el).forEach(b=>b.onclick=()=>{Snd.click();this.setMode(b.dataset.lm)});$('#lsPanel',el).onclick=()=>{Snd.click();this.openPanel()};badges()},
  cardKey(){const ss=S.session;return ss&&ss.cur?`${ss.round}|${ss.cur.game}|${ss.cur.idx}`:''},
  snap(){const a=$('#area');if(!a||screen!=='play'||!S.session)return null;const c=a.cloneNode(true);const Ls=[...a.querySelectorAll('*')],Cs=[...c.querySelectorAll('*')];let pend=false;
   Ls.forEach((el,i)=>{const k=Cs[i];if(!k)return;for(const at of[...k.attributes])if(/^on/i.test(at.name))k.removeAttribute(at.name);
@@ -2299,6 +2296,7 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   const tt=$('#tText');if(tt){const to=new MutationObserver(()=>{if(this.net)for(const pid in this.players)this.net.send(pid,{t:'tm',v:tt.textContent})});to.observe(tt,{childList:true,characterData:true,subtree:true});this.obs2&&this.obs2.disconnect();this.obs2=to}
   setTimeout(()=>this.sync(true),250)},
  remote(pid,m){const p=this.players[pid];if(!p||!p.active||screen!=='play')return;this.noFocus=Date.now()+700;const ae=document.activeElement;setTimeout(()=>{const a2=$('#area'),f=document.activeElement;if(a2&&f&&f!==ae&&a2.contains(f))f.blur()},30);const a=$('#area');if(!a)return;const el=(m.path||[]).reduce((e,i)=>e&&e.children[i],a);if(!el||el===a)return;
+  if(this.mode==='fast'&&p.team!=null&&S.session&&S.session.turn!==p.team){S.session.turn=p.team;save();renderTeams();const gt=$('.gturn');if(gt)gt.textContent='الدور: '+S.session.teams[p.team].name}
   const btn=el.closest('button');if(btn&&!btn.hasAttribute('data-ph')&&HOST_ONLY.test(btn.innerText||''))return;if(btn&&btn.disabled)return;
   const r=el.getBoundingClientRect();const x=r.left+r.width*(m.fx??.5),y=r.top+r.height*(m.fy??.5);const o={bubbles:true,cancelable:true,clientX:x,clientY:y,view:window,pointerId:77,isPrimary:true,pointerType:'touch'};
   if(m.t==='tap'){(btn||el).dispatchEvent(new MouseEvent('click',o))}
@@ -2306,7 +2304,8 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   else if(m.t==='val'&&/^(INPUT|TEXTAREA)$/.test(el.tagName)){el.value=String(m.v??'').slice(0,200);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
   else if(m.t==='key'){el.dispatchEvent(new KeyboardEvent('keydown',{key:m.k,bubbles:true}));el.dispatchEvent(new KeyboardEvent('keyup',{key:m.k,bubbles:true}))}},
  afterPlay(){if(this.on&&this.follow&&S.session&&Object.values(this.players).some(p=>p.team!=null&&p.active!==(p.team===S.session.turn)))this.setActive(p=>p.team===S.session.turn);this.strip();this.watch();const k=this.cardKey();if(this.on&&k&&this.lastKey&&k!==this.lastKey)this.newRound();this.lastKey=k;this.ui()},
- ui(){let chip=$('#liveChip');if(!this.on){chip?.remove();if(this.panel)closeModal();return}
+ ui(){document.body.classList.toggle('live-host',!!this.on&&!document.body.classList.contains('player-mode'));let chip=$('#liveChip');if(!this.on){chip?.remove();if(this.panel)closeModal();this.strip();return}
+  if(screen==='play'){chip?.remove();this.strip();if(this.panel&&$('#livePanel'))this.renderPanel();return}
   if(!chip){chip=document.createElement('button');chip.id='liveChip';chip.className='live-chip';chip.onclick=()=>this.openPanel();document.body.appendChild(chip)}
   const on=Object.values(this.players).filter(p=>p.online).length;const first=this.order[0]&&this.players[this.order[0]];
   chip.innerHTML=`<i class="dot ${this.status==='ok'?'ok':'wait'}"></i>📱 ${fmt(on)}${this.mode==='buzz'&&first?` · 🔔 ${esc(first.name)}`:this.order.length?` · 📨 ${fmt(this.order.length)}`:''}`;
@@ -2318,18 +2317,12 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   const res=this.order.map((pid,i)=>{const p=this.players[pid]||{name:'?'};const tn=p.team!=null?tm[p.team]:'';const a=this.answers[pid];return`<div class="lp-res"><span class="rk">${fmt(i+1)}</span><b>${esc(p.name)}</b><small>${esc(tn)}</small>${this.mode==='text'||this.mode==='choice'?`<span class="ans">${this.revealed?esc(a)+(this.mode==='choice'&&this.ch?(a===this.ch.ans?' ✅':' ❌'):''):'••••'}</span>`:''}${this.awarded[pid]?'<span class="ok-t">✓</span>':`<button class="btn olive sm" data-award="${pid}">+1</button>`}</div>`}).join('')||`<p class="note">${this.mode==='buzz'?'بانتظار أول ضغطة…':'بانتظار الإجابات…'}</p>`;
   el.innerHTML=`<h3 style="color:var(--wine);margin:.2rem 0">📱 أجهزة اللاعبين ${stat}</h3>
   <div class="lp-join"><img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(this.joinURL())}" onerror="this.style.display='none'"><div><div class="lp-code">${this.code}</div><small>امسح الرمز بكاميرا الجوال، أو افتح اللعبة واختر «انضم من الجوال» واكتب الرمز.</small></div></div>
-  <div class="seg"><button class="${this.mode==='buzz'?'on':''}" data-mode="buzz">🔔 أسرع واحد</button><button class="${this.mode==='choice'?'on':''}" data-mode="choice">🅰️ اختيارات</button><button class="${this.mode==='text'?'on':''}" data-mode="text">✍️ إجابة مكتوبة</button><button class="${this.mode==='play'?'on':''}" data-mode="play">🎮 لعب فقط</button></div>
-  <div class="row center"><button class="btn" id="lpNew">🔄 سؤال جديد</button>${this.open?'<button class="btn ghost" id="lpLock">🔒 قفل الإجابات</button>':'<button class="btn ghost" id="lpLock">🔓 فتح الإجابات</button>'}${(this.mode==='text'||this.mode==='choice')&&this.order.length&&!this.revealed?'<button class="btn gold" id="lpReveal">👁️ كشف الإجابات</button>':''}</div>
-  <div class="lp-sec">${res}</div>
+  <div class="seg"><button class="${this.mode==='play'?'on':''}" data-mode="play">🎮 لعب فقط</button><button class="${this.mode==='fast'?'on':''}" data-mode="fast">⚡ أسرع واحد</button></div>
   <h4 class="lp-h">الأجهزة (${fmt(P.length)})</h4>
   <div class="row center wrap"><button class="btn ghost sm" data-only="all">✅ فعّل الكل</button><button class="btn ghost sm" data-only="none">⏸ أوقف الكل</button>${tm.map((n,i)=>`<button class="btn ghost sm" data-only="${i}">👥 ${esc(n)} فقط</button>`).join('')}</div>
   <div class="lp-list">${rows}</div>
   <div class="row center"><button class="btn ghost sm" data-close>إغلاق</button><button class="btn ghost sm" id="lpStop">⛔ إنهاء الربط</button></div>`;
   $$('[data-mode]',el).forEach(b=>b.onclick=()=>this.setMode(b.dataset.mode));
-  $('#lpNew',el).onclick=()=>{Snd.click();this.newRound()};
-  $('#lpLock',el).onclick=()=>{this.open=!this.open;this.pushAll();this.ui()};
-  if($('#lpReveal',el))$('#lpReveal',el).onclick=()=>this.reveal();
-  $$('[data-award]',el).forEach(b=>b.onclick=()=>this.award(b.dataset.award));
   $$('[data-only]',el).forEach(b=>b.onclick=()=>{const v=b.dataset.only;if(v==='none'){this.follow=false;this.setActive(()=>false)}else this.onlyTeam(v==='all'?null:+v)});
   $$('[data-act]',el).forEach(c=>c.onchange=()=>{this.players[c.dataset.act].active=c.checked;this.save();this.push(c.dataset.act);this.ui()});
   $$('[data-team]',el).forEach(b=>b.onclick=()=>{const p=this.players[b.dataset.team];p.team=p.team==null?0:(p.team+1)%tm.length;this.save();this.push(b.dataset.team);this.ui()});
@@ -2398,7 +2391,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
   const mr=$('#area');const path=el=>{const p=[];while(el&&el!==mr&&el.parentNode){p.unshift([...el.parentNode.children].indexOf(el));el=el.parentNode}return el===mr?p:null};
   const ok=()=>{if(!this.st||!this.st.active){toast('⏸️ جهازك متوقف الآن');return false}return true};
   const rel=(el,e)=>{const r=el.getBoundingClientRect();return{fx:r.width?(e.clientX-r.left)/r.width:.5,fy:r.height?(e.clientY-r.top)/r.height:.5}};
-  mr.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-ho]')||t.closest('img[data-cv]'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();if(!ok())return;const p=path(t);if(!p)return;this.send({t:'tap',path:p,...rel(t,e)});Snd.click()},true);
+  mr.addEventListener('click',e=>{const t=e.target;const lt=t.closest('[data-local]');if(lt){e.preventDefault();e.stopPropagation();const sw=mr.querySelector('.secret');if(sw){const h=sw.classList.toggle('hide');lt.textContent=h?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة'}return}if(t.closest('[data-ho]')||t.closest('img[data-cv]'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();if(!ok())return;const p=path(t);if(!p)return;this.send({t:'tap',path:p,...rel(t,e)});Snd.click()},true);
   let lastMove=0,cvPath=null;
   mr.addEventListener('pointerdown',e=>{const im=e.target.closest('img[data-cv]');if(!im)return;e.preventDefault();if(!ok())return;cvPath=path(im);try{im.setPointerCapture(e.pointerId)}catch(_){}this.send({t:'ptr',k:'d',path:cvPath,...rel(im,e)})});
   mr.addEventListener('pointermove',e=>{if(!cvPath)return;const im=e.target.closest('img[data-cv]');if(!im)return;e.preventDefault();const n=Date.now();if(n-lastMove<45)return;lastMove=n;this.send({t:'ptr',k:'m',path:cvPath,...rel(im,e)})});
