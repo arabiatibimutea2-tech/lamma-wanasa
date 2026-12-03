@@ -2192,10 +2192,11 @@ document.addEventListener('keydown',e=>{if(screen!=='play'||/INPUT|TEXTAREA|SELE
 const NET={test:new URLSearchParams(location.search).get('net')==='bc',
  async loadPeer(){if(window.Peer)return;for(const u of['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js']){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});if(window.Peer)return}catch(e){}}throw new Error('noPeer')}};
 const PID_PREFIX='lammawanasa-';
+const PEER_CFG={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]}};
 async function hostNet(code,onMsg,onStatus){
  if(NET.test){const bc=new BroadcastChannel('lw-'+code);bc.onmessage=e=>{const d=e.data;if(d.to==='h')onMsg(d.pid,d.m)};setTimeout(()=>onStatus('ok'),50);return{send:(pid,m)=>bc.postMessage({to:pid,m}),close:()=>bc.close()}}
  await NET.loadPeer();const conns=new Map();let peer,dead=false;
- const start=()=>{if(dead)return;peer=new Peer(PID_PREFIX+code);
+ const start=()=>{if(dead)return;peer=new Peer(PID_PREFIX+code,PEER_CFG);
   peer.on('open',()=>onStatus('ok'));
   peer.on('connection',c=>{c.on('data',d=>{if(d&&d.pid){conns.set(d.pid,c);onMsg(d.pid,d.m)}});c.on('close',()=>{for(const[k,v]of conns)if(v===c){conns.delete(k);onMsg(k,{t:'bye'})}})});
   peer.on('disconnected',()=>{onStatus('re');setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
@@ -2204,11 +2205,11 @@ async function hostNet(code,onMsg,onStatus){
  return{send:(pid,m)=>{const c=conns.get(pid);if(c&&c.open)try{c.send(m)}catch(e){}},close:()=>{dead=true;try{peer.destroy()}catch(e){}}}}
 async function playerNet(code,pid,onMsg,onStatus){
  if(NET.test){const bc=new BroadcastChannel('lw-'+code);bc.onmessage=e=>{const d=e.data;if(d.to===pid||d.to==='*')onMsg(d.m)};setTimeout(()=>onStatus('ok'),50);return{send:m=>{bc.postMessage({to:'h',pid,m});return true}}}
- await NET.loadPeer();let peer=null,conn=null,tmr;
+ onStatus('lib');try{await NET.loadPeer()}catch(e){onStatus('fail','lib');throw e}let peer=null,conn=null,tmr;
  const retry=(ms=2500)=>{clearTimeout(tmr);tmr=setTimeout(connect,ms)};
  const connect=()=>{if(conn&&(conn.open||(Date.now()-conn._t<9000)))return;
-  if(!peer||peer.destroyed){peer=new Peer();peer.on('error',e=>{onStatus('re',e.type);if(!['peer-unavailable'].includes(e.type)){try{peer.destroy()}catch(_){}}retry()});peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}})}
-  const link=()=>{conn=peer.connect(PID_PREFIX+code,{reliable:true});conn._t=Date.now();conn.on('open',()=>onStatus('ok'));conn.on('data',onMsg);conn.on('close',()=>{onStatus('re');retry(1500)});conn.on('error',()=>retry())};
+  if(!peer||peer.destroyed){peer=new Peer(undefined,PEER_CFG);onStatus('srv');peer.on('error',e=>{onStatus('re',e.type);if(!['peer-unavailable'].includes(e.type)){try{peer.destroy()}catch(_){}}retry()});peer.on('disconnected',()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}})}
+  const link=()=>{onStatus('link');conn=peer.connect(PID_PREFIX+code,{reliable:true});conn._t=Date.now();conn.on('open',()=>onStatus('ok'));conn.on('data',onMsg);conn.on('close',()=>{onStatus('re');retry(1500)});conn.on('error',()=>retry())};
   if(peer.open)link();else peer.once('open',link)};
  connect();setInterval(()=>{if(!conn||!conn.open)connect()},6000);
  return{send:m=>{if(conn&&conn.open){try{conn.send({pid,m});return true}catch(e){}}return false}}}
@@ -2337,7 +2338,8 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  askName(){$('#app').innerHTML=`<div class="pl"><div class="card orn pl-card"><h2 class="ttl">📱 الانضمام للمسابقة</h2><p class="note">الرمز: <b>${esc(this.code)}</b></p><label class="lbl">اسمك</label><input class="inp" id="plName" maxlength="24" value="${esc(this.name)}" placeholder="مثلاً: أحمد"><div class="row center"><button class="btn" id="plGo">دخول ▶</button></div></div></div>`;
   const go=()=>{const v=$('#plName').value.trim();if(!v)return Snd.err();this.name=v;this.keep();this.connect();this.hello()};$('#plGo').onclick=go;$('#plName').onkeydown=e=>{if(e.key==='Enter')go()};$('#plName').focus()},
  hello(){this.net&&this.net.send({t:'hello',name:this.name,team:this.team})},
- async connect(){this.render();if(this.net)return;try{this.net=await playerNet(this.code,this.pid,m=>this.onMsg(m),s=>{this.status=s;if(s==='ok')this.hello();this.render()})}catch(e){this.status='fail';this.render()}},
+ async connect(){this.render();if(this.net)return;try{this.net=await playerNet(this.code,this.pid,m=>this.onMsg(m),(s,d)=>{this.status=s;this.detail=d||'';if(s==='ok')this.hello();this.render()})}catch(e){this.status='fail';this.render()}
+  clearInterval(this.hv);this.hv=setInterval(()=>{if(!this.st&&this.status==='ok')this.hello()},3000)},
  onMsg(m){if(m.t==='who')return this.hello();
   if(m.t==='toast'){toast(m.v);return}
   if(m.t==='tm'){const t=$('#plTimer');if(t)t.textContent=m.v;return}
@@ -2347,7 +2349,9 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  full(html){this.sk=false;$('#app').innerHTML=`<div class="pl"><div class="card pl-card">${html}</div></div>`},
  render(){const s=this.st;
   if(this.status==='fail')return this.full(`<h2>⚠️ تعذّر الاتصال</h2><p class="note">تأكد من اتصال الإنترنت ثم أعد المحاولة.</p><button class="btn" onclick="location.reload()">🔄 إعادة المحاولة</button>`);
-  if(!s)return this.full(`<div class="pl-big">⏳</div><p>جاري الاتصال بالمتحكم…</p><small class="note">تأكد أن جهاز المتحكم مفتوح على اللعبة.</small>`);
+  if(!s){const D={lib:'جاري تحميل مكتبة الاتصال…',srv:'جاري الاتصال بخادم الربط…',link:'جاري الوصول لجهاز المتحكم…',ok:'تم الوصول، بانتظار رد المتحكم…',re:'إعادة المحاولة…'}[this.status]||'';
+   const E={'peer-unavailable':'لم يُعثر على المتحكم بهذا الرمز. تأكد أن شاشة المتحكم مفتوحة على اللعبة وأن الربط شغّال هناك.','network':'تعذّر الوصول لخادم الربط. تأكد من اتصال الإنترنت.','server-error':'خادم الربط لا يستجيب الآن.','socket-error':'انقطع الاتصال بخادم الربط.','socket-closed':'انقطع الاتصال بخادم الربط.','webrtc':'الشبكة تمنع الاتصال المباشر بين الجهازين.','browser-incompatible':'المتصفح لا يدعم هذا النوع من الاتصال.','lib':'تعذّر تحميل مكتبة الاتصال. تأكد من الإنترنت.'}[this.detail]||(this.detail?'خطأ: '+esc(this.detail):'');
+   return this.full(`<div class="pl-big">⏳</div><p>جاري الاتصال بالمتحكم…</p><p class="note"><b>${D}</b></p>${E?`<p class="note" style="color:var(--wine)">${E}</p>`:''}<small class="note">الرمز: ${esc(this.code)} — تأكد أن جهاز المتحكم مفتوح على اللعبة.</small><div class="row center"><button class="btn sm" onclick="location.reload()">🔄 إعادة المحاولة</button></div>`)}
   if(s.team==null){this.full(`<h3>مرحباً ${esc(this.name)} 👋</h3><h3>اختر فريقك</h3><div class="pl-teams">${s.teams.map((n,i)=>`<button class="btn" data-tm="${i}">👥 ${esc(n)}</button>`).join('')}</div>`);$$('[data-tm]').forEach(b=>b.onclick=()=>{this.team=+b.dataset.tm;this.keep();this.send({t:'team',team:this.team})});return}
   if(!this.sk)this.skeleton();
   const tn=s.teams[s.team]||'';$('#plTop').innerHTML=`<i class="dot ${this.status==='ok'?'ok':'wait'}"></i><b>${esc(this.name)}</b><span class="tchip">${esc(tn)}</span><span class="pl-timer" id="plTimer"></span>`;
