@@ -1780,7 +1780,7 @@ const GAMES=[
 {id:'proverbs',name:'الأمثال الناقصة',icon:'📜',c:'#b7792b',desc:'أكمل المثل العربي المشهور.',rules:'تظهر بداية مثل عربي، وأول فريق يكمله بشكل صحيح يحصل على نقطة.',fields:[['a','بداية المثل'],['b','تكملة المثل']],build:()=>P(D.proverbs).map(([a,b])=>({a,b})),render:rProverb},
 {id:'story3',name:'حكاية من 3 كلمات',icon:'📖',c:'#6b7a4a',desc:'ألّف حكاية تجمع ثلاث كلمات.',rules:'كوّنوا حكاية قصيرة ومترابطة تجمع الكلمات الثلاث خلال دقيقة تقريباً. الحضور يصوّتون لأطرف وأذكى حكاية.',fields:[['w','الكلمات الثلاث (افصل بينها بفاصلة)']],conv:o=>({w:SPL(o.w).slice(0,3)}),build:genStory,render:rStory},
 {id:'secret',name:'الرسالة السرية',icon:'✉️',timed:1,c:'#2f5f8f',desc:'أوصل الكلمة لفريقك دون أن تنطقها.',rules:'يرى لاعب واحد الكلمة السرية ثم يخفيها، ويحاول إيصالها لفريقه بالشرح أو التمثيل دون نطقها أو نطق جزء منها قبل انتهاء الوقت.',fields:[['w','الكلمة السرية'],['c','الفئة']],build:()=>P(D.secret).flatMap(([c,ws])=>SPL(ws).map(w=>({w,c}))),render:rSecret},
-{id:'synonym',name:'مرادف ولا أسهل',icon:'🔁',timed:1,c:'#3d6b5a',desc:'اذكر أكبر عدد من المرادفات.',rules:'تظهر كلمة، وعلى الفريق ذكر أكبر عدد من المرادفات الصحيحة قبل انتهاء الوقت. اكتبوا كل مرادف في الخانة واضغطوا أضف، وكل مرادف صحيح يضيف نقطة تلقائياً.',fields:[['w','الكلمة'],['s','المرادفات (افصل بفاصلة)']],build:()=>P(D.syn).map(([w,s])=>({w,s})),render:rSyn},
+{id:'synonym',name:'مرادف ولا أسهل',icon:'🔁',timed:1,c:'#3d6b5a',desc:'اذكر أكبر عدد من المرادفات.',rules:'تظهر كلمة، وعلى الفريق ذكر أكبر عدد من المرادفات الصحيحة قبل انتهاء الوقت. اكتبوا كل مرادف في الخانة واضغطوا أضف، وبعد انتهاء الوقت تُضاف للفريق نقطة لكل مرادف صحيح.',fields:[['w','الكلمة'],['s','المرادفات (افصل بفاصلة)']],build:()=>P(D.syn).map(([w,s])=>({w,s})),render:rSyn},
 {id:'vault',name:'كلمة السر (الخزانة)',icon:'🔐',c:'#3f0f21',desc:'حلّ اللغز وأدخل الرمز لفتح الخزانة.',rules:'حلّوا اللغز لتعرفوا الرمز السري للخزانة (رقماً أو كلمة)، ثم أدخلوه لفتحها. الفريق الذي يفتح الخزانة أولاً يفوز بالنقطة.',fields:[['q','اللغز أو التلميح'],['code','الرمز السري أو كلمة السر'],['ex','الشرح (اختياري)']],build:genVault,render:rVault},
 {id:'keys',name:'مفاتيح الخزنة',icon:'🗝️',c:'#a9823d',desc:'اختر المفتاح الوحيد الذي يفتح الخزنة.',rules:'أمامكم أربعة مفاتيح، واحد فقط يفتح الخزنة! اختاروا المفتاح الصحيح من أول محاولة لتحصلوا على النقطة.',fields:[['q','السؤال'],['opts','الخيارات الأربعة (افصل بفاصلة)'],['ans','الإجابة الصحيحة (مطابقة لأحد الخيارات)'],['ex','الشرح (اختياري)']],conv:o=>({q:o.q,opts:SPL(o.opts),ans:String(o.ans||'').trim(),ex:o.ex}),build:genKeys,render:rKeys},
 {id:'cross',name:'الكلمات المتقاطعة',icon:'✏️',c:'#55613a',desc:'شبكة عربية تفاعلية بتعريفات أفقية ورأسية.',rules:'املؤوا الشبكة بالكلمات حسب التعريفات الأفقية (من اليمين لليسار) والرأسية (من الأعلى للأسفل). استخدموا «كشف حرف» عند الحاجة.',fields:[['w','كلمة جديدة لبنك الكلمات (3-7 حروف)'],['c','تعريف الكلمة']],bankOnly:1,build:()=>Array.from({length:100},(_,i)=>({seed:i+1})),render:rCross},
@@ -1831,18 +1831,21 @@ function rStory(el,it){el.innerHTML=`<p class="note center">ألّفوا حكا�
 function rSecret(el,it){el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it.c)}</div><div class="secret hide" id="sw">${esc(it.w)}</div><div class="row center"><button class="btn gold xl" id="tg">👁️ إظهار الكلمة</button></div><p class="note center">يرى الكلمة لاعب واحد فقط، ثم يخفيها ويوصلها لفريقه بالشرح أو التمثيل دون أن ينطقها.</p><div class="row center"><button class="btn olive" id="got">✓ وصلت الرسالة (+${fmt(1)})</button></div>`;
  $('#tg',el).onclick=()=>{const sw=$('#sw',el);sw.classList.toggle('hide');$('#tg',el).textContent=sw.classList.contains('hide')?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة';Snd.click()};
  $('#got',el).onclick=()=>addScore(S.session.turn,1)}
-function rSyn(el,it){const ss=S.session;const syn=String(it.s).split(/[،,]/).map(x=>x.trim()).filter(Boolean);const found=new Set();
+function rSyn(el,it){const ss=S.session;const team=ss?ss.turn:null;const syn=String(it.s).split(/[،,]/).map(x=>x.trim()).filter(Boolean);const found=new Set();let ended=false;
  el.innerHTML=`<div class="big-q" style="font-size:3rem">${esc(it.w)}</div><p class="note center">اذكروا مرادفات لهذه الكلمة أو كلمة أسهل منها بالمعنى نفسه.</p>
+ <p class="note center" style="font-size:1.3rem">⭐ المرادفات الصحيحة: <b id="sc">${fmt(0)}</b></p>
  <div class="row center" style="max-width:30rem;margin-inline:auto"><input class="inp" id="sw" style="flex:1" placeholder="اكتب المرادف..." autocomplete="off"><button class="btn" id="sadd" type="button">➕ أضف</button></div>
+ <p class="note center">تنضاف نقاط المرادفات الصحيحة للفريق عند انتهاء الوقت</p>
  <div class="found" id="sl"></div>${revealBtn('🔁 إظهار المرادفات',`<div class="answer">${esc(it.s)}</div>`)}`;
  const inp=$('#sw',el),list=$('#sl',el);
- // كل مرادف صحيح جديد يضيف نقطة للفريق تلقائياً
- const add=()=>{const w=inp.value.trim();if(!w)return;const k=syn.find(x=>normW(x)===normW(w));
+ const add=()=>{const w=inp.value.trim();if(!w||ended)return;const k=syn.find(x=>normW(x)===normW(w));
   if(k&&found.has(normW(k))){toast('هذا المرادف مضاف مسبقاً');inp.value='';return}
-  if(k){found.add(normW(k));if(ss){addScore(ss.turn,1);toast('🎉 مرادف صحيح! +'+fmt(1)+' لـ '+ss.teams[ss.turn].name)}else Snd.win()}else{Snd.err();shakeEl(inp)}
+  if(k){found.add(normW(k));$('#sc',el).textContent=fmt(found.size);Snd.win()}else{Snd.err();shakeEl(inp)}
   list.insertAdjacentHTML('beforeend',`<span class="${k?'ok':''}" style="${k?'':'color:var(--wine)'}">${k?'✓':'✗'} ${esc(w)}</span>`);
   inp.value='';inp.focus()};
- $('#sadd',el).onclick=add;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}}}
+ $('#sadd',el).onclick=add;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+ // عند انتهاء الوقت: نقطة لكل مرادف صحيح
+ Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#sadd',el).disabled=true;const n=found.size;if(ss&&n)addScore(team,n);toast('⏰ '+fmt(n)+' مرادف صحيح'+(ss&&n?' = +'+fmt(n)+' لـ '+ss.teams[team].name:''))}}
 const vaultHTML=()=>`<div class="vault-in">💰💎✨</div><div class="vault-door"><i class="bolt b1"></i><i class="bolt b2"></i><div class="dial">🔒</div><div class="handle"></div></div>`;
 function rVault(el,it){const alts=String(it.code).split('/').map(s=>s.trim());const isNum=/^\d+$/.test(alts[0]);let q,ex='';
  if(it.type==='num'){q=`🔐 الرمز السري مكوّن من ثلاثة أجزاء متتالية:<ol>${it.parts.map(p=>`<li>${esc(p.l)}</li>`).join('')}</ol>`;ex=it.parts.map(p=>`${esc(p.l)} = ${fmt(p.v)}`).join('<br>')}
