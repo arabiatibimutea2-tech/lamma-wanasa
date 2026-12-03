@@ -176,7 +176,7 @@ textarea.inp{min-height:5.5rem;resize:vertical}
 .cat-chip{display:table;margin:.4rem auto;background:var(--olive);color:#fff;border-radius:999px;padding:.25rem 1rem;font-weight:700}
 .secret{font-size:3.2rem;font-weight:900;color:var(--wine);text-align:center;background:#fff;border:2px dashed var(--gold);border-radius:18px;padding:1.4rem;margin:1rem auto;max-width:34rem;transition:filter .3s}
 .secret.hide{filter:blur(22px);user-select:none}
-.emoji-big{font-size:4.2rem;text-align:center;letter-spacing:.2rem;margin:1rem 0;line-height:1.5;direction:ltr}
+.emoji-big{font-size:4.2rem;text-align:center;letter-spacing:.2rem;margin:1rem 0;line-height:1.5;direction:rtl}
 /* Vault */
 .vault-layout{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
 @media (max-width:700px){.vault-layout{grid-template-columns:1fr}.vault{margin:auto}}
@@ -1890,7 +1890,17 @@ function rCross(el,it){const cw=genCross(it.seed);const{W,H,placed}=cw;const gri
  Timer.onEnd=()=>{if(cwEnded)return;cwEnded=true;cellsOf().forEach(({inp})=>inp.disabled=true);['cc','ch','cs','cr'].forEach(i=>$('#'+i,el).disabled=true);
   const ok=cwShown?0:cwCorrect(),tot=placed.length,pt=Math.round(cwPts()*ok/tot),ss=S.session;if(ss&&pt>0)addScore(cwTeam,pt);
   toast('⏰ '+fmt(ok)+' من '+fmt(tot)+' كلمات صحيحة'+(cwShown?' (تم إظهار الحل)':'')+' = '+fmt(pt)+' نقطة'+(ss&&pt>0?' لـ '+ss.teams[cwTeam].name:''))}}
-function rEmoji(el,it){el.innerHTML=`<p class="note center">ما المثل العربي الذي تعبّر عنه هذه الرموز؟</p><div class="emoji-big">${esc(it.e)}</div>${revealBtn('💡 إظهار المثل',`<div class="answer">${esc(it.a)}</div>`)}`}
+function rEmoji(el,it){const ss=S.session;let won=false;
+ el.innerHTML=`<p class="note center">ما المثل العربي الذي تعبّر عنه هذه الرموز؟</p><div class="emoji-big" dir="rtl">${esc(it.e)}</div>
+ <div class="row center" style="max-width:44rem;margin-inline:auto;flex-wrap:wrap"><input class="inp" id="ei" style="flex:1;min-width:10rem" placeholder="✍️ اكتبوا المثل..." autocomplete="off"><button class="btn" id="eadd" type="button">➕ أضف</button><div class="reveal" style="display:contents;margin:0"><button class="btn gold" data-reveal type="button">💡 إظهار المثل</button><div class="reveal-body hidden" style="flex-basis:100%"><div class="answer">${esc(it.a)}</div></div></div></div>`;
+ const N=x=>String(x).replace(/[ً-ْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-ي0-9a-z]+/gi,'').toLowerCase();
+ const lev=(x,y)=>{const d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=1;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]};
+ const inp=$('#ei',el);
+ // صحيح: المطابقة أو خطأ إملائي بسيط → يصير الحقل أخضر وتنحسب نقطة للفريق
+ const add=()=>{if(won)return;const v=N(inp.value),t=N(it.a);if(!v)return;const ok=v===t||lev(v,t)<=Math.floor(t.length*.12);
+  if(ok){won=true;inp.style.background='#cdeccf';inp.style.borderColor='#2b9348';inp.disabled=true;$('#eadd',el).disabled=true;if(ss){addScore(ss.turn,1);toast('🎉 صح! +'+fmt(1)+' لـ '+ss.teams[ss.turn].name)}else Snd.win()}
+  else{shakeEl(inp);Snd.err()}};
+ $('#eadd',el).onclick=add;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}}}
 function imgAlert(label,btns,onDone,note=''){const box=$('#imgAlert');if(!box)return;
  box.innerHTML=`<div class="img-alert"><span>⚠️</span><span class="sp">هذه البطاقة/اللعبة تحتاج صورة: <b>${esc(label)}</b>${note?`<br><small style="font-weight:400">${note}</small>`:''}</span>${btns.map((b,i)=>`<button class="btn sm red" data-ui="${i}">${b.btn||'📤 رفع صورة من الجهاز'}</button>`).join('')}<button class="x" data-hide title="إخفاء التنبيه">✕</button></div>`;
  $$('[data-ui]',box).forEach(b=>b.onclick=async()=>{const t=btns[+b.dataset.ui];if(await uploadImage(t.key,t.label))onDone()});$('[data-hide]',box).onclick=()=>box.innerHTML=''}
@@ -1950,7 +1960,7 @@ const CL=[['أحمر','#d62828'],['أخضر','#2b9348'],['أزرق','#1d4ed8'],[
 function rColors(el,it){let seed=it.seed;
  el.innerHTML=`<div class="center" style="display:flex;justify-content:center"><div class="title-band">تحدّي اليوم.. اقرأ اللون وليس الكلمة 🔍</div></div><div class="stroop" id="st"></div><div class="row center"><button class="btn gold" id="nr">🔄 جولة جديدة</button><button class="btn ghost" id="sh">👁️ إظهار الحل</button></div>`;
  const draw=()=>{const r=rng(seed*19+5);let h='';for(let i=0;i<24;i++){const w=ri(r,0,4);let c=ri(r,0,4);if(c===w)c=(c+ri(r,1,4))%5;h+=`<span data-c="${c}" style="color:${CL[c][1]}">${CL[w][0]}<small>${CL[c][0]}</small></span>`}$('#st',el).innerHTML=h;$('#st',el).classList.remove('sol')};
- $('#nr',el).onclick=()=>{seed+=1000;draw();Snd.click();Timer.reset();if(S.settings.autoTimer)Timer.start()};
+ $('#nr',el).onclick=()=>{seed+=1000;draw();Snd.click();Timer.reset();Timer.start()};
  $('#sh',el).onclick=()=>{$('#st',el).classList.toggle('sol');Snd.click()};draw()}
 const xoClean=a=>String(a).replace(/\s*\(.*?\)\s*/g,'').trim();
 function xoOptions(q,all,seed){const r=rng(seed*53+7);const ans=xoClean(q.a);if(q.d&&q.d.length>=3)return shuf([ans,...q.d.slice(0,3)],r);const set=new Set([ans]);const n=Number(ans);
@@ -2038,7 +2048,7 @@ function renderHome(){const ss=S.session;let n=ss?ss.teams.length:2;let mode='mi
  <label class="lbl">وضع اللعب</label><div class="seg" id="mode"><button data-m="mixed" class="on">🎲 جولات متنوعة</button><button data-m="single">🎯 لعبة محددة</button></div>
  <div id="modeOpts"></div>
  <label class="lbl">المؤقت</label>
- <label class="chk"><input type="checkbox" id="autoT" ${S.settings.autoTimer?'checked':''}> تشغيل المؤقت تلقائياً في الألعاب المؤقتة</label>
+ <label class="chk"><input type="checkbox" id="autoT" ${S.settings.autoTimer?'checked':''}> المؤقت يبدأ تلقائياً مع كل سؤال</label>
  <button class="btn ghost sm" data-nav="settings">⚙️ تعديل أوقات الألعاب</button>
  <div class="row"><button class="btn xl block" id="start">🚀 ابدأ جلسة جديدة</button></div></section>
  <section><h2 class="ttl">مكتبة الألعاب <small>(${fmt(GAMES.length)} لعبة — أكثر من ${fmt(1900)} بطاقة وسؤال)</small></h2><div class="lib">${GAMES.map(tileHTML).join('')}</div></section></div>`;
@@ -2072,7 +2082,7 @@ function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أول
  $('#finish').onclick=()=>go('final');
  if(!it){$('#area').innerHTML='<p class="note center">لا توجد بطاقات في هذه اللعبة بعد.</p>';return}
  Promise.resolve(g.render($('#area'),it,ss.cur.idx)).catch(e=>{console.error(e);$('#area').innerHTML='<p class="note center">تعذّر عرض البطاقة، جرّب تبديلها.</p>'});
- if(g.timed&&S.settings.autoTimer)setTimeout(()=>{if(tok===renderToken&&screen==='play')Timer.start()},700)}
+ setTimeout(()=>{if(tok===renderToken&&screen==='play')Timer.start()},400)}
 
 /* ---------- الاستوديو: المحتوى والصور ---------- */
 let studioGame='scratch',studioTab='images',imgGame='scratch',imgFilter='all',pending={};
