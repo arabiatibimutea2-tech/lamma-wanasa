@@ -1873,7 +1873,7 @@ function rCross(el,it){const cw=genCross(it.seed);const{W,H,placed}=cw;const gri
  const li=p=>`<li><b>${fmt(p.n)}.</b> ${esc(p.c)} <small class="muted">(${fmt(p.chars.length)} حروف)</small></li>`;
  el.innerHTML=`<div class="cw-layout"><div class="cw-wrap"><table class="cw">${grid.map((row,y)=>`<tr>${row.map((c,x)=>c?`<td data-y="${y}" data-x="${x}">${num[y+','+x]?`<sup>${fmt(num[y+','+x])}</sup>`:''}<input maxlength="2" autocomplete="off" aria-label="خانة"></td>`:'<td class="blk"></td>').join('')}</tr>`).join('')}</table></div>
  <div class="clues"><h4>⬅️ أفقي (من اليمين إلى اليسار)</h4><ol>${across.map(li).join('')}</ol><h4>⬇️ رأسي (من الأعلى إلى الأسفل)</h4><ol>${down.map(li).join('')}</ol></div></div>
- <p class="note center" style="font-size:1.2rem">⭐ نقاط الشبكة: <b id="cpt">${fmt(8)}</b> <small>(كل كشف حرف يخصم نقطة، وتُحسب النقاط على الكلمات الصحيحة عند انتهاء الوقت)</small></p><div class="row center"><button class="btn" id="cc">✔ تحقق</button><button class="btn gold" id="ch"><span>💡 كشف حرف (<b id="chn">${fmt(5)}</b>)</span></button><button class="btn olive" id="cs">🧩 إظهار الحل</button><button class="btn ghost" id="cr">↺ مسح</button></div>`;
+ <p class="note center" style="font-size:1.2rem">⭐ نقاط الشبكة: <b id="cpt">${fmt(8)}</b> <small>(كل كشف حرف يخصم نقطة، وتُحسب النقاط على الكلمات الصحيحة عند انتهاء الوقت)</small></p><div class="row center"><button class="btn" data-ph id="cc">✔ تحقق</button><button class="btn gold" data-ph id="ch"><span>💡 كشف حرف (<b id="chn">${fmt(5)}</b>)</span></button><button class="btn olive" id="cs">🧩 إظهار الحل</button><button class="btn ghost" data-ph id="cr">↺ مسح</button></div>`;
  const td=(y,x)=>el.querySelector(`td[data-y="${y}"][data-x="${x}"]`);let dir=0;
  $$('td[data-y]',el).forEach(c=>{const y=+c.dataset.y,x=+c.dataset.x,inp=$('input',c);
   inp.onfocus=()=>{const h=td(y,x+1)||td(y,x-1),v=td(y+1,x)||td(y-1,x);if(h&&!v)dir=0;else if(v&&!h)dir=1};
@@ -2265,7 +2265,7 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
  cardKey(){const ss=S.session;return ss&&ss.cur?`${ss.round}|${ss.cur.game}|${ss.cur.idx}`:''},
  snap(){const a=$('#area');if(!a||screen!=='play'||!S.session)return null;const c=a.cloneNode(true);const Ls=[...a.querySelectorAll('*')],Cs=[...c.querySelectorAll('*')];let pend=false;
   Ls.forEach((el,i)=>{const k=Cs[i];if(!k)return;for(const at of[...k.attributes])if(/^on/i.test(at.name))k.removeAttribute(at.name);
-   if(el.tagName==='BUTTON'&&HOST_ONLY.test(el.innerText||''))k.setAttribute('data-ho','');
+   if(el.tagName==='BUTTON'&&!el.hasAttribute('data-ph')&&HOST_ONLY.test(el.innerText||''))k.setAttribute('data-ho','');
    if(/^(INPUT|TEXTAREA)$/.test(el.tagName)){k.setAttribute('value',el.value);if(el.checked)k.setAttribute('checked','')}
    if(el.tagName==='IMG'&&/^blob:/.test(el.src)){const d=this.imgCache[el.src];if(d)k.src=d;else{pend=true;this.toData(el)}}
    if(el.tagName==='CANVAS'){const im=document.createElement('img');const r=el.getBoundingClientRect(),pr=el.parentElement.getBoundingClientRect(),cs=getComputedStyle(el);
@@ -2284,7 +2284,7 @@ const LIVE={on:false,code:'',players:{},mode:'buzz',open:true,round:0,order:[],a
   const tt=$('#tText');if(tt){const to=new MutationObserver(()=>{if(this.net)for(const pid in this.players)this.net.send(pid,{t:'tm',v:tt.textContent})});to.observe(tt,{childList:true,characterData:true,subtree:true});this.obs2&&this.obs2.disconnect();this.obs2=to}
   setTimeout(()=>this.sync(true),250)},
  remote(pid,m){const p=this.players[pid];if(!p||!p.active||screen!=='play')return;this.noFocus=Date.now()+700;const ae=document.activeElement;setTimeout(()=>{const a2=$('#area'),f=document.activeElement;if(a2&&f&&f!==ae&&a2.contains(f))f.blur()},30);const a=$('#area');if(!a)return;const el=(m.path||[]).reduce((e,i)=>e&&e.children[i],a);if(!el||el===a)return;
-  const btn=el.closest('button');if(btn&&HOST_ONLY.test(btn.innerText||''))return;if(btn&&btn.disabled)return;
+  const btn=el.closest('button');if(btn&&!btn.hasAttribute('data-ph')&&HOST_ONLY.test(btn.innerText||''))return;if(btn&&btn.disabled)return;
   const r=el.getBoundingClientRect();const x=r.left+r.width*(m.fx??.5),y=r.top+r.height*(m.fy??.5);const o={bubbles:true,cancelable:true,clientX:x,clientY:y,view:window,pointerId:77,isPrimary:true,pointerType:'touch'};
   if(m.t==='tap'){(btn||el).dispatchEvent(new MouseEvent('click',o))}
   else if(m.t==='ptr'){const typ={d:'pointerdown',m:'pointermove',u:'pointerup'}[m.k];if(typ)el.dispatchEvent(new PointerEvent(typ,o));if(m.k==='u')setTimeout(()=>this.sync(true),60)}
