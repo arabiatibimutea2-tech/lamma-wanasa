@@ -2376,7 +2376,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  hello(){this.net&&this.net.send({t:'hello',name:this.name,team:this.team})},
  async connect(){this.render();if(this.net)return;try{this.net=await playerNet(this.code,this.pid,m=>this.onMsg(m),(s,d)=>{this.status=s;this.detail=d||'';if(s==='ok')this.hello();this.render()})}catch(e){this.status='fail';this.render()}
   clearInterval(this.hv);this.hv=setInterval(()=>{if(!this.st&&this.status==='ok')this.hello()},3000)},
- endNow(msg){window.__plEnd=true;this.ended=true;clearInterval(this.hv);try{const d=JSON.parse(PST.getItem(PKEY)||'{}');d.code='';d.team=null;PST.setItem(PKEY,JSON.stringify(d))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}$('#app').innerHTML='<div class="pl"><div class="card orn pl-card" style="text-align:center"><h2 class="ttl">انتهت الجلسة 👋</h2><p class="note">'+(msg||'أُنهي الربط من جهاز المتحكم. شكراً للمشاركة!')+'</p></div></div>'},
+ endNow(msg){window.__plEnd=true;this.ended=true;clearInterval(this.hv);try{const d=JSON.parse(PST.getItem(PKEY)||'{}');PST.removeItem(PKEY)}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}$('#app').innerHTML='<div class="pl"><div class="card orn pl-card" style="text-align:center"><h2 class="ttl">انتهت الجلسة 👋</h2><p class="note">'+(msg||'أُنهي الربط من جهاز المتحكم. شكراً للمشاركة!')+'</p></div></div>';document.body.classList.remove('player-mode');setTimeout(()=>{try{window.close()}catch(e){}try{location.replace('about:blank')}catch(e){}},2200)},
  onMsg(m){if(this.ended)return;if(m.t==='end')return this.endNow();if(m.t==='who')return this.hello();
   if(m.t==='toast'){toast(m.v);return}
   if(m.t==='tm'){const t=$('#plTimer');if(t)t.textContent=m.v;return}
