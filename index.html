@@ -308,6 +308,7 @@ svg .miss{fill:none;stroke:#e11d48;stroke-width:3;animation:fade 1s forwards}
 .two-slots .thumb{font-size:1rem}
 .clist{list-style:none;padding:0;margin:0}
 .clist li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.55rem .3rem;border-bottom:1px dashed var(--line)}
+.clist li.editing{display:block}.qed{width:100%}.clist li span:first-child{flex:1}
 table.stat{width:100%;border-collapse:collapse;font-size:.92rem}
 table.stat th,table.stat td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:start}
 table.stat th{color:var(--wine);background:#f6eedc}
@@ -1612,7 +1613,7 @@ const KEY='lammaWanasa.v1';
 const TEAM_COLORS=['#7d2443','#2f5f8f','#6b7a4a','#b7792b'];
 const TEAM_NAMES=['فريق الصقور','فريق النخيل','فريق اللؤلؤ','فريق القمر'];
 const TIMED_DEF={diff:120,wrong:30,nodots:30,secret:60,synonym:45,scratch:60,colors:30,scramble:60,extract:90};
-function defaults(){return{settings:{sound:true,digits:'west',autoTimer:true,times:{...TIMED_DEF},optTime:60,scratchStrokes:6,present:false},session:null,custom:{},used:{}}}
+function defaults(){return{settings:{sound:true,digits:'west',autoTimer:true,times:{...TIMED_DEF},optTime:60,scratchStrokes:6,present:false},session:null,custom:{},edits:{},used:{}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.settings){const d=defaults();return{...d,...s,settings:{...d.settings,...s.settings,times:{...d.settings.times,...(s.settings.times||{})}},custom:s.custom||{},used:s.used||{}}}}catch(e){}return defaults()}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('⚠️ تعذّر الحفظ: مساحة التخزين ممتلئة')}}
@@ -1809,7 +1810,7 @@ const GAMES=[
 {id:'math',name:'لغز العمليات الحسابية',icon:'🧮',c:'#f4a261',desc:'معادلات وألغاز رقمية مع الشرح.',rules:'حلّوا اللغز الحسابي، وانتبهوا لترتيب العمليات: الضرب والقسمة قبل الجمع والطرح.',fields:[['q','اللغز'],['a','الإجابة'],['ex','الشرح (اختياري)']],build:genMath,render:rMath}];
 const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 const ITEMS={};
-function builtin(id){if(!ITEMS[id])ITEMS[id]=G[id].build();return ITEMS[id]}
+function builtin(id){if(!ITEMS[id]){const b=G[id].build();const e=S.edits&&S.edits[id];if(e)for(const i in e)if(b[i])Object.assign(b[i],e[i]);ITEMS[id]=b}return ITEMS[id]}
 function items(id){const g=G[id];const b=builtin(id);if(g.bankOnly)return b;return b.concat((S.custom[id]||[]).map(x=>({...(g.conv?g.conv(x):x),key:x.key,custom:1})))}
 
 /* ======================= عارضات الألعاب ======================= */
@@ -2106,7 +2107,7 @@ function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أول
 let studioGame='scratch',studioTab='images',imgGame='scratch',imgFilter='all',pending={};
 function renderStudio(){
  $('#app').innerHTML=`<div class="studio"><section class="card orn"><h2 class="ttl">صانع الأسئلة والألغاز الجديدة</h2><label class="lbl">نوع اللعبة</label><select id="sg" class="inp">${GAMES.filter(g=>g.fields).map(g=>`<option value="${g.id}" ${g.id===studioGame?'selected':''}>${g.icon} ${g.name}</option>`).join('')}</select><form id="sf"></form></section>
- <section><div class="tabs">${[['images','🖼️ إدارة الصور والبطاقات البصرية'],['content','📝 المحتوى المضاف'],['bank','📊 بنك المحتوى']].map(([k,l])=>`<button data-tab="${k}" class="${k===studioTab?'on':''}">${l}</button>`).join('')}</div><div id="tabBody"></div></section></div>`;
+ <section><div class="tabs">${[['images','🖼️ إدارة الصور والبطاقات البصرية'],['content','📝 كل الأسئلة وتعديلها'],['bank','📊 بنك المحتوى']].map(([k,l])=>`<button data-tab="${k}" class="${k===studioTab?'on':''}">${l}</button>`).join('')}</div><div id="tabBody"></div></section></div>`;
  $('#sg').onchange=e=>{studioGame=e.target.value;pending={};drawForm();if(studioTab==='content')drawTab()};
  $$('[data-tab]').forEach(b=>b.onclick=()=>{studioTab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));drawTab()});drawForm();drawTab()}
 function dropZone(id,label){return`<div class="drop" data-drop="${id}">📷 ${label}<br><small class="muted">إسقاط أو تحميل صورة</small><div class="prev"></div></div>`}
@@ -2141,7 +2142,21 @@ async function drawTab(){const body=$('#tabBody');if(!body)return;
   $$('[data-del]',body).forEach(b=>b.onclick=async()=>{const bi=IMG.builtin(b.dataset.del);if(await confirmBox(bi?'إرجاع الصورة الثابتة الأصلية؟':'حذف هذه الصورة من الجهاز؟')){await IMG.del(b.dataset.del);toast(bi?'✓ رجعت الصورة الأصلية':'تم حذف الصورة');updateStorage();drawTab()}});
   for(const im of $$('img[data-k]',body)){IMG.get(im.dataset.k).then(v=>{if(v)im.src=v})}}
  else if(studioTab==='content'){const g=G[studioGame];const list=S.custom[g.id]||[];
-  body.innerHTML=`<div class="card"><h3 style="color:var(--wine)">${g.icon} المحتوى المضاف إلى «${g.name}» (${fmt(list.length)})</h3>${g.bankOnly?'<p class="note">الكلمات المضافة هنا تدخل في بنك الكلمات المتقاطعة وتظهر في الشبكات المولّدة.</p>':''}${list.length?`<ul class="clist">${list.map((o,i)=>`<li><span>${esc(g.fields.map(([k])=>o[k]).filter(Boolean).join(' — ').slice(0,160))}</span><button class="btn ghost sm" data-rm="${i}">🗑️ حذف</button></li>`).join('')}</ul>`:'<p class="note">لم تُضف محتوى لهذه اللعبة بعد. استخدم «صانع الأسئلة» لإضافة بطاقاتك.</p>'}</div>`;
+  const NOED=['cross','diff','colors','math'];const SEP={h:'\n',l:' '};const sepOf=k=>SEP[k]||'، ';
+  const lab=k=>{const f=g.fields.find(x=>x[0]===k);return f?f[1]:k};
+  const ekeys=o=>Object.keys(o).filter(k=>!['key','type','seed','custom'].includes(k)&&(typeof o[k]==='string'||Array.isArray(o[k])));
+  const sv=(o,k)=>Array.isArray(o[k])?o[k].join(sepOf(k)):(o[k]||'');
+  const sum=(o,ks)=>ks.map(k=>sv(o,k)).filter(Boolean).join(' — ').replace(/\n/g,' / ').slice(0,170);
+  const editor=(li,o,ks,onSave,onReset)=>{li.classList.add('editing');li.innerHTML=`<form class="qed">${ks.map(k=>{const v=sv(o,k);return`<label class="lbl">${esc(lab(k))}</label>${(k==='h'||v.length>70)?`<textarea class="inp" name="${k}" rows="3">${esc(v)}</textarea>`:`<input class="inp" name="${k}" value="${esc(v)}">`}`}).join('')}<div class="row"><button class="btn sm">💾 حفظ التعديل</button><button type="button" class="btn ghost sm" data-c>إلغاء</button>${onReset?'<button type="button" class="btn ghost sm" data-r>↩️ الأصلي</button>':''}</div></form>`;
+   const f=$('form',li);f.querySelector('[data-c]').onclick=()=>drawTab();if(onReset)f.querySelector('[data-r]').onclick=()=>{onReset();drawTab()};
+   f.onsubmit=e=>{e.preventDefault();const n={};for(const k of ks){const raw=f.elements[k].value;if(Array.isArray(o[k])){const sp=k==='h'?/\n/:k==='l'?/\s+/:/[،,]/;n[k]=raw.split(sp).map(x=>x.trim()).filter(Boolean)}else n[k]=raw.trim()}onSave(n);drawTab()}};
+  const bi=NOED.includes(g.id)||g.bankOnly?[]:builtin(g.id);const ed=(S.edits&&S.edits[g.id])||{};
+  body.innerHTML=`<div class="card"><h3 style="color:var(--wine)">${g.icon} كل أسئلة «${g.name}»</h3><input id="qs" class="inp" placeholder="🔎 ابحث في الأسئلة…">
+  ${bi.length?`<h4 style="margin:.8rem 0 .3rem">الأسئلة الأساسية (${fmt(bi.length)})</h4><p class="note">اضغط ✏️ لتصحيح أي سؤال أو إجابة، ويُحفظ التعديل على هذا الجهاز.</p><ul class="clist" id="bl">${bi.map((o,i)=>`<li data-i="${i}"><span>${i+1}. ${esc(sum(o,ekeys(o)))}${ed[i]?' <b style="color:var(--gold)">• معدّل</b>':''}</span><button class="btn ghost sm" data-be="${i}">✏️ تعديل</button></li>`).join('')}</ul>`:(NOED.includes(g.id)||g.bankOnly?'<p class="note">محتوى هذه اللعبة يُولَّد تلقائياً (لا يوجد سؤال ثابت للتعديل)'+(g.bankOnly?'، والكلمات المضافة تدخل في بنك الكلمات.':'.')+'</p>':'')}
+  <h4 style="margin:.8rem 0 .3rem">المحتوى المضاف (${fmt(list.length)})</h4>${list.length?`<ul class="clist" id="cl">${list.map((o,i)=>`<li data-i="${i}"><span>${esc(g.fields.map(([k])=>o[k]).filter(Boolean).join(' — ').replace(/\n/g,' / ').slice(0,160))}</span><span><button class="btn ghost sm" data-ce="${i}">✏️</button> <button class="btn ghost sm" data-rm="${i}">🗑️ حذف</button></span></li>`).join('')}</ul>`:'<p class="note">لم تُضف محتوى لهذه اللعبة بعد. استخدم «صانع الأسئلة» لإضافة بطاقات جديدة.</p>'}</div>`;
+  $('#qs').oninput=e=>{const q=e.target.value.trim();$$('#bl li,#cl li',body).forEach(li=>li.style.display=!q||li.textContent.includes(q)?'':'none')};
+  $$('[data-be]',body).forEach(b=>b.onclick=()=>{const i=+b.dataset.be,o=bi[i],ks=ekeys(o);editor(b.closest('li'),o,ks,n=>{S.edits=S.edits||{};(S.edits[g.id]=S.edits[g.id]||{})[i]={...(S.edits[g.id][i]||{}),...n};Object.assign(o,n);save();toast('✓ تم حفظ التعديل')},ed[i]?()=>{delete S.edits[g.id][i];ITEMS[g.id]=null;save();toast('↩️ رجع السؤال الأصلي')}:null)});
+  $$('[data-ce]',body).forEach(b=>b.onclick=()=>{const o=list[+b.dataset.ce];editor(b.closest('li'),o,g.fields.map(x=>x[0]),n=>{Object.assign(o,n);CW_MEMO.clear();save();toast('✓ تم حفظ التعديل')},null)});
   $$('[data-rm]',body).forEach(b=>b.onclick=async()=>{if(!(await confirmBox('حذف هذا العنصر؟')))return;const o=list[+b.dataset.rm];list.splice(+b.dataset.rm,1);for(const k of['scratch:','guess:'])if(IMG.has(k+o.key))await IMG.del(k+o.key);for(const s of[':a',':b'])if(IMG.has('diff:'+o.key+s))await IMG.del('diff:'+o.key+s);S.used[g.id]=[];save();CW_MEMO.clear();toast('تم الحذف');drawTab()})}
  else{body.innerHTML=`<div class="card"><h3 style="color:var(--wine)">📊 بنك المحتوى</h3><table class="stat"><tr><th>اللعبة</th><th>المدمج</th><th>المضاف</th><th>النوع</th></tr>${GAMES.map(g=>`<tr><td>${g.icon} ${g.name}</td><td>${fmt(builtin(g.id).length)}${g.id==='colors'?' (جولات لا نهائية)':''}</td><td>${fmt((S.custom[g.id]||[]).length)}</td><td>${g.timed?'⏱️ بمؤقت تلقائي':'🕊️ مؤقت اختياري'}</td></tr>`).join('')}</table></div>`}}
 
