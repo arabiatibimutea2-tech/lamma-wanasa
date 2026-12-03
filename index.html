@@ -1919,7 +1919,7 @@ async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has
  let max=S.settings.scratchStrokes;let left=max;let extra=2;
  el.innerHTML=`<p class="note center">اكشطوا بالإصبع أو بالفأرة — لديكم عدد محدود من الكشطات، ثم خمّنوا ما في الصورة! ⭐ ٣ نقاط، وكل كشطة إضافية تخصم نقطة</p>
  <div class="scratch-wrap"><div class="scratch-under">${src?`<img src="${src}" alt="">`:`<div class="fallback-art" style="background:${artBg(idx)}"><span>${esc(it.e||'❓')}</span></div>`}</div><canvas id="sc"></canvas></div>
- <div class="row center"><span class="pill big" id="sl"></span><button class="btn ghost sm" id="more"><span>➕ كشطة إضافية (<b id="mrn">${fmt(2)}</b>)</span></button></div>
+ <div class="row center"><span class="pill big" id="sl"></span><button class="btn ghost sm" id="more" data-ph><span>➕ كشطة إضافية (<b id="mrn">${fmt(2)}</b>)</span></button></div>
  ${revealBtn('🎉 إظهار الإجابة',`<div class="answer">${esc(it.e||'')} ${esc(it.n)}</div>`)}`;
  const cv=$('#sc',el),wrap=cv.parentElement,ctx=cv.getContext('2d');let W=0,Hh=0;
  const cover=()=>{const r=wrap.getBoundingClientRect();W=r.width;Hh=r.height;const d=window.devicePixelRatio||1;cv.width=Math.max(1,W*d);cv.height=Math.max(1,Hh*d);ctx.setTransform(d,0,0,d,0,0);ctx.globalCompositeOperation='source-over';
@@ -1934,7 +1934,7 @@ async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has
  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
  $('#more',el).onclick=()=>{if(extra<=0){Snd.err();return toast('انتهت الكشطات الإضافية (٢ فقط)')}extra--;left++;max++;upd();$('#mrn',el).textContent=fmt(extra);if(extra<=0)$('#more',el).disabled=true;Snd.click()};
  $('[data-reveal]',el).addEventListener('click',()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();Snd.win()});
- upd();requestAnimationFrame(cover);ansBox(el,[it.n,String(it.n).replace(/^ال/,'')],'✍️ اكتبوا اسم الصورة…',()=>{const ss=S.session;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();const pt=Math.max(1,3-(2-extra));if(ss){addScore(ss.turn,pt);toast('🎉 صح! +'+fmt(pt)+' لـ '+ss.teams[ss.turn].name)}else Snd.win()},true)}
+ upd();requestAnimationFrame(cover);ansBox(el,[it.n,String(it.n).replace(/^ال/,'')],'✍️ اكتبوا اسم الصورة…',()=>{const ss=S.session;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();const pt=Math.max(1,3-(fastOn()?LIVE.sxOf(ss.turn):(2-extra)));if(ss){addScore(ss.turn,pt);toast('🎉 صح! +'+fmt(pt)+' لـ '+ss.teams[ss.turn].name)}else Snd.win()},true)}
 async function rDiff(el,it,idx){const ka='diff:'+it.key+':a',kb='diff:'+it.key+':b';const ha=IMG.has(ka),hb=IMG.has(kb);const lab=`الاختلافات بين الصور — البطاقة رقم ${fmt(idx+1)}${it.t?' ('+it.t+')':''}`;
  if(!ha||!hb)imgAlert(lab,[!ha&&{key:ka,label:'الصورة الأولى',btn:'📤 رفع الصورة الأولى'},!hb&&{key:kb,label:'الصورة الثانية',btn:'📤 رفع الصورة الثانية'}].filter(Boolean),()=>renderPlay(),'اللعبة تعمل الآن بمشهد مرسوم تلقائياً فيه 5 اختلافات.');
  if(ha&&hb){const[a,b]=await Promise.all([IMG.get(ka),IMG.get(kb)]);let n=0;
@@ -2252,6 +2252,7 @@ const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],a
  msg(pid,m){const p=this.players[pid];
   if(m.t==='hello'){const tm=this.teams();this.players[pid]={name:String(m.name||'لاعب').slice(0,24),team:(m.team!=null&&m.team<tm.length)?m.team:(p?p.team:null),active:p?p.active:true,online:true};this.save();this.push(pid);this.sendGame(pid);this.ui();if(!p)toast('📱 انضم: '+this.players[pid].name);return}
   if(!p)return;
+  if(m.t==='sx'){p.sx={k:this.cardKey(),n:Math.max(0,Math.min(2,+m.n||0))};return}
   if(['tap','ptr','val','key'].includes(m.t))return this.remote(pid,m);
   if(m.t==='bye'){p.online=false;this.ui();return}
   if(m.t==='team'){if(m.team<this.teams().length){p.team=m.team;this.save();this.push(pid);this.ui()}return}
@@ -2285,11 +2286,11 @@ const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],a
  snap(){const a=$('#area');if(!a||screen!=='play'||!S.session)return null;const c=a.cloneNode(true);const Ls=[...a.querySelectorAll('*')],Cs=[...c.querySelectorAll('*')];let pend=false;
   Ls.forEach((el,i)=>{const k=Cs[i];if(!k)return;for(const at of[...k.attributes])if(/^on/i.test(at.name))k.removeAttribute(at.name);
    if(el.tagName==='BUTTON'&&!el.hasAttribute('data-ph')&&HOST_ONLY.test(el.innerText||''))k.setAttribute('data-ho','');
-   if(/^(INPUT|TEXTAREA)$/.test(el.tagName)){k.setAttribute('value',this.mode==='fast'?'':el.value);if(el.checked)k.setAttribute('checked','')}
+   if(/^(INPUT|TEXTAREA)$/.test(el.tagName)){k.setAttribute('value',this.mode==='fast'&&!el.classList.contains('good')?'':el.value);if(el.checked)k.setAttribute('checked','')}
    if(el.tagName==='IMG'&&/^blob:/.test(el.src)){const d=this.imgCache[el.src];if(d)k.src=d;else{pend=true;this.toData(el)}}
    if(el.tagName==='CANVAS'){const im=document.createElement('img');const r=el.getBoundingClientRect(),pr=el.parentElement.getBoundingClientRect(),cs=getComputedStyle(el);
     const w=Math.min(480,el.width||1),h=Math.round(w*(el.height||1)/(el.width||1));const t=document.createElement('canvas');t.width=w;t.height=h;try{t.getContext('2d').drawImage(el,0,0,w,h);im.src=t.toDataURL('image/png')}catch(_){}
-    im.setAttribute('data-cv','');im.className=el.className;im.draggable=false;im.style.cssText=`position:${cs.position==='static'?'relative':cs.position};display:block;touch-action:none;`+(cs.position==='absolute'?`top:${(r.top-pr.top)/pr.height*100}%;left:${(r.left-pr.left)/pr.width*100}%;width:${r.width/pr.width*100}%;height:${r.height/pr.height*100}%;`:`width:100%;height:auto;`);k.replaceWith(im)}});
+    im.setAttribute('data-cv','');if(this.mode==='fast'&&el.id==='sc'){im.setAttribute('data-local-cv','');im.setAttribute('data-strokes',S.settings.scratchStrokes);im.setAttribute('data-k',this.cardKey())}im.className=el.className;im.draggable=false;im.style.cssText=`position:${cs.position==='static'?'relative':cs.position};display:block;touch-action:none;`+(cs.position==='absolute'?`top:${(r.top-pr.top)/pr.height*100}%;left:${(r.left-pr.left)/pr.width*100}%;width:${r.width/pr.width*100}%;height:${r.height/pr.height*100}%;`:`width:100%;height:auto;`);k.replaceWith(im)}});
   const g=G[S.session.cur.game];const k=this.cardKey();if(!this.ch||this.ch.k!==k){const c2=this.choices();this.ch=c2?{...c2,k}:{k,opts:null};this.chNew=true}return{g:g?g.icon+' '+g.name:'',h:c.innerHTML,v:++this.ver,opts:this.mode==='choice'?this.ch.opts:null}},
  choices(){const ss=S.session;if(!ss||!ss.cur)return null;const id=ss.cur.game;let its;try{its=items(id)}catch(e){return null}const it=its[ss.cur.idx];if(!it)return null;
   const F={proverbs:x=>x.b,emoji:x=>x.a,guess:x=>x.a,scramble:x=>x.w};const f=F[id];if(!f)return null;const ans=f(it);if(!ans)return null;
@@ -2302,9 +2303,10 @@ const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],a
  watch(){if(this.obs)this.obs.disconnect();const a=$('#area');if(!a||!this.on)return;let tm;this.obs=new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>this.sync(),200)});this.obs.observe(a,{subtree:true,childList:true,characterData:true,attributes:true});a.addEventListener('pointerup',()=>setTimeout(()=>this.sync(true),60));a.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>this.sync(),200)});
   const tt=$('#tText');if(tt){const to=new MutationObserver(()=>{if(this.net)for(const pid in this.players)this.net.send(pid,{t:'tm',v:tt.textContent})});to.observe(tt,{childList:true,characterData:true,subtree:true});this.obs2&&this.obs2.disconnect();this.obs2=to}
   setTimeout(()=>this.sync(true),250)},
+ sxOf(t){const k=this.cardKey();return Object.values(this.players).filter(q=>q.team===t&&q.sx&&q.sx.k===k).reduce((a,q)=>Math.max(a,q.sx.n),0)},
  fv(p,a){const ck=this.cardKey();if(p.vk!==ck){p.vk=ck;p.vals={}}return p.vals||(p.vals={})},
  restore(p,a){const V=this.fv(p,a);for(const k in V){const e=JSON.parse(k).reduce((e,i)=>e&&e.children[i],a);if(e&&/^(INPUT|TEXTAREA)$/.test(e.tagName))e.value=V[k]}},
- remote(pid,m){const p=this.players[pid];if(!p||!p.active||screen!=='play')return;this.noFocus=Date.now()+700;const ae=document.activeElement;setTimeout(()=>{const a2=$('#area'),f=document.activeElement;if(a2&&f&&f!==ae&&a2.contains(f))f.blur()},30);const a=$('#area');if(!a)return;const el=(m.path||[]).reduce((e,i)=>e&&e.children[i],a);if(!el||el===a)return;
+ remote(pid,m){const p=this.players[pid];if(!p||!p.active||screen!=='play')return;this.noFocus=Date.now()+700;const ae=document.activeElement;setTimeout(()=>{const a2=$('#area'),f=document.activeElement;if(a2&&f&&f!==ae&&a2.contains(f))f.blur()},30);const a=$('#area');if(!a)return;const el=(m.path||[]).reduce((e,i)=>e&&e.children[i],a);if(!el||el===a)return;if(this.mode==='fast'&&el.id==='sc')return;if(this.mode==='fast'&&el.id==='sc')return;
   const t0=S.session?S.session.turn:0;
   if(this.mode==='fast'&&p.team!=null&&S.session&&S.session.turn!==p.team){S.session.turn=p.team;save();renderTeams();const gt=$('.gturn');if(gt)gt.textContent='الدور: '+S.session.teams[p.team].name}
   const fast=this.mode==='fast';if(fast&&(m.t==='tap'||m.t==='key'))this.restore(p,a);
@@ -2403,7 +2405,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
   const mr=$('#area');const path=el=>{const p=[];while(el&&el!==mr&&el.parentNode){p.unshift([...el.parentNode.children].indexOf(el));el=el.parentNode}return el===mr?p:null};
   const ok=()=>{if(!this.st||!this.st.active){toast('⏸️ جهازك متوقف الآن');return false}return true};
   const rel=(el,e)=>{const r=el.getBoundingClientRect();return{fx:r.width?(e.clientX-r.left)/r.width:.5,fy:r.height?(e.clientY-r.top)/r.height:.5}};
-  mr.addEventListener('click',e=>{const t=e.target;const lt=t.closest('[data-local]');if(lt){e.preventDefault();e.stopPropagation();const sw=mr.querySelector('.secret');if(sw){const h=sw.classList.toggle('hide');lt.textContent=h?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة'}return}if(t.closest('[data-ho]')||t.closest('img[data-cv]'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();if(!ok())return;const p=path(t);if(!p)return;this.send({t:'tap',path:p,...rel(t,e)});Snd.click()},true);
+  mr.addEventListener('click',e=>{const t=e.target;const lt=t.closest('[data-local]');if(lt){e.preventDefault();e.stopPropagation();const sw=mr.querySelector('.secret');if(sw){const h=sw.classList.toggle('hide');lt.textContent=h?'👁️ إظهار الكلمة':'🙈 إخفاء الكلمة'}return}if(t.closest('[data-ho]')||t.closest('img[data-cv]')||t.closest('canvas'))return;if(t.closest('#more')&&this.scr&&this.scr.cv){e.preventDefault();if(ok())this.scrMore();return}if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;e.preventDefault();if(!ok())return;const p=path(t);if(!p)return;this.send({t:'tap',path:p,...rel(t,e)});Snd.click()},true);
   let lastMove=0,cvPath=null;
   mr.addEventListener('pointerdown',e=>{const im=e.target.closest('img[data-cv]');if(!im)return;e.preventDefault();if(!ok())return;cvPath=path(im);try{im.setPointerCapture(e.pointerId)}catch(_){}this.send({t:'ptr',k:'d',path:cvPath,...rel(im,e)})});
   mr.addEventListener('pointermove',e=>{if(!cvPath)return;const im=e.target.closest('img[data-cv]');if(!im)return;e.preventDefault();const n=Date.now();if(n-lastMove<45)return;lastMove=n;this.send({t:'ptr',k:'m',path:cvPath,...rel(im,e)})});
@@ -2417,7 +2419,18 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
   if(this.gv===q.v)return;this.gv=q.v;$('#plGt').textContent=q.g;
   const f=document.activeElement&&mr.contains(document.activeElement)?{p:this.pathOf(document.activeElement),v:document.activeElement.value,s:document.activeElement.selectionStart}:null;
   mr.innerHTML=q.h;$$('img[data-cv]',mr).forEach(i=>i.draggable=false);
-  if(f&&f.p){const el=f.p.reduce((e,i)=>e&&e.children[i],mr);if(el&&/^(INPUT|TEXTAREA)$/.test(el.tagName)){el.value=f.v;el.focus();try{el.setSelectionRange(f.s,f.s)}catch(_){}}}},
+  if(f&&f.p){const el=f.p.reduce((e,i)=>e&&e.children[i],mr);if(el&&/^(INPUT|TEXTAREA)$/.test(el.tagName)){el.value=f.v;el.focus();try{el.setSelectionRange(f.s,f.s)}catch(_){}}}this.initScratch()},
+ initScratch(){const mr=$('#area');const im=mr&&mr.querySelector('img[data-local-cv]');if(!im){return}
+  const k=im.dataset.k;if(!this.scr||this.scr.k!==k)this.scr={k,mx:+im.dataset.strokes||6,used:0,extra:0,cv:null,won:false};const S0=this.scr;let cv=S0.cv;
+  if(!cv){cv=document.createElement('canvas');S0.cv=cv;cv.width=480;cv.height=300;const cp=new Image();cp.onload=()=>{cv.width=cp.naturalWidth;cv.height=cp.naturalHeight;cv.getContext('2d').drawImage(cp,0,0);if(S0.won)cv.getContext('2d').clearRect(0,0,cv.width,cv.height)};cp.src=im.src;
+   let drawing=false,len=0,last=null;const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,w:r.width}};
+   const sc=(a,b)=>{const x=cv.getContext('2d');x.globalCompositeOperation='destination-out';x.lineWidth=Math.max(14*cv.width/a.w,cv.width*.05);x.lineCap='round';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x+.01,b.y);x.stroke()};
+   cv.onpointerdown=e=>{e.preventDefault();if(S0.won)return;if(!this.st||!this.st.active){toast('⏸️ جهازك متوقف الآن');return}if(S0.used>=S0.mx+S0.extra){toast('انتهت الكشطات! خمّنوا الآن 🤔');return}drawing=true;len=0;last=pos(e);S0.used++;this.scrLabel();try{cv.setPointerCapture(e.pointerId)}catch(_){}sc(last,last)};
+   cv.onpointermove=e=>{if(!drawing)return;e.preventDefault();const p=pos(e),d=Math.hypot(p.x-last.x,p.y-last.y);if(len+d>cv.width*.35){drawing=false;return}len+=d;sc(last,p);last=p};cv.onpointerup=cv.onpointercancel=()=>{drawing=false}}
+  cv.style.cssText=im.style.cssText;cv.className=im.className;im.replaceWith(cv);
+  if(!S0.won&&mr.querySelector('input.good')){S0.won=true;cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}this.scrLabel()},
+ scrLabel(){const S0=this.scr;if(!S0)return;const l=$('#area #sl');if(l)l.textContent=`الكشطات المتبقية: ${fmt(Math.max(0,S0.mx+S0.extra-S0.used))} من ${fmt(S0.mx+S0.extra)}`;const m=$('#area #mrn');if(m)m.textContent=fmt(2-S0.extra);const b=$('#area #more');if(b)b.disabled=S0.extra>=2},
+ scrMore(){const S0=this.scr;if(S0.won)return;if(S0.extra>=2){toast('انتهت الكشطات الإضافية (٢ فقط)');return}S0.extra++;this.send({t:'sx',n:S0.extra});Snd.click();this.scrLabel()},
  settings(){const s=this.st;const m=modal(`<h3 style="color:var(--wine)">⚙️ إعدادات اللاعب</h3><label class="lbl">اسمك</label><input class="inp" id="peName" value="${esc(this.name)}" maxlength="24">${s?`<label class="lbl">الفريق</label><div class="pl-teams">${s.teams.map((n,i)=>`<button class="btn ${i===s.team?'':'ghost'}" data-pt="${i}">${esc(n)}</button>`).join('')}</div>`:''}<div class="row center"><button class="btn" id="peSave">حفظ</button><button class="btn ghost" id="peLeave">🚪 خروج</button></div>`);
    $$('[data-pt]',m).forEach(b=>b.onclick=()=>{this.team=+b.dataset.pt;this.keep();this.send({t:'team',team:this.team});closeModal()});
    $('#peSave',m).onclick=()=>{const v=$('#peName',m).value.trim();if(v){this.name=v;this.keep();this.hello()}closeModal()};
