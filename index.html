@@ -2253,7 +2253,8 @@ const LIVE={on:false,code:'',players:{},mode:'fast',open:true,round:0,order:[],a
   try{this.net=await hostNet(this.code,(pid,m)=>this.msg(pid,m),(s,why)=>{this.status=s;if(s==='ok'&&this.net)this.net.send('*',{t:'who'});this.ui()})}catch(e){this.on=false;this.status='';toast('⚠️ تعذّر الربط — تأكد من اتصال الإنترنت');this.ui();return}},
  stop(){if(this.net){const n=this.net;try{n.send('*',{t:'end'})}catch(e){}setTimeout(()=>{try{n.close()}catch(e){}},700)}this.net=null;this.on=false;try{localStorage.removeItem(LKEY)}catch(e){}this.ui()},
  msg(pid,m){const p=this.players[pid];
-  if(m.t==='hello'){const tm=this.teams();this.players[pid]={name:String(m.name||'لاعب').slice(0,24),team:(m.team!=null&&m.team<tm.length)?m.team:(p?p.team:null),active:p?p.active:true,online:true};this.save();this.push(pid);this.sendGame(pid);this.ui();if(!p)toast('📱 انضم: '+this.players[pid].name);return}
+  if(m.t==='leave'){if(p){delete this.players[pid];this.order=this.order.filter(x=>x!==pid);(this.gone||(this.gone={}))[pid]=1;this.save();this.ui();toast('📱 غادر: '+p.name);try{this.net.send(pid,{t:'end'})}catch(e){}}return}
+  if(m.t==='hello'){if(this.gone&&this.gone[pid])return this.net&&this.net.send(pid,{t:'end'});const tm=this.teams();this.players[pid]={name:String(m.name||'لاعب').slice(0,24),team:(m.team!=null&&m.team<tm.length)?m.team:(p?p.team:null),active:p?p.active:true,online:true};this.save();this.push(pid);this.sendGame(pid);this.ui();if(!p)toast('📱 انضم: '+this.players[pid].name);return}
   if(!p)return;
   if(m.t==='ve'){if(!p.active||screen!=='play')return;const a=$('#area');if(a&&a._ve&&S.session){const t0=S.session.turn,sum=()=>S.session.teams.reduce((x,t)=>x+t.score,0),s0=sum();if(p.team!=null&&t0!==p.team){S.session.turn=p.team;save();renderTeams()}a._ve(m.v);if(sum()===s0&&S.session.turn!==t0){S.session.turn=t0;save();renderTeams()}}return}
   if(m.t==='sx'){p.sx={k:this.cardKey(),n:Math.max(0,Math.min(2,+m.n||0))};return}
@@ -2362,6 +2363,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  async start(code){this.code=code.toUpperCase();document.body.classList.add('player-mode');
   let d={};try{d=JSON.parse(PST.getItem(PKEY)||'{}')}catch(e){}
   this.pid=d.pid||('p'+Math.random().toString(36).slice(2,10));this.name=d.name||'';this.team=d.code===this.code?d.team:null;this.keep();
+  try{if(PST.getItem('lammaWanasa.left')===this.code)return this.endNow('خرجت من هذه الجلسة ولا يمكنك العودة إليها.')}catch(e){}
   if(!this.name)return this.askName();this.connect()},
  keep(){try{PST.setItem(PKEY,JSON.stringify({pid:this.pid,name:this.name,code:this.code,team:this.team}))}catch(e){}},
  askName(){$('#app').innerHTML=`<div class="pl"><div class="card orn pl-card"><h2 class="ttl">📱 الانضمام للمسابقة</h2><p class="note">الرمز: <b>${esc(this.code)}</b></p><label class="lbl">اسمك</label><input class="inp" id="plName" maxlength="24" value="${esc(this.name)}" placeholder="مثلاً: أحمد"><div class="row center"><button class="btn" id="plGo">دخول ▶</button></div></div></div>`;
@@ -2369,7 +2371,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  hello(){this.net&&this.net.send({t:'hello',name:this.name,team:this.team})},
  async connect(){this.render();if(this.net)return;try{this.net=await playerNet(this.code,this.pid,m=>this.onMsg(m),(s,d)=>{this.status=s;this.detail=d||'';if(s==='ok')this.hello();this.render()})}catch(e){this.status='fail';this.render()}
   clearInterval(this.hv);this.hv=setInterval(()=>{if(!this.st&&this.status==='ok')this.hello()},3000)},
- endNow(){window.__plEnd=true;this.ended=true;clearInterval(this.hv);try{const d=JSON.parse(PST.getItem(PKEY)||'{}');d.code='';d.team=null;PST.setItem(PKEY,JSON.stringify(d))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}$('#app').innerHTML='<div class="pl"><div class="card orn pl-card" style="text-align:center"><h2 class="ttl">انتهت الجلسة 👋</h2><p class="note">أُنهي الربط من جهاز المتحكم. شكراً للمشاركة!</p></div></div>'},
+ endNow(msg){window.__plEnd=true;this.ended=true;clearInterval(this.hv);try{const d=JSON.parse(PST.getItem(PKEY)||'{}');d.code='';d.team=null;PST.setItem(PKEY,JSON.stringify(d))}catch(e){}try{history.replaceState(null,'',location.pathname)}catch(e){}$('#app').innerHTML='<div class="pl"><div class="card orn pl-card" style="text-align:center"><h2 class="ttl">انتهت الجلسة 👋</h2><p class="note">'+(msg||'أُنهي الربط من جهاز المتحكم. شكراً للمشاركة!')+'</p></div></div>'},
  onMsg(m){if(this.ended)return;if(m.t==='end')return this.endNow();if(m.t==='who')return this.hello();
   if(m.t==='toast'){toast(m.v);return}
   if(m.t==='tm'){const t=$('#plTimer');if(t)t.textContent=m.v;return}
@@ -2453,7 +2455,7 @@ const PL={code:'',pid:'',name:'',st:null,net:null,status:'connecting',draft:'',
  settings(){const s=this.st;const m=modal(`<h3 style="color:var(--wine)">⚙️ إعدادات اللاعب</h3><label class="lbl">اسمك</label><input class="inp" id="peName" value="${esc(this.name)}" maxlength="24">${s?`<label class="lbl">الفريق</label><div class="pl-teams">${s.teams.map((n,i)=>`<button class="btn ${i===s.team?'':'ghost'}" data-pt="${i}">${esc(n)}</button>`).join('')}</div>`:''}<div class="row center"><button class="btn" id="peSave">حفظ</button><button class="btn ghost" id="peLeave">🚪 خروج</button></div>`);
    $$('[data-pt]',m).forEach(b=>b.onclick=()=>{this.team=+b.dataset.pt;this.keep();this.send({t:'team',team:this.team});closeModal()});
    $('#peSave',m).onclick=()=>{const v=$('#peName',m).value.trim();if(v){this.name=v;this.keep();this.hello()}closeModal()};
-   $('#peLeave',m).onclick=()=>{try{const d=JSON.parse(PST.getItem(PKEY)||'{}');d.code='';PST.setItem(PKEY,JSON.stringify(d))}catch(e){}location.href=location.pathname}}};
+   $('#peLeave',m).onclick=()=>{try{this.send({t:'leave'})}catch(e){}try{PST.setItem('lammaWanasa.left',this.code)}catch(e){}closeModal();setTimeout(()=>this.endNow('خرجت من الجلسة. لا يمكنك العودة إليها.'),150)}}};
 function joinPrompt(){const m=modal(`<h3 style="color:var(--wine)">📱 انضم من الجوال</h3><p class="note">اكتب الرمز الظاهر على شاشة المتحكم.</p><input class="inp" id="jCode" maxlength="5" style="text-align:center;font-size:1.6rem;letter-spacing:.3em;text-transform:uppercase" placeholder="ABCDE"><div class="row center"><button class="btn" id="jGo">انضمام ▶</button><button class="btn ghost" data-close>إلغاء</button></div>`);
  const go=()=>{const c=$('#jCode',m).value.trim().toUpperCase();if(c.length<4)return Snd.err();location.href=location.pathname+'?join='+c+(NET.test?'&net=bc':'')};$('#jGo',m).onclick=go;$('#jCode',m).onkeydown=e=>{if(e.key==='Enter')go()}}
 </script>
