@@ -1776,7 +1776,7 @@ function svgPt(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.client
 const DOTTED=[...'بتثجخذزشضظغفقنيةئ'];const DSET=new Set(DOTTED);
 const DIPLO_PHR=['مع فائق احترامي وتقديري','لا شكّ أنّ لك وجهة نظر جديرة بالاهتمام','لعلّنا نلتقي في منتصف الطريق','أقدّر حرصك واهتمامك','اسمح لي أن أقترح','يسعدني أن أوضّح','من باب الحرص على المودّة','أرجو أن يتّسع صدرك لرأيي'];
 const GAMES=[
-{id:'nodots',name:'بدون نقاط',icon:'🚫',timed:1,c:'#7d2443',desc:'تكلّم في الموضوع دون أي حرف منقوط!',rules:'يختار الفريق متحدثاً يتكلم في الموضوع حتى ينتهي الوقت دون أن ينطق كلمة فيها حرف منقوط. تبدأ اللعبة بخمس نقاط. كل زلّة يكتشفها الفريق المنافس: اضغطوا «زلّة!» لخصم نقطة من نقاط اللعبة. وكل كلمة صحيحة يقولها المتحدث: اضغطوا «كلمة صح» لإضافة نقطة. وكل كلمة فيها حرف منقوط تُكتب في خانة «جرّب جملة» تُخصم نقطة تلقائياً. عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى رصيد الفريق.',fields:[['q','الموضوع أو السؤال']],build:()=>P(D.nodots).map(([q])=>({q})),render:rNoDots},
+{id:'nodots',name:'بدون نقاط',icon:'🚫',timed:1,c:'#7d2443',desc:'تكلّم في الموضوع دون أي حرف منقوط!',rules:'يختار الفريق متحدثاً يتكلم في الموضوع حتى ينتهي الوقت دون أن ينطق كلمة فيها حرف منقوط. تبدأ اللعبة بخمس نقاط. يكتب الفريق كل كلمة يقولها المتحدث في خانة الإدخال ثم يضغط أضف: الكلمة بدون حروف منقوطة تضيف نقطة، والكلمة فيها حرف منقوط تخصم نقطة تلقائياً. عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى رصيد الفريق.',fields:[['q','الموضوع أو السؤال']],build:()=>P(D.nodots).map(([q])=>({q})),render:rNoDots},
 {id:'proverbs',name:'الأمثال الناقصة',icon:'📜',c:'#b7792b',desc:'أكمل المثل العربي المشهور.',rules:'تظهر بداية مثل عربي، وأول فريق يكمله بشكل صحيح يحصل على نقطة.',fields:[['a','بداية المثل'],['b','تكملة المثل']],build:()=>P(D.proverbs).map(([a,b])=>({a,b})),render:rProverb},
 {id:'story3',name:'حكاية من 3 كلمات',icon:'📖',c:'#6b7a4a',desc:'ألّف حكاية تجمع ثلاث كلمات.',rules:'كوّنوا حكاية قصيرة ومترابطة تجمع الكلمات الثلاث خلال دقيقة تقريباً. الحضور يصوّتون لأطرف وأذكى حكاية.',fields:[['w','الكلمات الثلاث (افصل بينها بفاصلة)']],conv:o=>({w:SPL(o.w).slice(0,3)}),build:genStory,render:rStory},
 {id:'secret',name:'الرسالة السرية',icon:'✉️',timed:1,c:'#2f5f8f',desc:'أوصل الكلمة لفريقك دون أن تنطقها.',rules:'يرى لاعب واحد الكلمة السرية ثم يخفيها، ويحاول إيصالها لفريقه بالشرح أو التمثيل دون نطقها أو نطق جزء منها قبل انتهاء الوقت.',fields:[['w','الكلمة السرية'],['c','الفئة']],build:()=>P(D.secret).flatMap(([c,ws])=>SPL(ws).map(w=>({w,c}))),render:rSecret},
@@ -1806,21 +1806,19 @@ function rNoDots(el,it){
  <p class="note center">🚫 الحروف المنقوطة الممنوعة:</p><div class="letters bad">${DOTTED.map(c=>`<span>${c}</span>`).join('')}</div>
  <p class="note center">✅ الحروف المسموحة:</p><div class="letters ok">${[...'اءحدرسصطعكلمهوى'].map(c=>`<span>${c}</span>`).join('')}</div>
  <p class="note center" style="font-size:1.3rem">⭐ نقاط اللعبة: <b id="ndp">${fmt(pool)}</b></p>
- <div class="row center"><button class="btn red xl" id="slip">⚠️ زلّة! (−${fmt(1)})</button><button class="btn olive xl" id="hold">✅ كلمة صح (+${fmt(1)})</button></div>
- <form class="row center" id="nf" style="max-width:30rem;margin-inline:auto"><input class="inp" id="nw" style="flex:1" placeholder="اكتب الكلمة التي يقولها المتحدث..." autocomplete="off"><button class="btn">➕ أضف</button></form>
- <p class="note center">كل كلمة فيها حرف منقوط تُخصم نقطة تلقائياً عند الإضافة</p><div class="found" id="nl"></div>`;
- const ndp=$('#ndp',el),slip=$('#slip',el),hold=$('#hold',el),list=$('#nl',el);
+ <div class="row center" style="max-width:30rem;margin-inline:auto"><input class="inp" id="nw" style="flex:1" placeholder="اكتب الكلمة التي يقولها المتحدث..." autocomplete="off"><button class="btn" id="nadd" type="button">➕ أضف</button></div>
+ <p class="note center">الكلمة فيها حرف منقوط تخصم نقطة، والكلمة بدون حروف منقوطة تضيف نقطة</p><div class="found" id="nl"></div>`;
+ const ndp=$('#ndp',el),inp=$('#nw',el),list=$('#nl',el);
  const show=()=>{ndp.textContent=fmt(pool)};
- slip.onclick=()=>{if(ended)return;pool--;show();shakeEl(el);Snd.err()};
- hold.onclick=()=>{if(ended)return;pool++;show();Snd.win()};
- // كل كلمة تُضاف: إن فيها حرف منقوط تُخصم نقطة، وإلا تُعتبر كلمة صحيحة
- $('#nf',el).onsubmit=e=>{e.preventDefault();const inp=$('#nw',el);const w=inp.value.trim();if(!w||ended)return;
+ const add=()=>{const w=inp.value.trim();if(!w||ended)return;
   const bad=[...w].some(c=>DSET.has(c));
-  if(bad){pool--;show();shakeEl(el);Snd.err()}else Snd.click();
+  if(bad){pool--;show();shakeEl(el);Snd.err()}else{pool++;show();Snd.win()}
   list.insertAdjacentHTML('beforeend',`<span class="${bad?'':'ok'}" style="${bad?'color:var(--wine)':''}">${bad?'✗':'✓'} ${esc(w)}</span>`);
   inp.value='';inp.focus()};
+ $('#nadd',el).onclick=add;
+ inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  // عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى الفريق
- Timer.onEnd=()=>{if(ended)return;ended=true;slip.disabled=true;hold.disabled=true;if(ss&&pool)addScore(team,pool);toast('⏰ نقاط اللعبة '+(pool>=0?'+':'')+fmt(pool)+(ss?' لـ '+ss.teams[team].name:''))};
+ Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#nadd',el).disabled=true;if(ss&&pool)addScore(team,pool);toast('⏰ نقاط اللعبة '+(pool>=0?'+':'')+fmt(pool)+(ss?' لـ '+ss.teams[team].name:''))};
 }
 function rDiplo(el,it){el.innerHTML=`<div class="cat-chip">🎭 الموقف</div><div class="big-q">${esc(it.q)}</div><p class="note center">ردّوا بالفصحى وبلباقة دبلوماسية دون جرح المشاعر ودون كذب.</p><p class="note center">عبارات مساعدة:</p><div class="phr">${DIPLO_PHR.map(p=>`<span>${p}</span>`).join('')}</div>`}
 function ansBox(el,answers,ph='✍️ اكتبوا الإجابة هنا…',onOk=null){let won=false;const W=document.createElement('div');W.innerHTML=`<div class="math-ans"><input class="inp" id="aIn" placeholder="${ph}" autocomplete="off"><button class="btn" id="aChk">✔ تحقق</button></div><div id="aRes" class="note" style="text-align:center;min-height:1.4em"></div>`;el.insertBefore(W,el.querySelector(':scope > .reveal')||null);
@@ -1944,17 +1942,19 @@ function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;cons
 function rWrong(el,it){const ss=S.session;const team=ss?ss.turn:null;let pool=5,ended=false;
  el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة، واكتبوها بالإدخال.</p>
  <p class="note center" style="font-size:1.3rem">⭐ نقاط اللعبة: <b id="wp">${fmt(pool)}</b></p>
- <form class="row center" id="wf" style="max-width:30rem;margin-inline:auto"><input class="inp" id="ww" style="flex:1" placeholder="اكتب الإجابة التي يقولها الفريق..." autocomplete="off"><button class="btn">➕ أضف</button></form>
+ <div class="row center" style="max-width:30rem;margin-inline:auto"><input class="inp" id="ww" style="flex:1" placeholder="اكتب الإجابة التي يقولها الفريق..." autocomplete="off"><button class="btn" id="wadd" type="button">➕ أضف</button></div>
  <p class="note center">الإجابة الصحيحة المكتوبة تخصم نقطة، وأي إجابة خاطئة ذكية تضيف نقطة</p><div class="found" id="wl"></div>
  ${revealBtn('🔒 إظهار الإجابة الصحيحة (الممنوعة)',`<div class="answer">${esc(fmt(it.a))}</div>`)}`;
- const wp=$('#wp',el),list=$('#wl',el);const show=()=>{wp.textContent=fmt(pool)};
- $('#wf',el).onsubmit=e=>{e.preventDefault();const inp=$('#ww',el);const w=inp.value.trim();if(!w||ended)return;
+ const wp=$('#wp',el),inp=$('#ww',el),list=$('#wl',el);const show=()=>{wp.textContent=fmt(pool)};
+ const add=()=>{const w=inp.value.trim();if(!w||ended)return;
   const oops=normW(w)===normW(it.a);
   if(oops){pool--;show();shakeEl(el);Snd.err()}else{pool++;show();Snd.win()}
   list.insertAdjacentHTML('beforeend',`<span class="${oops?'':'ok'}" style="${oops?'color:var(--wine)':''}">${oops?'✗':'✓'} ${esc(w)}</span>`);
   inp.value='';inp.focus()};
+ $('#wadd',el).onclick=add;
+ inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  // عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى الفريق
- Timer.onEnd=()=>{if(ended)return;ended=true;$('#wf',el).querySelectorAll('input,button').forEach(x=>x.disabled=true);if(ss&&pool)addScore(team,pool);toast('⏰ نقاط اللعبة '+(pool>=0?'+':'')+fmt(pool)+(ss?' لـ '+ss.teams[team].name:''))}}
+ Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#wadd',el).disabled=true;if(ss&&pool)addScore(team,pool);toast('⏰ نقاط اللعبة '+(pool>=0?'+':'')+fmt(pool)+(ss?' لـ '+ss.teams[team].name:''))}}
 function rScramble(el,it){const chars=[...it.w];let order=chars.map((_,i)=>i);let g=0;do{order=shuf(order);g++}while(chars.length>1&&g<20&&order.map(i=>chars[i]).join('')===it.w);let picked=[];let won=false;
  el.innerHTML=`<p class="note center">اضغطوا على الحروف بالترتيب لتكوين كلمة صحيحة (${fmt(chars.length)} حروف)</p><div id="sb"></div><div class="row center"><button class="btn ghost" id="clr">↺ مسح</button></div>${revealBtn('💡 تلميح',`<div class="answer sm">${esc(it.c)}</div>`)}${revealBtn('🧩 إظهار الحل',`<div class="answer">${esc(it.w)}</div>`)}`;
  const draw=(ok)=>{$('#sb',el).innerHTML=`<div class="tiles slots ${ok?'ok':''}">${chars.map((_,k)=>picked[k]!=null?`<button class="tile-l" data-p="${k}">${chars[picked[k]]}</button>`:'<span class="tile-l empty"></span>').join('')}</div><div class="tiles">${order.map(i=>picked.includes(i)?'<span class="tile-l used"></span>':`<button class="tile-l" data-i="${i}">${chars[i]}</button>`).join('')}</div>`;
