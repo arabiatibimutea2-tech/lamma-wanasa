@@ -1815,7 +1815,7 @@ function items(id){const g=G[id];const b=builtin(id);if(g.bankOnly)return b;retu
 /* ======================= عارضات الألعاب ======================= */
 const fastOn=()=>typeof LIVE!=='undefined'&&LIVE.on&&LIVE.mode==='fast'&&S.session&&S.session.teams.length>1;
 function rNoDots(el,it){
- const ss=S.session;const team=ss?ss.turn:null;let ended=false;const fa=()=>fastOn(),pools={};const K=()=>fa()?ss.turn:team;if(ss)ss.teams.forEach((_,i)=>pools[i]=5);const pdisp=()=>fa()?ss.teams.map((t,i)=>esc(t.name)+': '+fmt(pools[i])).join(' • '):fmt(pools[team]);
+ const ss=S.session;const team=ss?ss.turn:null;let ended=false;const fa=()=>fastOn(),pools={},ansd={};const K=()=>fa()?ss.turn:team;if(ss)ss.teams.forEach((_,i)=>pools[i]=5);const pdisp=()=>fa()?ss.teams.map((t,i)=>esc(t.name)+': '+fmt(pools[i])).join(' • '):fmt(pools[team]);
  el.innerHTML=`<div class="big-q">${esc(it.q)}</div>
  <p class="note center">🚫 الحروف المنقوطة الممنوعة:</p><div class="letters bad">${DOTTED.map(c=>`<span>${c}</span>`).join('')}</div>
  <p class="note center">✅ الحروف المسموحة:</p><div class="letters ok">${[...'اءحدرسصطعكلمهوى'].map(c=>`<span>${c}</span>`).join('')}</div>
@@ -1826,13 +1826,13 @@ function rNoDots(el,it){
  const show=()=>{ndp.innerHTML=pdisp()};
  const add=()=>{const w=inp.value.trim();if(!w||ended)return;
   const bad=[...w].some(c=>DSET.has(c));
-  if(bad){pools[K()]--;show();shakeEl(el);Snd.err()}else{pools[K()]++;show();Snd.win()}
+  ansd[K()]=1;if(bad){pools[K()]--;show();shakeEl(el);Snd.err()}else{pools[K()]++;show();Snd.win()}
   list.insertAdjacentHTML('beforeend',`<span class="${bad?'':'ok'}" style="${bad?'color:var(--wine)':''}">${bad?'✗':'✓'} ${esc(w)}</span>`);
   inp.value='';inp.focus()};
  $('#nadd',el).onclick=add;
  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  // عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى الفريق
- Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#nadd',el).disabled=true;if(ss)for(const k in pools){if((fa()||+k===team)&&pools[k])addScore(+k,pools[k])}toast('⏰ '+(fa()?ss.teams.map((t,i)=>esc(t.name)+' '+(pools[i]>=0?'+':'')+fmt(pools[i])).join(' • '):'نقاط اللعبة '+(pools[team]>=0?'+':'')+fmt(pools[team])+(ss?' لـ '+ss.teams[team].name:'')))};
+ Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#nadd',el).disabled=true;if(ss)for(const k in pools){if((fa()||+k===team)&&ansd[k]&&pools[k])addScore(+k,pools[k])}toast('⏰ '+(fa()?ss.teams.map((t,i)=>esc(t.name)+' '+(ansd[i]?(pools[i]>=0?'+':'')+fmt(pools[i]):'بدون إجابة: 0')).join(' • '):(ansd[team]?'نقاط اللعبة '+(pools[team]>=0?'+':'')+fmt(pools[team])+(ss?' لـ '+ss.teams[team].name:''):'لا إجابات — لا نقاط')))};
 }
 function rDiplo(el,it){el.innerHTML=`<div class="cat-chip">🎭 الموقف</div><div class="big-q">${esc(it.q)}</div><p class="note center">ردّوا بالفصحى وبلباقة دبلوماسية دون جرح المشاعر ودون كذب.</p><p class="note center">عبارات مساعدة:</p><div class="phr">${DIPLO_PHR.map(p=>`<span>${p}</span>`).join('')}</div>`}
 function ansBox(el,answers,ph='✍️ اكتبوا الإجابة هنا…',onOk=null,inlineReveal=false){let won=false;const W=document.createElement('div');W.innerHTML=`<div class="math-ans"><input class="inp" id="aIn" placeholder="${ph}" autocomplete="off"><button class="btn" id="aChk">✔ تحقق</button></div><div id="aRes" class="note" style="text-align:center;min-height:1.4em"></div>`;el.insertBefore(W,el.querySelector(':scope > .reveal')||null);
@@ -1994,7 +1994,7 @@ function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;cons
  const place=()=>{if(!Q)return;const i=Q.cell;Q=null;b[i]=M[cur];const w=LINES.find(l=>l.every(k=>b[k]===M[cur]));if(w){winLine=w;over=true;draw();addScore(T[cur],3);const lo=1-cur;if(right[lo])addScore(T[lo],right[lo]);toast('🏆 فاز '+ss.teams[T[cur]].name+' (+٣)'+(right[lo]?' • '+ss.teams[T[lo]].name+' +'+fmt(right[lo])+' عن إجاباته الصحيحة':''));confetti(1500);return}if(b.every(Boolean)){over=true;[0,1].forEach(k=>{if(right[k])addScore(T[k],right[k])});toast('🤝 تعادل! كل فريق يأخذ نقاط إجاباته الصحيحة');draw();return}Snd.click();cur=1-cur;draw();follow()};
  const pass=()=>{if(!Q)return;Q=null;Snd.err();cur=1-cur;draw();follow()};
  const ask=i=>{if(over||b[i]||Q)return;Snd.click();const q=all[qi%all.length];qi++;Q={q,cell:i,opts:xoOptions(q,all,qi)};draw()};draw();setTimeout(follow,50)}
-function rWrong(el,it){const ss=S.session;const team=ss?ss.turn:null;let ended=false;const fa=()=>fastOn(),pools={};const K=()=>fa()?ss.turn:team;if(ss)ss.teams.forEach((_,i)=>pools[i]=5);const pdisp=()=>fa()?ss.teams.map((t,i)=>esc(t.name)+': '+fmt(pools[i])).join(' • '):fmt(pools[team]);
+function rWrong(el,it){const ss=S.session;const team=ss?ss.turn:null;let ended=false;const fa=()=>fastOn(),pools={},ansd={};const K=()=>fa()?ss.turn:team;if(ss)ss.teams.forEach((_,i)=>pools[i]=5);const pdisp=()=>fa()?ss.teams.map((t,i)=>esc(t.name)+': '+fmt(pools[i])).join(' • '):fmt(pools[team]);
  el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة، واكتبوها بالإدخال.</p>
  <p class="note center" style="font-size:1.3rem">⭐ نقاط اللعبة: <b id="wp">${pdisp()}</b></p>
  <div class="row center" style="max-width:40rem;margin-inline:auto;flex-wrap:wrap"><input class="inp" id="ww" style="flex:1;min-width:10rem" placeholder="اكتب الإجابة التي يقولها الفريق..." autocomplete="off"><button class="btn" id="wadd" type="button">➕ أضف</button><div class="reveal" style="display:contents;margin:0"><button class="btn gold" data-reveal type="button">🔒 إظهار الإجابة الممنوعة</button><div class="reveal-body hidden" style="flex-basis:100%"><div class="answer">${esc(fmt(it.a))}</div></div></div></div>
@@ -2002,13 +2002,13 @@ function rWrong(el,it){const ss=S.session;const team=ss?ss.turn:null;let ended=f
  const wp=$('#wp',el),inp=$('#ww',el),list=$('#wl',el);const show=()=>{wp.innerHTML=pdisp()};
  const add=()=>{const w=inp.value.trim();if(!w||ended)return;
   const oops=normW(w)===normW(it.a);
-  if(oops){pools[K()]--;show();shakeEl(el);Snd.err()}else{pools[K()]++;show();Snd.win()}
+  ansd[K()]=1;if(oops){pools[K()]--;show();shakeEl(el);Snd.err()}else{pools[K()]++;show();Snd.win()}
   list.insertAdjacentHTML('beforeend',`<span class="${oops?'':'ok'}" style="${oops?'color:var(--wine)':''}">${oops?'✗':'✓'} ${esc(w)}</span>`);
   inp.value='';inp.focus()};
  $('#wadd',el).onclick=add;
  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
  // عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى الفريق
- Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#wadd',el).disabled=true;if(ss)for(const k in pools){if((fa()||+k===team)&&pools[k])addScore(+k,pools[k])}toast('⏰ '+(fa()?ss.teams.map((t,i)=>esc(t.name)+' '+(pools[i]>=0?'+':'')+fmt(pools[i])).join(' • '):'نقاط اللعبة '+(pools[team]>=0?'+':'')+fmt(pools[team])+(ss?' لـ '+ss.teams[team].name:'')))}}
+ Timer.onEnd=()=>{if(ended)return;ended=true;inp.disabled=true;$('#wadd',el).disabled=true;if(ss)for(const k in pools){if((fa()||+k===team)&&ansd[k]&&pools[k])addScore(+k,pools[k])}toast('⏰ '+(fa()?ss.teams.map((t,i)=>esc(t.name)+' '+(ansd[i]?(pools[i]>=0?'+':'')+fmt(pools[i]):'بدون إجابة: 0')).join(' • '):(ansd[team]?'نقاط اللعبة '+(pools[team]>=0?'+':'')+fmt(pools[team])+(ss?' لـ '+ss.teams[team].name:''):'لا إجابات — لا نقاط')))}}
 function rScramble(el,it){const chars=[...it.w];let order=chars.map((_,i)=>i);let g=0;do{order=shuf(order);g++}while(chars.length>1&&g<20&&order.map(i=>chars[i]).join('')===it.w);let picked=[];let won=false;
  el.innerHTML=`<div class="row center" style="flex-wrap:wrap;align-items:center;gap:.5rem"><span class="note" style="margin:0">اضغطوا على الحروف بالترتيب لتكوين كلمة صحيحة (${fmt(chars.length)} حروف)</span><button class="btn ghost sm" id="clr" type="button">↺ مسح</button><button class="btn gold sm" id="hB" type="button">💡 تلميح</button><button class="btn gold sm" id="sB" type="button">🧩 إظهار الحل</button></div><div class="reveal-body hidden" id="hBody" style="text-align:center;margin:.3rem 0"><div class="answer sm">${esc(it.c)}</div></div><div class="reveal-body hidden" id="sBody" style="text-align:center;margin:.3rem 0"><div class="answer">${esc(it.w)}</div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;min-height:55vh"><div id="sslots"></div><div id="sb"></div></div>`;
  const draw=(ok)=>{$('#sslots',el).innerHTML=`<div class="tiles slots ${ok?'ok':''}">${chars.map((_,k)=>picked[k]!=null?`<button class="tile-l" data-p="${k}">${chars[picked[k]]}</button>`:'<span class="tile-l empty"></span>').join('')}</div>`;$('#sb',el).innerHTML=`<div class="tiles">${order.map(i=>picked.includes(i)?'<span class="tile-l used"></span>':`<button class="tile-l" data-i="${i}">${chars[i]}</button>`).join('')}</div>`;
