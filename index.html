@@ -1834,9 +1834,9 @@ function rSecret(el,it){el.innerHTML=`<div class="cat-chip">الفئة: ${esc(it
 function rSyn(el,it){const ss=S.session;const team=ss?ss.turn:null;const syn=String(it.s).split(/[،,]/).map(x=>x.trim()).filter(Boolean);const found=new Set();let ended=false;
  el.innerHTML=`<div class="big-q" style="font-size:3rem">${esc(it.w)}</div><p class="note center">اذكروا مرادفات لهذه الكلمة أو كلمة أسهل منها بالمعنى نفسه.</p>
  <p class="note center" style="font-size:1.3rem">⭐ المرادفات الصحيحة: <b id="sc">${fmt(0)}</b></p>
- <div class="row center" style="max-width:30rem;margin-inline:auto"><input class="inp" id="sw" style="flex:1" placeholder="اكتب المرادف..." autocomplete="off"><button class="btn" id="sadd" type="button">➕ أضف</button></div>
+ <div class="row center" style="max-width:38rem;margin-inline:auto;flex-wrap:wrap"><input class="inp" id="sw" style="flex:1;min-width:10rem" placeholder="اكتب المرادف..." autocomplete="off"><button class="btn" id="sadd" type="button">➕ أضف</button><div class="reveal" style="display:contents;margin:0"><button class="btn gold" data-reveal type="button">🔁 إظهار المرادفات</button><div class="reveal-body hidden" style="flex-basis:100%"><div class="answer">${esc(it.s)}</div></div></div></div>
  <p class="note center">تنضاف نقاط المرادفات الصحيحة للفريق عند انتهاء الوقت</p>
- <div class="found" id="sl"></div>${revealBtn('🔁 إظهار المرادفات',`<div class="answer">${esc(it.s)}</div>`)}`;
+ <div class="found" id="sl"></div>`;
  const inp=$('#sw',el),list=$('#sl',el);
  const add=()=>{const w=inp.value.trim();if(!w||ended)return;const k=syn.find(x=>normW(x)===normW(w));
   if(k&&found.has(normW(k))){toast('هذا المرادف مضاف مسبقاً');inp.value='';return}
