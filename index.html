@@ -775,7 +775,7 @@ D.proverbs=`
 اللي تعرفه|أحسن من اللي ما تعرفه
 `;
 D.emoji=`
-⏰⚔️|الوقت كالسيف إن لم تقطعه قطعك
+⏰ = ⚔️ ✂️⏰❌ ➡️ ⚔️✂️😰|الوقت كالسيف إن لم تقطعه قطعك
 🐒👀👩‍👦 = 🦌|القرد في عين أمه غزال
 🐦✋ > 🔟🐦🌳|عصفور في اليد خير من عشرة على الشجرة
 ☝️✋ 🚫👏|يد واحدة لا تصفق
@@ -803,10 +803,10 @@ D.emoji=`
 🏃‍♂️ ➡️ ✨|الحركة بركة
 🦅⬆️⬆️ ➡️ ⬇️💥|ما طار طير وارتفع إلا كما طار وقع
 🔁🔁🔁 ➡️ 🧠⭐|التكرار يعلّم الشطار
-🏁⚖️|العبرة بالخواتيم
-💅 ➡️ 😌|ما حك جلدك مثل ظفرك
+🔚🏁 ➡️ ⚖️🏅|العبرة بالخواتيم
+🪮❌ 💅✅ ➡️ 😌|ما حك جلدك مثل ظفرك
 🌳🌴 ➖👥 ➡️ 🚫👣|الجنة بلا ناس ما تنداس
-👁️✏️ ➡️ 🙈|جاء يكحّلها عماها
+👁️🖌️ ➡️ 🙈|جاء يكحّلها عماها
 🤥🪢✂️|حبل الكذب قصير
 🧓✅ 🧙‍♂️❌|اسأل مجرّب ولا تسأل حكيم
 🏺🔁 ➡️ 💔|ما كل مرة تسلم الجرّة
@@ -825,7 +825,7 @@ D.emoji=`
 💪🔍 ➡️ 🎯|من جدّ وجد
 👫 ⬅️ 🆘|الصديق وقت الضيق
 🤷🦅 ➡️ 🔥|اللي ما يعرف الصقر يشويه
-💉🛡️ > 💊💰💰💰|درهم وقاية خير من قنطار علاج
+🪙🛡️ > 🏋️💊|درهم وقاية خير من قنطار علاج
 🧠✅ ➡️ 💪✅|العقل السليم في الجسم السليم
 🐢😌 🐇😩|في التأني السلامة وفي العجلة الندامة
 👬❤️ 🤰❌|ربّ أخ لك لم تلده أمك
@@ -841,13 +841,13 @@ D.emoji=`
 ❓➡️💡 ➡️ 😮❌|إذا عُرف السبب بطل العجب
 👀👥👥👥 ➡️ 😩|من راقب الناس مات همّاً
 🎁 ⬅️ 🫴|الجود من الموجود
-⚡🤲|خير البر عاجله
+🤲⚡ = ⭐👍|خير البر عاجله
 🍀 > 🧠🌾|قيراط حظ ولا فدان شطارة
 🌙📚 ➡️ 🏔️⭐|من طلب العلا سهر الليالي
-🔁👉👈|كما تدين تُدان
+🧑🤜 🔁 🧑🤛|كما تدين تُدان
 👥 4️⃣0️⃣📅 ➡️ 🤝|من عاشر القوم أربعين يوماً صار منهم
 🧳🚶 ➡️ 🛡️🗣️|الغايب حجته معه
-🤑 ➡️ 💔|الطمع ضرّ ما نفع
+🤑 ➡️ 😖 🚫💰|الطمع ضرّ ما نفع
 📝🎓 ➡️ 🏅 / 😞|عند الامتحان يُكرم المرء أو يُهان
 😀 ➕ ➡️ 😀😀|زيادة الخير خيرين
 👧😍👨|كل فتاة بأبيها معجبة
@@ -859,7 +859,7 @@ D.emoji=`
 😊👥👥👥 ➡️ 🎯❌|رضا الناس غاية لا تُدرك
 😊👤 > ❓👤|اللي تعرفه أحسن من اللي ما تعرفه
 🐄⬇️ ➡️ 🔪🔪🔪|إذا وقعت البقرة كثرت السكاكين
-🦁🏠 ⚔️🦤|أسدٌ عليّ وفي الحروب نعامة
+🦁🏠 ⚔️🐔😱|أسدٌ عليّ وفي الحروب نعامة
 💧➕💧➕💧 ➡️ 🏞️|قطرة قطرة يصير غدير
 🐑 ➡️ 🐺🍽️|من جعل نفسه نعجة أكلته الذئاب
 🍞🧂🤝|بيننا عيش وملح
@@ -2050,7 +2050,7 @@ function rMath(el,it){const box=`<div class="math-ans"><input class="inp" id="mI
 /* ======================= الجلسة والنقاط ======================= */
 function nextIdx(id){const n=items(id).length;if(!n)return 0;const used=S.used[id]||(S.used[id]=[]);if(used.length>=n)used.length=0;const free=[];for(let i=0;i<n;i++)if(!used.includes(i))free.push(i);const idx=free[Math.floor(Math.random()*free.length)];used.push(idx);save();return idx}
 function newRound(rotate=true){const ss=S.session;if(rotate){ss.turn=(ss.turn+1)%ss.teams.length;ss.round++}
- let gid=ss.mode==='single'?ss.game:null;if(!gid||!G[gid]){const pool=(ss.pool&&ss.pool.length?ss.pool:GAMES.map(g=>g.id)).filter(x=>G[x]);const prev=ss.cur&&ss.cur.game;const c=pool.length>1?pool.filter(x=>x!==prev):pool;gid=c[Math.floor(Math.random()*c.length)]}
+ let gid=ss.mode==='single'?ss.game:null;if(!gid&&rotate&&ss.cur&&G[ss.cur.game]&&(ss.lapN||1)<ss.teams.length){gid=ss.cur.game;ss.lapN=(ss.lapN||1)+1}else if(!gid)ss.lapN=1;if(!gid||!G[gid]){const pool=(ss.pool&&ss.pool.length?ss.pool:GAMES.map(g=>g.id)).filter(x=>G[x]);const prev=ss.cur&&ss.cur.game;const c=pool.length>1?pool.filter(x=>x!==prev):pool;gid=c[Math.floor(Math.random()*c.length)]}
  ss.cur={game:gid,idx:nextIdx(gid)};save()}
 function addScore(i,d){const ss=S.session;if(!ss)return;ss.teams[i].score+=d;save();renderTeams();d>0?Snd.win():Snd.err();const el=$$('.team .tscore')[i];if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 function makeSession(names,mode,game,pool){S.session={teams:names.map(n=>({name:n,score:0})),turn:0,mode,game,pool,round:1,cur:null};S.used={};save()}
@@ -2085,7 +2085,7 @@ function renderHome(sp){const ss=S.session;let n=ss?ss.teams.length:2;let mode='
  const teamNames=()=>$$('#tnames input').map((i,k)=>i.value.trim()||TEAM_NAMES[k]);
  $('#start').onclick=async()=>{if(S.session&&!(await confirmBox('ستبدأ جلسة جديدة وتُصفَّر نقاط الجلسة الحالية. هل تريد المتابعة؟')))return;const pool=mode==='mixed'?$$('.games-pick input:checked').map(x=>x.value):[];if(mode==='mixed'&&!pool.length)return toast('اختر لعبة واحدة على الأقل');makeSession(teamNames(),mode,mode==='single'?$('#gsel').value:null,pool);Snd.win();go('play')};
  $('#resume')&&($('#resume').onclick=()=>go('play'));$('#resume2')&&($('#resume2').onclick=()=>go('play'));
- $$('[data-playgame]').forEach(b=>b.onclick=()=>{const id=b.dataset.playgame;if(!S.session)makeSession(teamNames(),'single',id,[]);S.session.cur={game:id,idx:nextIdx(id)};save();Snd.click();go('play')})}
+ $$('[data-playgame]').forEach(b=>b.onclick=()=>{const id=b.dataset.playgame;if(!S.session)makeSession(teamNames(),'single',id,[]);S.session.cur={game:id,idx:nextIdx(id)};S.session.lapN=1;save();Snd.click();go('play')})}
 function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أولاً من الصفحة الرئيسية');return go('home')}
  if(!ss.cur||!G[ss.cur.game])newRound(false);const g=G[ss.cur.game];const its=items(g.id);if(ss.cur.idx>=its.length)ss.cur.idx=0;const it=its[ss.cur.idx];const tok=++renderToken;
  $('#app').innerHTML=`<div class="teams" id="teams"></div>
@@ -2099,7 +2099,7 @@ function renderPlay(){const ss=S.session;if(!ss){toast('ابدأ جلسة أول
  $('#rulesB').onclick=()=>{Snd.click();modal(`<h3 style="color:var(--wine)">${g.icon} ${g.name} — طريقة اللعب</h3><p style="font-size:1.1rem;line-height:2">${g.rules}</p><div class="row center"><button class="btn" data-close>تمام</button></div>`)};
  $('#jumpB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">🎯 اختر لعبة</h3><div class="jgrid">${GAMES.map(x=>`<button class="btn ghost" data-j="${x.id}">${x.icon} ${x.name}</button>`).join('')}</div><div class="row center"><button class="btn ghost sm" data-close>إلغاء</button></div>`);$$('[data-j]',m).forEach(b=>b.onclick=()=>{closeModal();jumpTo(b.dataset.j)})};
  $('#moreB').onclick=()=>{Snd.click();const m=modal(`<h3 style="color:var(--wine)">⋯ المزيد</h3><div class="jgrid"><button class="btn ghost" data-m="tAdd">⏱️ +${fmt(15)} ثانية للمؤقت</button><button class="btn ghost" data-m="rulesB">📘 طريقة اللعب</button><button class="btn ghost" data-m="jumpB">🎯 لعبة أخرى</button><button class="btn ghost" data-m="finish">🏆 تتويج</button></div><div class="row center"><button class="btn ghost sm" data-close>إغلاق</button></div>`);$$('[data-m]',m).forEach(b=>b.onclick=()=>{closeModal();setTimeout(()=>$('#'+b.dataset.m).click(),30)})};
- const jumpTo=id=>{if(!id)return;ss.cur={game:id,idx:nextIdx(id)};if(ss.mode==='single')ss.game=id;save();Snd.click();renderPlay()};
+ const jumpTo=id=>{if(!id)return;ss.cur={game:id,idx:nextIdx(id)};ss.lapN=1;if(ss.mode==='single')ss.game=id;save();Snd.click();renderPlay()};
  $('#finish').onclick=()=>go('final');
  if(!it){$('#area').innerHTML='<p class="note center">لا توجد بطاقات في هذه اللعبة بعد.</p>';return}
  Promise.resolve(g.render($('#area'),it,ss.cur.idx)).catch(e=>{console.error(e);$('#area').innerHTML='<p class="note center">تعذّر عرض البطاقة، جرّب تبديلها.</p>'});
