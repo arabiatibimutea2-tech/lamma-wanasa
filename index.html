@@ -1598,7 +1598,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const KEY='lammaWanasa.v1';
 const TEAM_COLORS=['#7d2443','#2f5f8f','#6b7a4a','#b7792b'];
 const TEAM_NAMES=['فريق الصقور','فريق النخيل','فريق اللؤلؤ','فريق القمر'];
-const TIMED_DEF={nodots:30,secret:60,synonym:45,scratch:60,colors:30,scramble:60,extract:90};
+const TIMED_DEF={wrong:30,nodots:30,secret:60,synonym:45,scratch:60,colors:30,scramble:60,extract:90};
 function defaults(){return{settings:{sound:true,digits:'west',autoTimer:true,times:{...TIMED_DEF},optTime:60,scratchStrokes:6,present:false},session:null,custom:{},used:{}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.settings){const d=defaults();return{...d,...s,settings:{...d.settings,...s.settings,times:{...d.settings.times,...(s.settings.times||{})}},custom:s.custom||{},used:s.used||{}}}}catch(e){}return defaults()}
 let S=load();
@@ -1790,7 +1790,7 @@ const GAMES=[
 {id:'guess',name:'لعبة التخمين',icon:'🤔',img:3,c:'#8e44ad',desc:'تلميحات متدرجة من الأصعب للأسهل.',rules:'تظهر التلميحات واحداً تلو الآخر من الأصعب للأسهل، وكلما خمّن الفريق مبكراً حصل على نقاط أكثر.',fields:[['a','الإجابة'],['c','الفئة'],['h','التلميحات (كل تلميح في سطر، من الأصعب للأسهل)','ta']],conv:o=>({a:o.a,c:o.c,h:String(o.h||'').split('\n').map(s=>s.trim()).filter(Boolean)}),build:()=>P(D.guess).map(([a,c,...h],i)=>({a,c,h,key:'b'+(i+1)})),render:rGuess},
 {id:'colors',name:'تحدي قراءة الألوان',icon:'🎨',timed:1,c:'#e63946',desc:'اقرأ اللون وليس الكلمة!',rules:'اقرؤوا لون الكلمة وليس الكلمة المكتوبة! من يقرأ الشبكة كاملة دون خطأ قبل انتهاء الوقت يفوز.',fields:null,build:()=>Array.from({length:100},(_,i)=>({seed:i+1})),render:rColors},
 {id:'xo',name:'إكس أو',icon:'❌',c:'#1d3557',desc:'لوحة 3×3 مع أسئلة سريعة.',rules:'يختار الفريق خانة ثم يجيب عن سؤال سريع؛ إن أصاب ثبتت علامته، وإن أخطأ انتقل الدور. أول فريق يكمل صفاً أو عموداً أو قطراً يفوز بنقطة.',fields:[['q','السؤال'],['a','الإجابة']],build:()=>P(D.xo).map(([q,a,d])=>({q,a,d:d?d.split('،').map(s=>s.trim()).filter(Boolean):null})),render:rXO},
-{id:'wrong',name:'جاوب غلط',icon:'🙃',c:'#ff6b9a',desc:'أجب إجابة خاطئة ذكية!',rules:'أجب إجابة خاطئة لكن ذكية أو طريفة، ومن يقول الإجابة الصحيحة سهواً يخسر نقطة!',fields:[['q','السؤال'],['a','الإجابة الصحيحة (الممنوعة)']],build:()=>P(D.wrong).map(([q,a])=>({q,a})),render:rWrong},
+{id:'wrong',name:'جاوب غلط',icon:'🙃',timed:1,c:'#ff6b9a',desc:'أجب إجابة خاطئة ذكية!',rules:'تبدأ اللعبة بخمس نقاط. يكتب الفريق كل إجابة في خانة الإدخال ثم يضغط أضف: الإجابة الصحيحة الممنوعة تخصم نقطة تلقائياً، وأي إجابة خاطئة ذكية تضيف نقطة. عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى رصيد الفريق.',fields:[['q','السؤال'],['a','الإجابة الصحيحة (الممنوعة)']],build:()=>P(D.wrong).map(([q,a])=>({q,a})),render:rWrong},
 {id:'scramble',name:'ترتيب الحروف',icon:'🔤',timed:1,c:'#2a9d8f',desc:'رتّب الحروف المبعثرة لتكوين كلمة.',rules:'رتّبوا الحروف المبعثرة بالضغط عليها لتكوين الكلمة الصحيحة قبل انتهاء الوقت. التلميح يساعدكم!',fields:[['w','الكلمة'],['c','التلميح']],build:()=>P(D.bank).map(([w,c])=>({w,c})),render:rScramble},
 {id:'extract',name:'تحدي «طلّع منه»',icon:'🧩',timed:1,c:'#6a4c93',desc:'استخرج كلمات من شبكة حروف.',rules:'استخرجوا من الحروف كلمات تنتمي للفئة المطلوبة، ويمكن استخدام الحرف أكثر من مرة. كل كلمة صحيحة = نقطة.',fields:[['t','الفئة (مثال: دول)'],['l','الحروف (افصل بينها بمسافة)'],['a','الإجابات (افصل بفاصلة)']],conv:o=>{const a=SPL(o.a);return{t:o.t,l:String(o.l||'').split(/\s+/).filter(Boolean),a,n:a.length}},build:genExtract,render:rExtract},
 {id:'math',name:'لغز العمليات الحسابية',icon:'🧮',c:'#f4a261',desc:'معادلات وألغاز رقمية مع الشرح.',rules:'حلّوا اللغز الحسابي، وانتبهوا لترتيب العمليات: الضرب والقسمة قبل الجمع والطرح.',fields:[['q','اللغز'],['a','الإجابة'],['ex','الشرح (اختياري)']],build:genMath,render:rMath}];
@@ -1941,8 +1941,20 @@ function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;cons
  const place=()=>{if(!Q)return;const i=Q.cell;Q=null;b[i]=M[cur];const w=LINES.find(l=>l.every(k=>b[k]===M[cur]));if(w){winLine=w;over=true;draw();addScore(T[cur],1);toast('🏆 فاز '+ss.teams[T[cur]].name+' بالجولة!');confetti(1500);return}if(b.every(Boolean)){over=true;toast('🤝 تعادل!');draw();return}Snd.click();cur=1-cur;draw();follow()};
  const pass=()=>{if(!Q)return;Q=null;Snd.err();cur=1-cur;draw();follow()};
  const ask=i=>{if(over||b[i]||Q)return;Snd.click();const q=all[qi%all.length];qi++;Q={q,cell:i,opts:xoOptions(q,all,qi)};draw()};draw();setTimeout(follow,50)}
-function rWrong(el,it){el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة بسرعة.</p><div class="row center"><button class="btn red" id="oops">😅 قال الإجابة الصحيحة! (−${fmt(1)})</button><button class="btn olive" id="nice">😂 إجابة خاطئة ذكية (+${fmt(1)})</button></div>${revealBtn('🔒 إظهار الإجابة الصحيحة (الممنوعة)',`<div class="answer">${esc(fmt(it.a))}</div>`)}`;
- $('#oops',el).onclick=()=>{addScore(S.session.turn,-1);shakeEl(el)};$('#nice',el).onclick=()=>addScore(S.session.turn,1)}
+function rWrong(el,it){const ss=S.session;const team=ss?ss.turn:null;let pool=5,ended=false;
+ el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة، واكتبوها بالإدخال.</p>
+ <p class="note center" style="font-size:1.3rem">⭐ نقاط اللعبة: <b id="wp">${fmt(pool)}</b></p>
+ <form class="row center" id="wf" style="max-width:30rem;margin-inline:auto"><input class="inp" id="ww" style="flex:1" placeholder="اكتب الإجابة التي يقولها الفريق..." autocomplete="off"><button class="btn">➕ أضف</button></form>
+ <p class="note center">الإجابة الصحيحة المكتوبة تخصم نقطة، وأي إجابة خاطئة ذكية تضيف نقطة</p><div class="found" id="wl"></div>
+ ${revealBtn('🔒 إظهار الإجابة الصحيحة (الممنوعة)',`<div class="answer">${esc(fmt(it.a))}</div>`)}`;
+ const wp=$('#wp',el),list=$('#wl',el);const show=()=>{wp.textContent=fmt(pool)};
+ $('#wf',el).onsubmit=e=>{e.preventDefault();const inp=$('#ww',el);const w=inp.value.trim();if(!w||ended)return;
+  const oops=normW(w)===normW(it.a);
+  if(oops){pool--;show();shakeEl(el);Snd.err()}else{pool++;show();Snd.win()}
+  list.insertAdjacentHTML('beforeend',`<span class="${oops?'':'ok'}" style="${oops?'color:var(--wine)':''}">${oops?'✗':'✓'} ${esc(w)}</span>`);
+  inp.value='';inp.focus()};
+ // عند انتهاء الوقت تُضاف نقاط اللعبة كاملة إلى الفريق
+ Timer.onEnd=()=>{if(ended)return;ended=true;$('#wf',el).querySelectorAll('input,button').forEach(x=>x.disabled=true);if(ss&&pool)addScore(team,pool);toast('⏰ نقاط اللعبة '+(pool>=0?'+':'')+fmt(pool)+(ss?' لـ '+ss.teams[team].name:''))}}
 function rScramble(el,it){const chars=[...it.w];let order=chars.map((_,i)=>i);let g=0;do{order=shuf(order);g++}while(chars.length>1&&g<20&&order.map(i=>chars[i]).join('')===it.w);let picked=[];let won=false;
  el.innerHTML=`<p class="note center">اضغطوا على الحروف بالترتيب لتكوين كلمة صحيحة (${fmt(chars.length)} حروف)</p><div id="sb"></div><div class="row center"><button class="btn ghost" id="clr">↺ مسح</button></div>${revealBtn('💡 تلميح',`<div class="answer sm">${esc(it.c)}</div>`)}${revealBtn('🧩 إظهار الحل',`<div class="answer">${esc(it.w)}</div>`)}`;
  const draw=(ok)=>{$('#sb',el).innerHTML=`<div class="tiles slots ${ok?'ok':''}">${chars.map((_,k)=>picked[k]!=null?`<button class="tile-l" data-p="${k}">${chars[picked[k]]}</button>`:'<span class="tile-l empty"></span>').join('')}</div><div class="tiles">${order.map(i=>picked.includes(i)?'<span class="tile-l used"></span>':`<button class="tile-l" data-i="${i}">${chars[i]}</button>`).join('')}</div>`;
