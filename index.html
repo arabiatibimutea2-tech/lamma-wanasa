@@ -1955,9 +1955,8 @@ function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;cons
 function rWrong(el,it){const ss=S.session;const team=ss?ss.turn:null;let pool=5,ended=false;
  el.innerHTML=`<div class="cat-chip">🙃 أجب إجابة خاطئة!</div><div class="big-q">${esc(fmt(it.q))}</div><p class="note center">الإجابة الصحيحة ممنوعة! أعطوا إجابة خاطئة ذكية أو طريفة، واكتبوها بالإدخال.</p>
  <p class="note center" style="font-size:1.3rem">⭐ نقاط اللعبة: <b id="wp">${fmt(pool)}</b></p>
- <div class="row center" style="max-width:30rem;margin-inline:auto"><input class="inp" id="ww" style="flex:1" placeholder="اكتب الإجابة التي يقولها الفريق..." autocomplete="off"><button class="btn" id="wadd" type="button">➕ أضف</button></div>
- <p class="note center">الإجابة الصحيحة المكتوبة تخصم نقطة، وأي إجابة خاطئة ذكية تضيف نقطة</p><div class="found" id="wl"></div>
- ${revealBtn('🔒 إظهار الإجابة الصحيحة (الممنوعة)',`<div class="answer">${esc(fmt(it.a))}</div>`)}`;
+ <div class="row center" style="max-width:40rem;margin-inline:auto;flex-wrap:wrap"><input class="inp" id="ww" style="flex:1;min-width:10rem" placeholder="اكتب الإجابة التي يقولها الفريق..." autocomplete="off"><button class="btn" id="wadd" type="button">➕ أضف</button><div class="reveal" style="display:contents;margin:0"><button class="btn gold" data-reveal type="button">🔒 إظهار الإجابة الممنوعة</button><div class="reveal-body hidden" style="flex-basis:100%"><div class="answer">${esc(fmt(it.a))}</div></div></div></div>
+ <p class="note center">الإجابة الصحيحة المكتوبة تخصم نقطة، وأي إجابة خاطئة ذكية تضيف نقطة</p><div class="found" id="wl"></div>`;
  const wp=$('#wp',el),inp=$('#ww',el),list=$('#wl',el);const show=()=>{wp.textContent=fmt(pool)};
  const add=()=>{const w=inp.value.trim();if(!w||ended)return;
   const oops=normW(w)===normW(it.a);
