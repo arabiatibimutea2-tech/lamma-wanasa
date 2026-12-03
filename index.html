@@ -1890,8 +1890,8 @@ function imgAlert(label,btns,onDone,note=''){const box=$('#imgAlert');if(!box)re
  $$('[data-ui]',box).forEach(b=>b.onclick=async()=>{const t=btns[+b.dataset.ui];if(await uploadImage(t.key,t.label))onDone()});$('[data-hide]',box).onclick=()=>box.innerHTML=''}
 async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has(key)?await IMG.get(key):null;
  if(!src)imgAlert(`اكشط واكتشف — البطاقة رقم ${fmt(idx+1)}`,[{key,label:`اكشط واكتشف — البطاقة ${idx+1}`}],()=>renderPlay(),'اللعبة تعمل الآن ببطاقة بصرية بديلة مولّدة تلقائياً.');
- let max=S.settings.scratchStrokes;let left=max;
- el.innerHTML=`<p class="note center">اكشطوا بالإصبع أو بالفأرة — لديكم عدد محدود من الكشطات، ثم خمّنوا ما في الصورة!</p>
+ let max=S.settings.scratchStrokes;let left=max;let extra=2;
+ el.innerHTML=`<p class="note center">اكشطوا بالإصبع أو بالفأرة — لديكم عدد محدود من الكشطات، ثم خمّنوا ما في الصورة! ⭐ ٣ نقاط، وكل كشطة إضافية تخصم نقطة</p>
  <div class="scratch-wrap"><div class="scratch-under">${src?`<img src="${src}" alt="">`:`<div class="fallback-art" style="background:${artBg(idx)}"><span>${esc(it.e||'❓')}</span></div>`}</div><canvas id="sc"></canvas></div>
  <div class="row center"><span class="pill big" id="sl"></span><button class="btn ghost sm" id="more"><span>➕ كشطة إضافية (<b id="mrn">${fmt(2)}</b>)</span></button></div>
  ${revealBtn('🎉 إظهار الإجابة',`<div class="answer">${esc(it.e||'')} ${esc(it.n)}</div>`)}`;
@@ -1906,9 +1906,9 @@ async function rScratch(el,it,idx){const key='scratch:'+it.key;const src=IMG.has
  cv.onpointerdown=e=>{if(left<=0){Snd.err();toast('انتهت الكشطات! خمّنوا الآن 🤔');return}drawing=true;len=0;last=pos(e);left--;upd();try{cv.setPointerCapture(e.pointerId)}catch(_){}scr(last,last);Snd.click()};
  cv.onpointermove=e=>{if(!drawing)return;const p=pos(e),d=Math.hypot(p.x-last.x,p.y-last.y);if(len+d>W*.35){drawing=false;return}len+=d;scr(last,p);last=p};
  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
- let extra=2;$('#more',el).onclick=()=>{if(extra<=0){Snd.err();return toast('انتهت الكشطات الإضافية (٢ فقط)')}extra--;left++;max++;upd();$('#mrn',el).textContent=fmt(extra);if(extra<=0)$('#more',el).disabled=true;Snd.click()};
+ $('#more',el).onclick=()=>{if(extra<=0){Snd.err();return toast('انتهت الكشطات الإضافية (٢ فقط)')}extra--;left++;max++;upd();$('#mrn',el).textContent=fmt(extra);if(extra<=0)$('#more',el).disabled=true;Snd.click()};
  $('[data-reveal]',el).addEventListener('click',()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();Snd.win()});
- upd();requestAnimationFrame(cover);ansBox(el,[it.n,String(it.n).replace(/^ال/,'')],'✍️ اكتبوا اسم الصورة…',()=>{const ss=S.session;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();if(ss){addScore(ss.turn,1);toast('🎉 صح! +'+fmt(1)+' لـ '+ss.teams[ss.turn].name)}else Snd.win()},true)}
+ upd();requestAnimationFrame(cover);ansBox(el,[it.n,String(it.n).replace(/^ال/,'')],'✍️ اكتبوا اسم الصورة…',()=>{const ss=S.session;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();const pt=Math.max(1,3-(2-extra));if(ss){addScore(ss.turn,pt);toast('🎉 صح! +'+fmt(pt)+' لـ '+ss.teams[ss.turn].name)}else Snd.win()},true)}
 async function rDiff(el,it,idx){const ka='diff:'+it.key+':a',kb='diff:'+it.key+':b';const ha=IMG.has(ka),hb=IMG.has(kb);const lab=`الاختلافات بين الصور — البطاقة رقم ${fmt(idx+1)}${it.t?' ('+it.t+')':''}`;
  if(!ha||!hb)imgAlert(lab,[!ha&&{key:ka,label:'الصورة الأولى',btn:'📤 رفع الصورة الأولى'},!hb&&{key:kb,label:'الصورة الثانية',btn:'📤 رفع الصورة الثانية'}].filter(Boolean),()=>renderPlay(),'اللعبة تعمل الآن بمشهد مرسوم تلقائياً فيه 5 اختلافات.');
  if(ha&&hb){const[a,b]=await Promise.all([IMG.get(ka),IMG.get(kb)]);let n=0;
