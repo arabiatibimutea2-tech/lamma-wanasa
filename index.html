@@ -260,8 +260,8 @@ svg .miss{fill:none;stroke:#e11d48;stroke-width:3;animation:fade 1s forwards}
 .xo-legend{display:flex;gap:1rem;justify-content:center;font-weight:800;font-size:1.2rem;flex-wrap:wrap}
 .X{color:var(--wine)}.O{color:var(--blue)}
 .turnline{text-align:center;font-size:1.25rem;margin:.4rem 0}
-.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;width:min(100%,25rem);margin:.6rem auto}
-.xo button{aspect-ratio:1;font-size:4.2rem;font-weight:900;border-radius:18px;border:2px solid var(--line);background:#fffdf8;cursor:pointer;box-shadow:0 4px 0 #e8d8b8;transition:.2s}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;width:min(100%,25rem,40vh);margin:.4rem auto}.xo-q{display:block;clear:both;width:min(100%,34rem)}.xo.busy{width:min(100%,25rem,30vh)}.xo.busy button{font-size:clamp(1.4rem,5vh,3rem)}
+.xo button{aspect-ratio:1;font-size:clamp(2rem,9vh,4.2rem);font-weight:900;border-radius:18px;border:2px solid var(--line);background:#fffdf8;cursor:pointer;box-shadow:0 4px 0 #e8d8b8;transition:.2s}
 .xo button:hover{background:#fff4d6}
 .xo button.win{background:#fff0bf;border-color:var(--gold)}
 /* Scramble tiles */
@@ -1996,6 +1996,7 @@ function rXO(el,it,idx){const ss=S.session;const all=items('xo');let qi=idx;cons
   <div class="xo-opts">${Q.opts.map(o=>`<button data-o="${esc(o)}" class="${Q.pick!=null?(o===A?'ok':o===Q.pick?'no':''):''}">${esc(fmt(o))}</button>`).join('')}</div>
   ${Q.res?`<div class="xo-res ${Q.res}">${Q.res==='ok'?'✅ إجابة صحيحة!':'❌ إجابة غلط — الإجابة: <b>'+esc(fmt(A))+'</b>'}</div>`:''}</div>`};
  const draw=()=>{el.innerHTML=`<div class="row center" style="align-items:center;flex-wrap:wrap;gap:.6rem"><div class="xo-legend"><span class="X">✕ ${esc(ss.teams[T[0]].name)}</span><span class="O">◯ ${esc(ss.teams[T[1]].name)}</span></div><button class="btn ghost sm" id="xr" type="button">🔄 لوحة جديدة</button></div>${pickers()}<div class="turnline">${over?'انتهت اللعبة':`الدور على: <b class="${M[cur]}">${esc(ss.teams[T[cur]].name)} (${cur?'◯':'✕'})</b>${Q?'':' — اختاروا خانة'}`}</div><div class="xo ${Q?'busy':''}">${b.map((v,i)=>`<button data-c="${i}" class="${v||''} ${winLine&&winLine.includes(i)?'win':''} ${Q&&Q.cell===i?'pend':''}">${v==='X'?'✕':v==='O'?'◯':Q&&Q.cell===i?'؟':''}</button>`).join('')}</div>${qhtml()}`;
+  if(Q&&!Q.res){const qe=$('.xo-q',el);qe&&setTimeout(()=>qe.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
   [0,1].forEach(k=>{const sl=$('#xs'+k,el);if(sl)sl.onchange=()=>{const v=+sl.value;if(T[1-k]===v)T[1-k]=T[k];T[k]=v;draw();follow()}});
   $$('.xo button',el).forEach(btn=>btn.onclick=()=>ask(+btn.dataset.c));$('#xr',el).onclick=()=>{b=Array(9).fill(null);right=[0,0];cur=0;over=false;winLine=null;Q=null;draw();follow()};
   if(!Q||Q.res)return;$$('[data-o]',el).forEach(ob=>ob.onclick=()=>{Q.pick=ob.dataset.o;judge(ob.dataset.o===xoClean(Q.q.a))})};
