@@ -1,0 +1,101 @@
+// قفل الألعاب والشراء لمرة واحدة عبر جوجل بلاي. يعمل في نسخة الأندرويد فقط.
+const LOCK = {
+  FREE: ['diff', 'nodots'],
+  PRODUCT: 'full_unlock',
+  KEY: 'lamma.full',
+  TEST: __TEST__, // نسخة التجربة فقط: زر يفتح الألعاب دون دفع
+  price: '', busy: false,
+  get owned() { try { return localStorage.getItem(this.KEY) === '1'; } catch (e) { return false; } },
+  set owned(v) { try { v ? localStorage.setItem(this.KEY, '1') : localStorage.removeItem(this.KEY); } catch (e) {} this.paint(); },
+  ok(id) { return this.owned || this.FREE.includes(id); },
+  get store() { return NATIVE.plugin('NativePurchases'); },
+  mine(list) { return (list || []).some(p => p.productIdentifier === this.PRODUCT && String(p.purchaseState) === '1'); },
+
+  // يسأل جوجل بلاي عن الشراء. عند انقطاع الإنترنت يبقى آخر وضع معروف.
+  async refresh() {
+    if (!NATIVE.on || !this.store) return null;
+    try {
+      const has = this.mine((await this.store.getPurchases({ productType: 'inapp' })).purchases);
+      if (!this.TEST || has) this.owned = has;
+      return has;
+    } catch (e) { return null; }
+  },
+  async loadPrice() {
+    if (this.price || !this.store) return;
+    try { this.price = (await this.store.getProduct({ productIdentifier: this.PRODUCT, productType: 'inapp' })).product.priceString || ''; } catch (e) {}
+    const el = document.getElementById('lkPrice'); if (el) el.textContent = this.priceText();
+  },
+  priceText() { return this.price || (this.TEST ? '5 ريالات عُمانية (سعر تجريبي)' : 'السعر يظهر عند الاتصال بالمتجر'); },
+
+  async buy() {
+    if (this.busy) return; this.busy = true;
+    const b = document.getElementById('lkBuy'); if (b) { b.disabled = true; b.textContent = '⏳ جاري فتح المتجر…'; }
+    try {
+      if (!this.store) throw new Error('no store');
+      const t = await this.store.purchaseProduct({ productIdentifier: this.PRODUCT, productType: 'inapp', quantity: 1 });
+      if (this.mine([t]) || await this.refresh()) this.thanks(); else toast('لم يكتمل الشراء بعد');
+    } catch (e) {
+      const m = String((e && e.code) || '') + ' ' + String((e && e.message) || '');
+      if (/cancel/i.test(m)) toast('أُلغيت عملية الشراء');
+      else if (/pending/i.test(m)) toast('الدفع قيد المعالجة، وتُفتح الألعاب بعد اكتماله');
+      else if (await this.refresh()) this.thanks();
+      else toast('تعذّر الوصول إلى المتجر. تأكد من الإنترنت وحاول مرة أخرى');
+    }
+    this.busy = false;
+    if (b && b.isConnected) { b.disabled = false; b.textContent = '🔓 افتح كل الألعاب'; }
+  },
+  async restore() {
+    toast('⏳ جاري البحث عن مشترياتك…');
+    const r = await this.refresh();
+    if (r) this.thanks(); else toast(r === false ? 'لا يوجد شراء سابق على حساب جوجل هذا' : 'تعذّر الوصول إلى المتجر. تأكد من الإنترنت');
+  },
+  thanks() { this.owned = true; closeModal(); Snd.win(); toast('🎉 شكراً لك! كل الألعاب مفتوحة الآن للأبد'); if (screen === 'home' || screen === 'settings') go(screen); },
+
+  paywall(id) {
+    if (this.owned) return;
+    const locked = GAMES.filter(g => !this.ok(g.id)), g = id && G[id];
+    modal(`<div class="lk"><img src="icons/icon-192.png" alt="" class="lk-ic"><h2>${g ? `«${g.name}» في النسخة الكاملة` : 'افتح النسخة الكاملة'}</h2>
+      <p>${fmt(locked.length)} لعبة إضافية لكل جمعاتكم ومناسباتكم</p>
+      <div class="lk-list">${locked.map(x => `<span>${x.icon} ${x.name}</span>`).join('')}</div>
+      <div class="lk-price" id="lkPrice">${esc(this.priceText())}</div>
+      <p class="note">دفعة واحدة فقط، وتبقى لك للأبد. بدون اشتراك شهري أو سنوي.</p>
+      <button class="btn xl block" id="lkBuy" type="button">🔓 افتح كل الألعاب</button>
+      <div class="row center"><button class="btn ghost sm" id="lkRes" type="button">استعادة الشراء</button><button class="btn ghost sm" data-close type="button">ليس الآن</button></div>
+      ${this.TEST ? '<button class="btn gold sm" id="lkTest" type="button">🧪 افتحها للتجربة فقط (لا يظهر في نسخة المتجر)</button>' : ''}</div>`);
+    document.getElementById('lkBuy').onclick = () => { Snd.click(); this.buy(); };
+    document.getElementById('lkRes').onclick = () => { Snd.click(); this.restore(); };
+    const t = document.getElementById('lkTest'); if (t) t.onclick = () => this.thanks();
+    this.loadPrice();
+  },
+
+  // علامات القفل على البطاقات والقوائم
+  paint() {
+    document.querySelectorAll('[data-playgame],[data-j]').forEach(b => {
+      const lk = !this.ok(b.dataset.playgame || b.dataset.j), box = b.closest('.tile') || b;
+      box.classList.toggle('lk-on', lk);
+      if (b.dataset.playgame) { const t = lk ? '🔒 افتح اللعبة' : '▶ العب الآن'; if (b.textContent !== t) b.textContent = t; }
+    });
+    document.querySelectorAll('.games-pick input').forEach(i => { const lk = !this.ok(i.value); i.closest('label').classList.toggle('lk-on', lk); if (lk && i.checked) i.checked = false; });
+    document.querySelectorAll('#gsel option').forEach(o => { const t = o.textContent.replace(/^🔒 /, ''), n = (this.ok(o.value) ? '' : '🔒 ') + t; if (o.textContent !== n) o.textContent = n; });
+    const gs = document.getElementById('gsel'); if (gs && !gs.dataset.lk) { gs.dataset.lk = 1; if (!this.ok(gs.value)) gs.value = this.FREE[0]; }
+    const menu = document.querySelector('.setmenu');
+    if (menu && !document.getElementById('lkMenu')) {
+      menu.insertAdjacentHTML('beforeend', `<button class="btn xl block gold" id="lkMenu" type="button">${this.owned ? '✅ النسخة الكاملة مفتوحة' : '🔓 افتح النسخة الكاملة'}</button>${this.TEST && this.owned ? '<button class="btn ghost sm" id="lkReset" type="button">🧪 أعد القفل للتجربة</button>' : ''}`);
+      document.getElementById('lkMenu').onclick = () => this.owned ? toast('كل الألعاب مفتوحة لك للأبد') : this.paywall();
+      const r = document.getElementById('lkReset'); if (r) r.onclick = () => { this.owned = false; go('settings'); };
+    }
+  },
+  init() {
+    // يعترض الضغط قبل أن تصل اللعبة المقفلة إلى التشغيل
+    document.addEventListener('click', e => {
+      if (this.owned) return; const t = e.target;
+      const stop = id => { e.preventDefault(); e.stopImmediatePropagation(); this.paywall(id); };
+      const b = t.closest('[data-playgame],[data-j]'); if (b) { const id = b.dataset.playgame || b.dataset.j; if (!this.ok(id)) stop(id); return; }
+      const l = t.closest('.games-pick label'); if (l) { const i = l.querySelector('input'); if (i && !this.ok(i.value)) stop(i.value); return; }
+      if (t.closest('#start')) { const gs = document.getElementById('gsel'); if (gs && !this.ok(gs.value)) stop(gs.value); }
+    }, true);
+    let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; this.paint(); }); }).observe(document.body, { childList: true, subtree: true });
+    this.paint(); this.refresh(); this.loadPrice();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !this.busy) this.refresh(); });
+  }
+};

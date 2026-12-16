@@ -19,7 +19,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - run: npm install --no-audit --no-fund
-      - run: node prepare.mjs
+      - name: Prepare the test version
+        run: TEST_BUILD=1 node prepare.mjs
       - run: npx cap add android
       - name: Icons, splash and version
         run: |
@@ -40,6 +41,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_B64" ]; then echo "No signing key yet: skipped"; exit 0; fi
+          node prepare.mjs
+          grep -q "TEST: false" www/lock.js
+          npx cap copy android
+          grep -q "TEST: false" android/app/src/main/assets/public/lock.js
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           cd android && ./gradlew --no-daemon bundleRelease \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
