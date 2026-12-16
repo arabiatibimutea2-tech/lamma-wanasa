@@ -1,0 +1,7 @@
+{
+  "appId": "com.lammawanasa.app",
+  "appName": "لمّة وناسة",
+  "webDir": "www",
+  "backgroundColor": "#5b1730",
+  "android": { "allowMixedContent": false }
+}
