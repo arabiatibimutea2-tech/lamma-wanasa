@@ -33,16 +33,16 @@ h1,h2,h3,h4{margin:.2rem 0 .6rem;line-height:1.4}
 .nav button:hover{background:rgba(255,255,255,.16)}
 .nav button.active{background:var(--gold);color:var(--wine3);border-color:var(--gold);font-weight:700}
 .status{margin-inline-start:auto;display:flex;align-items:center;gap:.4rem;flex-wrap:nowrap;flex:none}
-.netpill{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(234,214,166,.3);padding:.15rem .6rem;border-radius:999px;font-size:.7rem;white-space:nowrap}
-.netpill .dot{width:.7rem;height:.7rem;border-radius:50%;background:#7bd389;box-shadow:0 0 0 3px rgba(123,211,137,.25)}
-.netpill b{color:#9be3a8;font-weight:700}
+
+
+
 .meter{font-size:.62rem;min-width:7.5rem;line-height:1.3;white-space:nowrap}
 .meter .bar{height:.4rem;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin:.15rem 0}
 .meter .bar i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#7bd389,var(--gold))}
 .icon{background:rgba(255,255,255,.1);border:1px solid rgba(234,214,166,.35);color:#fff;border-radius:10px;padding:.18rem .5rem;cursor:pointer;font-size:.85rem;white-space:nowrap;flex:none}
 .top::-webkit-scrollbar{display:none}
 @media (max-width:1250px){.meter{display:none}}
-@media (max-width:1050px){.netpill span{display:none}.brand .sub{display:none}}
+@media (max-width:1050px){.brand .sub{display:none}}
 .icon.on{background:var(--gold);color:var(--wine3)}
 main{max-width:1500px;margin:0 auto;padding:1.2rem}
 @media (max-width:760px){main{padding:.6rem}.nav button{padding:.2rem .5rem;font-size:.75rem}}
@@ -440,6 +440,9 @@ body.live-fast:not(.player-mode) #area input.inp:not(.good){color:transparent!im
 @media (max-width:700px){.vault-layout{grid-template-columns:1fr!important;gap:1rem}}
 .keypad .rvk{font-size:.85rem;padding:.4rem;background:var(--gold2);border-color:var(--gold)}
 .vault{width:17rem;height:17rem}.vault .dial{width:6.6rem;height:6.6rem;margin-top:1.8rem}.vcd{position:absolute;top:1.5rem;left:1.7rem;right:1.7rem;margin:0;min-height:0;font-size:1.8rem;padding:.2rem;z-index:3;letter-spacing:.35rem;box-shadow:inset 0 0 0 2px #0c1410}
+.ln{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top .nav button{display:inline-flex;align-items:center;gap:.35rem}.top .icon .ln{display:block;width:1.35em;height:1.35em}
+.mb img{box-sizing:border-box;display:block;width:100%;height:100%;object-fit:cover;border-radius:14%;border:3px solid #fffdf6;box-shadow:0 2px 8px rgba(63,15,33,.3);background:#fffdf6}
 .mem{display:grid;gap:.6rem;max-width:34rem;margin:.8rem auto;direction:ltr}
 .mc{all:unset;cursor:pointer;aspect-ratio:1;perspective:600px;display:block}
 .mi{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
@@ -454,14 +457,13 @@ body.live-fast:not(.player-mode) #area input.inp:not(.good){color:transparent!im
 <header class="top">
   <div class="brand" data-nav="home"><div class="logo">لمّة وناسة</div><div class="sub">ألعاب للجمعات والمناسبات</div></div>
   <nav class="nav">
-    <button data-nav="home">🏠 الرئيسية</button>
-    <button data-nav="play">🎲 اللعب</button>
-    <button data-nav="settings">⚙️ الإعدادات</button>
+    <button data-nav="home"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.5l9 7.7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.8 20v-5.6h4.4V20"/></svg>الرئيسية</button>
+    <button data-nav="play"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.3" cy="8.3" r="1.1"/><circle cx="15.7" cy="8.3" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8.3" cy="15.7" r="1.1"/><circle cx="15.7" cy="15.7" r="1.1"/></svg>اللعب</button>
+    <button data-nav="settings"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 5.3L10.7 2.5L13.3 2.5L13.6 5.3L15.7 6.1L17.8 4.3L19.7 6.2L17.9 8.3L18.7 10.4L21.5 10.7L21.5 13.3L18.7 13.6L17.9 15.7L19.7 17.8L17.8 19.7L15.7 17.9L13.6 18.7L13.3 21.5L10.7 21.5L10.4 18.7L8.3 17.9L6.2 19.7L4.3 17.8L6.1 15.7L5.3 13.6L2.5 13.3L2.5 10.7L5.3 10.4L6.1 8.3L4.3 6.2L6.2 4.3L8.3 6.1Z"/><circle cx="12" cy="12" r="3"/></svg>الإعدادات</button>
   </nav>
   <div class="status">
-    <div class="netpill" id="netPill"><i class="dot"></i><span id="netTxt">وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)</span></div>
     <div class="meter"><div>سعة التخزين المحلي</div><div class="bar"><i id="storeBar"></i></div><div id="storeTxt">الذاكرة المحلية: —</div></div>
-    <button class="icon" id="muteBtn" title="كتم الصوت">🔊</button>
+    <button class="icon" id="muteBtn" title="كتم الصوت" aria-label="الصوت"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5Z"/><path d="M15.8 9a4.2 4.2 0 0 1 0 6"/><path d="M18.4 6.4a8 8 0 0 1 0 11.2"/></svg></button>
   </div>
 </header>
 <main id="app"></main>
@@ -1356,6 +1358,27 @@ D.ant=`
 نشيط|كسول، خامل
 مطيع|عاصٍ، متمرد
 حرّ|عبد، أسير
+مبتدئ|محترف، خبير
+صلب|ليّن، طري
+نافع|ضار، مؤذٍ
+معلوم|مجهول
+مؤقت|دائم
+حلال|حرام
+ممكن|مستحيل
+مسموح|ممنوع، محظور
+متفائل|متشائم
+أمين|خائن
+تذكّر|نسي
+مدح|ذمّ، هجا
+تقدّم|تأخّر، تراجع
+اقترب|ابتعد
+جمع|فرّق، طرح
+سأل|أجاب، ردّ
+ذهب|عاد، رجع، أتى، جاء
+مستقيم|أعوج، منحنٍ، مائل
+حقيقي|مزيف، وهمي، خيالي
+عام|خاص
+ماضٍ|مستقبل، حاضر
 `;
 /* ======================= بنك المحتوى (3) ======================= */
 D.guess=`
@@ -2097,33 +2120,13 @@ function xoOptions(q,all,seed){const r=rng(seed*53+7);const ans=xoClean(q.a);if(
   const rest=shuf(all.map(x=>xoClean(x.a)).filter(x=>!/^\d+$/.test(x)),r);for(const v of rest){if(set.size>=4)break;set.add(v)}}
  return shuf([...set],r)}
 
-/* ======== بطاقات الذاكرة: رسومات 2D بـ SVG ======== */
-const MEMSVG={
- sun:'<circle cx="50" cy="50" r="18" fill="#ffc400"/><g stroke="#ff9f1c" stroke-width="6" stroke-linecap="round"><path d="M50 12v12M50 76v12M12 50h12M76 50h12M23 23l8 8M69 69l8 8M77 23l-8 8M31 69l-8 8"/></g>',
- moon:'<path d="M64 14a38 38 0 1 0 22 56A32 32 0 0 1 64 14z" fill="#f4d35e"/><circle cx="40" cy="44" r="4" fill="#e0b73a"/><circle cx="52" cy="66" r="6" fill="#e0b73a"/>',
- star:'<path d="M50 10l12 25 28 4-20 20 5 28-25-14-25 14 5-28L10 39l28-4z" fill="#ffd23f" stroke="#f0a500" stroke-width="4" stroke-linejoin="round"/>',
- heart:'<path d="M50 86C14 60 10 34 28 22c11-7 22-1 22 10 0-11 11-17 22-10 18 12 14 38-22 64z" fill="#e63946"/><path d="M30 30c4-4 9-3 11 1" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>',
- fish:'<path d="M14 50c14-24 40-26 58-8l16-14v44L72 58c-18 18-44 16-58-8z" fill="#2a9df4"/><circle cx="34" cy="46" r="4" fill="#fff"/><circle cx="35" cy="46" r="2" fill="#123"/><path d="M48 40c4 6 4 14 0 20" stroke="#1b6fb0" stroke-width="3" fill="none"/>',
- house:'<path d="M12 48L50 16l38 32z" fill="#c0392b"/><rect x="22" y="48" width="56" height="38" fill="#f6d8a8"/><rect x="43" y="60" width="14" height="26" fill="#8a5a2b"/><rect x="28" y="56" width="10" height="10" fill="#7ec8e3"/><rect x="64" y="56" width="10" height="10" fill="#7ec8e3"/>',
- flower:'<g fill="#ff6fa5"><circle cx="50" cy="26" r="13"/><circle cx="74" cy="44" r="13"/><circle cx="65" cy="72" r="13"/><circle cx="35" cy="72" r="13"/><circle cx="26" cy="44" r="13"/></g><circle cx="50" cy="52" r="12" fill="#ffd23f"/>',
- tree:'<rect x="44" y="60" width="12" height="28" fill="#8a5a2b"/><circle cx="50" cy="38" r="26" fill="#2e9e4f"/><circle cx="36" cy="50" r="16" fill="#38b45c"/><circle cx="64" cy="50" r="16" fill="#38b45c"/>',
- apple:'<path d="M50 30c-18-12-36 4-30 28 5 20 20 28 30 22 10 6 25-2 30-22 6-24-12-40-30-28z" fill="#e63946"/><path d="M50 30c0-8 2-14 8-18" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 20c8-8 18-4 18-4s-2 12-14 12z" fill="#3aa655"/>',
- cat:'<path d="M20 22l14 14h32l14-14v38c0 16-14 26-30 26S20 76 20 60z" fill="#f4a261"/><circle cx="38" cy="54" r="5" fill="#222"/><circle cx="62" cy="54" r="5" fill="#222"/><path d="M46 64l4 4 4-4z" fill="#e5758a"/><path d="M50 68v6M40 72c4 4 16 4 20 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M14 58l14 3M14 68l14-3M86 58L72 61M86 68L72 65" stroke="#555" stroke-width="2" stroke-linecap="round"/>',
- car:'<path d="M10 62V50l10-4 12-16h34l14 16 10 4v12z" fill="#e63946"/><path d="M36 34l-8 12h20V34zM54 34v12h22L66 34z" fill="#bfe7ff"/><circle cx="30" cy="66" r="11" fill="#222"/><circle cx="72" cy="66" r="11" fill="#222"/><circle cx="30" cy="66" r="4" fill="#bbb"/><circle cx="72" cy="66" r="4" fill="#bbb"/>',
- balloon:'<ellipse cx="50" cy="38" rx="24" ry="28" fill="#9b5de5"/><path d="M46 66h8l-4 7z" fill="#7b3fc4"/><path d="M50 73c-6 8 6 10 0 18" stroke="#666" stroke-width="2.5" fill="none"/><ellipse cx="41" cy="28" rx="5" ry="9" fill="#fff" opacity=".35" transform="rotate(20 41 28)"/>',
- duck:'<ellipse cx="46" cy="64" rx="30" ry="20" fill="#ffd23f"/><circle cx="64" cy="36" r="16" fill="#ffd23f"/><path d="M76 36h14l-14 8z" fill="#ff8c1a"/><circle cx="68" cy="32" r="3" fill="#222"/><path d="M30 62c10 8 24 4 28-6" stroke="#f0a500" stroke-width="4" fill="none"/>',
- umbrella:'<path d="M12 52C12 28 30 14 50 14s38 14 38 38c-6-6-12-6-19 0-6-6-13-6-19 0-6-6-13-6-19 0-7-6-13-6-19 0z" fill="#ef476f"/><path d="M50 14v0M50 52v28c0 8-12 8-12 0" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/>',
- rocket:'<path d="M50 8c16 12 20 34 14 54H36C30 42 34 20 50 8z" fill="#e8eef5" stroke="#9aa8b8" stroke-width="3"/><circle cx="50" cy="36" r="8" fill="#2a9df4"/><path d="M36 50L22 66l14-2zM64 50l14 16-14-2z" fill="#e63946"/><path d="M42 66h16l-8 22z" fill="#ff9f1c"/>',
- ice:'<path d="M26 44h48L50 90z" fill="#f2c48a"/><path d="M26 44a24 24 0 0 1 48 0z" fill="#ff8fab"/><circle cx="50" cy="16" r="7" fill="#e63946"/>',
- cloud:'<path d="M26 70a16 16 0 0 1 2-32 22 22 0 0 1 42-4 18 18 0 0 1 4 36z" fill="#8ecae6"/><path d="M34 80l-4 8M50 80l-4 8M66 80l-4 8" stroke="#2a9df4" stroke-width="4" stroke-linecap="round"/>',
- key:'<circle cx="32" cy="36" r="18" fill="none" stroke="#e0a019" stroke-width="9"/><path d="M44 48l36 36M66 70l8-8M76 80l8-8" stroke="#e0a019" stroke-width="9" stroke-linecap="round" fill="none"/>'
-};
+/* ======================= بطاقات الذاكرة: صور «اكشط واكتشف» ======================= */
 const MEMBACK='<rect x="4" y="4" width="92" height="92" rx="14" fill="#7b2cbf"/><rect x="12" y="12" width="76" height="76" rx="9" fill="none" stroke="#e0b3ff" stroke-width="3" stroke-dasharray="5 5"/><path d="M50 28l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd23f"/>';
-function rMemory(el,it){const ss=S.session;const n=it.n;const keys=Object.keys(MEMSVG).sort(()=>Math.random()-.5).slice(0,n);
- const deck=keys.concat(keys).sort(()=>Math.random()-.5);const cols=n<=6?4:n<=8?4:n===10?5:6;
+function rMemory(el,it){const ss=S.session;const n=it.n;const keys=shuf([...BUILTIN].filter(k=>k.startsWith('scratch:')&&k!=='scratch:b74')).slice(0,n);
+ const deck=shuf([...keys,...keys]);const cols=n<=6?4:n<=8?4:n===10?5:6;
  let cur=ss?ss.turn:0,open=[],lock=false,found=0,moves=0;const won=ss?ss.teams.map(()=>0):[0];
  const svg=(b,c)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${b}</svg>`;
- el.innerHTML=`<p class="note center" id="mst"></p><div class="mem" style="grid-template-columns:repeat(${cols},1fr)">${deck.map((k,i)=>`<button type="button" class="mc" data-ph data-i="${i}" data-k="${k}"><span class="mi"><span class="mf">${svg(MEMBACK)}</span><span class="mb">${svg('<rect x="4" y="4" width="92" height="92" rx="14" fill="#fffdf6" stroke="#e8dcc2" stroke-width="3"/>'+MEMSVG[k])}</span></span></button>`).join('')}</div><div class="center" id="mend"></div>`;
+ el.innerHTML=`<p class="note center" id="mst"></p><div class="mem" style="grid-template-columns:repeat(${cols},1fr)">${deck.map((k,i)=>`<button type="button" class="mc" data-ph data-i="${i}" data-k="${k}"><span class="mi"><span class="mf">${svg(MEMBACK)}</span><span class="mb"><img src="images/${k.replace(':','/')}.jpg" alt="" draggable="false"></span></span></button>`).join('')}</div><div class="center" id="mend"></div>`;
  const st=()=>{const t=ss?ss.teams.map((x,i)=>(i===cur?'👉 ':'')+esc(x.name)+': '+fmt(won[i])).join(' • '):'🃏 المحاولات: '+fmt(moves)+' • الأزواج: '+fmt(found)+'/'+fmt(n);$('#mst',el).innerHTML=t};st();
  el.querySelector('.mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||lock||b.classList.contains('up')||b.classList.contains('done'))return;
   b.classList.add('up');open.push(b);Snd.click();if(open.length<2)return;moves++;lock=true;
@@ -2371,8 +2374,7 @@ async function install(){if(deferredPrompt){deferredPrompt.prompt();try{await de
 
 /* ---------- الحالة العامة ---------- */
 function applyPresent(){document.body.classList.remove('present')}
-function updateMute(){$('#muteBtn').textContent=S.settings.sound?'🔊':'🔇';$('#muteBtn').classList.toggle('on',!S.settings.sound)}
-function netStatus(){const on=navigator.onLine;$('#netTxt').innerHTML=on?'متصل — <b>كل البيانات تُحفظ محلياً</b>':'وضع غير متصل بالإنترنت: <b>نشط</b> (تم حفظ البيانات محلياً)'}
+function updateMute(){$('#muteBtn').innerHTML=S.settings.sound?`<svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5Z"/><path d="M15.8 9a4.2 4.2 0 0 1 0 6"/><path d="M18.4 6.4a8 8 0 0 1 0 11.2"/></svg>`:`<svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>`;$('#muteBtn').classList.toggle('on',!S.settings.sound)}
 async function updateStorage(){try{let used=0,quota=0;if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=e.usage||0;quota=e.quota||0}else{used=(localStorage.getItem(KEY)||'').length*2}
  const mb=used/1048576;const pct=quota?used/quota*100:0;$('#storeBar').style.width=Math.max(3,Math.min(100,pct*10))+'%';$('#storeTxt').textContent=`الذاكرة المحلية: ${fmt(mb<1?mb.toFixed(2):mb.toFixed(1))} م.ب • صور: ${fmt(IMG.keys.size)}`;const u=$('#usage');if(u)u.textContent=`المستخدم حالياً: ${fmt(mb.toFixed(2))} ميغابايت${quota?` من نحو ${fmt(Math.round(quota/1048576))} ميغابايت متاحة`:''}.`}catch(e){}}
 
@@ -2382,10 +2384,9 @@ document.addEventListener('click',e=>{const rv=e.target.closest('[data-reveal]')
 $('#muteBtn').onclick=()=>{S.settings.sound=!S.settings.sound;save();updateMute();Snd.click()};
 
 if($('#installBtn'))$('#installBtn').onclick=install;
-window.addEventListener('online',netStatus);window.addEventListener('offline',netStatus);
 document.addEventListener('keydown',e=>{if(screen!=='play'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#modal').classList.contains('show'))return;
  if(e.code==='Space'){e.preventDefault();Timer.toggle()}else if(e.key==='n'||e.key==='ى'){$('#next')?.click()}else if(e.key==='s'||e.key==='س'){$('#swap')?.click()}});
-(async function init(){await IMG.init();applyPresent();updateMute();netStatus();setupPWA();updateStorage();const jc=new URLSearchParams(location.search).get('join');if(jc){PL.start(jc);return}go('home');try{if(localStorage.getItem(LKEY))LIVE.start(true)}catch(e){}})();
+(async function init(){await IMG.init();applyPresent();updateMute();setupPWA();updateStorage();const jc=new URLSearchParams(location.search).get('join');if(jc){PL.start(jc);return}go('home');try{if(localStorage.getItem(LKEY))LIVE.start(true)}catch(e){}})();
 
 /* ======================= ربط أجهزة اللاعبين ======================= */
 const NET={test:new URLSearchParams(location.search).get('net')==='bc',
