@@ -4,8 +4,11 @@ const LOCK = {
   PRODUCT: 'full_unlock',
   KEY: 'lamma.full',
   TEST: __TEST__, // نسخة التجربة فقط: زر يفتح الألعاب دون دفع
+  // رمز مراجعي جوجل بلاي: تُحفظ بصمته فقط هنا، والرمز نفسه في Play Console
+  REVIEW_KEY: 'lamma.review',
+  REVIEW_HASH: 'f893051b0cf5216520a5df22472dc1ce9de74398de9e671294e3f0df87669593',
   price: '', busy: false,
-  get owned() { try { return localStorage.getItem(this.KEY) === '1'; } catch (e) { return false; } },
+  get owned() { try { return localStorage.getItem(this.KEY) === '1' || localStorage.getItem(this.REVIEW_KEY) === '1'; } catch (e) { return false; } },
   set owned(v) { try { v ? localStorage.setItem(this.KEY, '1') : localStorage.removeItem(this.KEY); } catch (e) {} this.paint(); },
   ok(id) { return this.owned || this.FREE.includes(id); },
   get store() { return NATIVE.plugin('NativePurchases'); },
@@ -49,6 +52,26 @@ const LOCK = {
     const r = await this.refresh();
     if (r) this.thanks(); else toast(r === false ? 'لا يوجد شراء سابق على حساب جوجل هذا' : 'تعذّر الوصول إلى المتجر. تأكد من الإنترنت');
   },
+  // يبقى مفتوحاً بعد إعادة التشغيل ودون إنترنت، ولا يمر بالشراء
+  review() {
+    modal(`<div class="lk"><h2>Reviewer access</h2><p dir="ltr">For Google Play reviewers only. Enter the access code.</p>
+      <input id="lkCode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Access code" placeholder="Access code" style="width:100%;text-align:center;font-size:1.2rem;padding:.6rem;border:2px solid var(--line);border-radius:12px">
+      <p class="note" id="lkCodeMsg" dir="ltr" role="status"></p>
+      <button class="btn xl block" id="lkCodeOk" type="button">Unlock</button>
+      <div class="row center"><button class="btn ghost sm" data-close type="button">Close</button></div></div>`);
+    const i = document.getElementById('lkCode'), send = async () => {
+      if (await this.checkCode(i.value)) { try { localStorage.setItem(this.REVIEW_KEY, '1'); } catch (e) {} closeModal(); toast('All games unlocked'); go('home'); this.paint(); }
+      else document.getElementById('lkCodeMsg').textContent = 'Incorrect code';
+    };
+    document.getElementById('lkCodeOk').onclick = send;
+    i.onkeydown = e => { if (e.key === 'Enter') send(); };
+  },
+  async checkCode(v) {
+    try {
+      const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v).trim().toUpperCase()));
+      return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join('') === this.REVIEW_HASH;
+    } catch (e) { return false; }
+  },
   thanks() { this.owned = true; closeModal(); Snd.win(); toast('🎉 شكراً لك! كل الألعاب مفتوحة الآن للأبد'); if (screen === 'home' || screen === 'settings') go(screen); },
 
   paywall(id) {
@@ -61,9 +84,11 @@ const LOCK = {
       <p class="note">دفعة واحدة فقط، وتبقى لك للأبد. بدون اشتراك شهري أو سنوي.</p>
       <button class="btn xl block" id="lkBuy" type="button">🔓 افتح كل الألعاب</button>
       <div class="row center"><button class="btn ghost sm" id="lkRes" type="button">استعادة الشراء</button><button class="btn ghost sm" data-close type="button">ليس الآن</button></div>
+      <button class="btn ghost sm" id="lkReview" type="button" style="font-size:.72rem;opacity:.7">Reviewer access</button>
       ${this.TEST ? '<button class="btn gold sm" id="lkTest" type="button">🧪 افتحها للتجربة فقط (لا يظهر في نسخة المتجر)</button>' : ''}</div>`);
     document.getElementById('lkBuy').onclick = () => { Snd.click(); this.buy(); };
     document.getElementById('lkRes').onclick = () => { Snd.click(); this.restore(); };
+    document.getElementById('lkReview').onclick = () => this.review();
     const t = document.getElementById('lkTest'); if (t) t.onclick = () => this.thanks();
     this.loadPrice();
   },

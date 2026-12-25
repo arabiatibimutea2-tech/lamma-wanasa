@@ -35,16 +35,17 @@ jobs:
         with:
           name: lamma-wanasa-test-apk
           path: store/android/app/build/outputs/apk/debug/app-debug.apk
-      - name: Signed AAB for Google Play
+      # دون مفتاح في الإعدادات السرية يخرج الملف غير موقّع، ويُوقَّع خارج GitHub
+      - name: AAB for Google Play
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_B64" ]; then echo "No signing key yet: skipped"; exit 0; fi
           node prepare.mjs
           grep -q "TEST: false" www/lock.js
           npx cap copy android
           grep -q "TEST: false" android/app/src/main/assets/public/lock.js
+          if [ -z "$KEYSTORE_B64" ]; then cd android && ./gradlew --no-daemon bundleRelease; exit; fi
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           cd android && ./gradlew --no-daemon bundleRelease \
             -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
@@ -55,4 +56,4 @@ jobs:
         with:
           name: lamma-wanasa-google-play-aab
           path: store/android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: ignore
+          if-no-files-found: error
