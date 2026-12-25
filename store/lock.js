@@ -104,6 +104,7 @@ const LOCK = {
     document.querySelectorAll('#gsel option').forEach(o => { const t = o.textContent.replace(/^🔒 /, ''), n = (this.ok(o.value) ? '' : '🔒 ') + t; if (o.textContent !== n) o.textContent = n; });
     const gs = document.getElementById('gsel'); if (gs && !gs.dataset.lk) { gs.dataset.lk = 1; if (!this.ok(gs.value)) gs.value = this.FREE[0]; }
     const menu = document.querySelector('.setmenu');
+    if (menu && !document.getElementById('lkPrivacy')) menu.insertAdjacentHTML('afterend', '<p class="center" style="text-align:center;margin:1rem 0"><a id="lkPrivacy" href="https://arabiatibimutea2-tech.github.io/lamma-wanasa/privacy.html" target="_blank" rel="noopener" style="color:var(--wine)">سياسة الخصوصية</a></p>');
     if (menu && !document.getElementById('lkMenu')) {
       menu.insertAdjacentHTML('beforeend', `<button class="btn xl block gold" id="lkMenu" type="button">${this.owned ? '✅ النسخة الكاملة مفتوحة' : '🔓 افتح النسخة الكاملة'}</button>${this.TEST && this.owned ? '<button class="btn ghost sm" id="lkReset" type="button">🧪 أعد القفل للتجربة</button>' : ''}`);
       document.getElementById('lkMenu').onclick = () => this.owned ? toast('كل الألعاب مفتوحة لك للأبد') : this.paywall();
