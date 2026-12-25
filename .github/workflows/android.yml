@@ -52,8 +52,20 @@ jobs:
             -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias=upload \
             -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
-      - uses: actions/upload-artifact@v4
+      - name: Check the signature and app ID
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          grep -q 'applicationId "com.lama.mayapp"' android/app/build.gradle
+          cp android/app/build/outputs/bundle/release/app-release.aab lamma-wanasa.aab
+          if [ -n "$KEYSTORE_B64" ]; then
+            jarsigner -verify lamma-wanasa.aab | grep -q "jar verified"
+            keytool -printcert -jarfile lamma-wanasa.aab | grep "SHA256:"
+          fi
+          ls -l lamma-wanasa.aab
+      # ينزل ملف aab مباشرة دون ضغط، ليُرفع من التابلت كما هو
+      - uses: actions/upload-artifact@v7
         with:
-          name: lamma-wanasa-google-play-aab
-          path: store/android/app/build/outputs/bundle/release/app-release.aab
+          path: store/lamma-wanasa.aab
+          archive: false
           if-no-files-found: error
