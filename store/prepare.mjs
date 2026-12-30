@@ -14,7 +14,7 @@ fs.copyFileSync(nm('peerjs/dist/peerjs.min.js'), path.join(out, 'vendor/peerjs.m
 fs.copyFileSync(nm('qrcode-generator/qrcode.js'), path.join(out, 'vendor/qrcode.js'));
 fs.copyFileSync(path.join(here, 'native.js'), path.join(out, 'native.js'));
 // TEST_BUILD=1 لنسخة التجربة فقط، ونسخة المتجر تُبنى دونه
-fs.writeFileSync(path.join(out, 'lock.js'), fs.readFileSync(path.join(here, 'lock.js'), 'utf8').replace('__TEST__', process.env.TEST_BUILD === '1' ? 'true' : 'false'));
+fs.writeFileSync(path.join(out, 'lock.js'), fs.readFileSync(path.join(here, 'lock.js'), 'utf8').replace('__TEST__', process.env.TEST_BUILD === '1' ? 'true' : 'false').replace('__TRIAL__', String(parseInt(process.env.TRIAL_DAYS || '0', 10))));
 
 let h = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 // كل تعديل يجب أن يجد موضعه مرة واحدة فقط، وإلا يتوقف البناء بدل إخراج نسخة ناقصة

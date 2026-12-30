@@ -3,6 +3,9 @@ on:
   push:
     branches: [android]
   workflow_dispatch:
+# نسخة الاختبار المغلق: 14 يوماً مفتوحة. قبل النشر للجميع يجب أن تصبح '0'
+env:
+  TRIAL_DAYS: '14'
 permissions:
   contents: read
 jobs:
@@ -43,6 +46,7 @@ jobs:
         run: |
           node prepare.mjs
           grep -q "TEST: false" www/lock.js
+          grep -q "TRIAL_DAYS: $TRIAL_DAYS," www/lock.js
           npx cap copy android
           grep -q "TEST: false" android/app/src/main/assets/public/lock.js
           if [ -z "$KEYSTORE_B64" ]; then cd android && ./gradlew --no-daemon bundleRelease; exit; fi

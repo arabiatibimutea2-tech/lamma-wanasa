@@ -8,9 +8,22 @@ const LOCK = {
   REVIEW_KEY: 'lamma.review',
   REVIEW_HASH: 'f893051b0cf5216520a5df22472dc1ce9de74398de9e671294e3f0df87669593',
   price: '', busy: false,
+  // نسخة المختبرين فقط: كل الألعاب مفتوحة هذا العدد من الأيام من أول فتح، ثم يعود القفل وحده. نسخة النشر للجميع = 0
+  TRIAL_DAYS: __TRIAL__,
+  // الوقت لا يرجع للخلف، فلا يفيد تأخير تاريخ الجهاز
+  get daysLeft() {
+    if (!this.TRIAL_DAYS) return 0;
+    try {
+      const now = Math.max(Date.now(), +localStorage.getItem('lamma.seen') || 0);
+      let from = +localStorage.getItem('lamma.trial');
+      if (!from) localStorage.setItem('lamma.trial', from = now);
+      if (now - (+localStorage.getItem('lamma.seen') || 0) > 6e4) localStorage.setItem('lamma.seen', now);
+      return Math.max(0, Math.ceil((from + this.TRIAL_DAYS * 864e5 - now) / 864e5));
+    } catch (e) { return 0; }
+  },
   get owned() { try { return localStorage.getItem(this.KEY) === '1' || localStorage.getItem(this.REVIEW_KEY) === '1'; } catch (e) { return false; } },
   set owned(v) { try { v ? localStorage.setItem(this.KEY, '1') : localStorage.removeItem(this.KEY); } catch (e) {} this.paint(); },
-  ok(id) { return this.owned || this.FREE.includes(id); },
+  ok(id) { return this.FREE.includes(id) || this.owned || this.daysLeft > 0; },
   get store() { return NATIVE.plugin('NativePurchases'); },
   mine(list) { return (list || []).some(p => p.productIdentifier === this.PRODUCT && String(p.purchaseState) === '1'); },
 
@@ -76,7 +89,7 @@ const LOCK = {
 
   paywall(id) {
     if (this.owned) return;
-    const locked = GAMES.filter(g => !this.ok(g.id)), g = id && G[id];
+    const locked = GAMES.filter(g => !this.FREE.includes(g.id)), g = id && G[id];
     modal(`<div class="lk"><img src="icons/icon-192.png" alt="" class="lk-ic"><h2>${g ? `«${g.name}» في النسخة الكاملة` : 'افتح النسخة الكاملة'}</h2>
       <p>${fmt(locked.length)} لعبة إضافية لكل جمعاتكم ومناسباتكم</p>
       <div class="lk-list">${locked.map(x => `<span>${x.icon} ${x.name}</span>`).join('')}</div>
@@ -103,6 +116,7 @@ const LOCK = {
     document.querySelectorAll('.games-pick input').forEach(i => { const lk = !this.ok(i.value); i.closest('label').classList.toggle('lk-on', lk); if (lk && i.checked) i.checked = false; });
     document.querySelectorAll('#gsel option').forEach(o => { const t = o.textContent.replace(/^🔒 /, ''), n = (this.ok(o.value) ? '' : '🔒 ') + t; if (o.textContent !== n) o.textContent = n; });
     const gs = document.getElementById('gsel'); if (gs && !gs.dataset.lk) { gs.dataset.lk = 1; if (!this.ok(gs.value)) gs.value = this.FREE[0]; }
+    this.note();
     const menu = document.querySelector('.setmenu');
     if (menu && !document.getElementById('lkPrivacy')) menu.insertAdjacentHTML('afterend', '<p class="center" style="text-align:center;margin:1rem 0"><a id="lkPrivacy" href="https://arabiatibimutea2-tech.github.io/lamma-wanasa/privacy.html" target="_blank" rel="noopener" style="color:var(--wine)">سياسة الخصوصية</a></p>');
     if (menu && !document.getElementById('lkMenu')) {
@@ -110,6 +124,18 @@ const LOCK = {
       document.getElementById('lkMenu').onclick = () => this.owned ? toast('كل الألعاب مفتوحة لك للأبد') : this.paywall();
       const r = document.getElementById('lkReset'); if (r) r.onclick = () => { this.owned = false; go('settings'); };
     }
+  },
+  // شريط نسخة المختبرين في الشاشة الرئيسية
+  note() {
+    if (!this.TRIAL_DAYS || screen !== 'home') return;
+    const n = this.daysLeft, home = document.querySelector('.home'); if (!home) return;
+    const txt = this.owned ? '🧪 نسخة تجريبية' : n ? `🧪 نسخة تجريبية: كل الألعاب مفتوحة لك، باقي ${n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : fmt(n) + (n <= 10 ? ' أيام' : ' يوماً')}` : '🧪 انتهت فترة الفتح المؤقت. شكراً لتجربتك!';
+    let b = document.getElementById('lkTrial');
+    if (!b) {
+      home.insertAdjacentHTML('beforebegin', '<div id="lkTrial" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;text-align:center;background:#f6ecd6;color:#3f0f21;border-radius:14px;padding:.6rem .8rem;margin:0 0 .8rem;font-weight:700"><span></span><a class="btn sm" href="mailto:arabiati.bimutea2@gmail.com?subject=' + encodeURIComponent('رأيي في لمّة وناسة') + '" style="text-decoration:none">💬 أرسل رأيك</a></div>');
+      b = document.getElementById('lkTrial');
+    }
+    const s = b.firstElementChild; if (s.textContent !== txt) s.textContent = txt;
   },
   init() {
     // يعترض الضغط قبل أن تصل اللعبة المقفلة إلى التشغيل
